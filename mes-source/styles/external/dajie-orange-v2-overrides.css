@@ -1,0 +1,21 @@
+
+/* ===== 兼容层：本地既有自定义样式使用的旧令牌，映射到 v2.0 规范取值 ===== */
+:root{
+  --primary:#EE6402;
+  --primary-hover:#E27400;
+  --primary-active:#D46B08;
+  --link-hover:#FF7A45;
+  --primary-soft:#FFF7E6;
+  --primary-soft-border:#FFE7BA;
+  --text-primary:rgba(0,0,0,.85);
+  --text-secondary:rgba(0,0,0,.65);
+  --text-tertiary:rgba(0,0,0,.45);
+  --text-disabled:rgba(0,0,0,.25);
+  --border:#D9D9D9;
+  --border-light:rgba(0,0,0,.06);
+  --bg-page:#F8F9FA;
+  --bg-table-head:#FAFAFA;
+  --radius:2px;
+  --shadow-card:0 2px 4px rgba(0,0,0,.04);
+  --shadow-popup:0 6px 16px -8px rgba(0,0,0,.16),0 0 1px rgba(0,0,0,.1);
+}

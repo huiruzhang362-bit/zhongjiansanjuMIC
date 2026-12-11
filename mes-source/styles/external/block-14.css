@@ -1,0 +1,7 @@
+
+.ifc-category-entry.has-inline-object .ifc-category-line{gap:4px}
+.ifc-category-entry.has-inline-object .ifc-category-node.ant-btn{width:auto;flex:0 0 auto;min-height:26px;padding:2px 4px;gap:4px;font-size:12px;line-height:20px;background:transparent}
+.ifc-category-entry.has-inline-object .ifc-category-node.ant-btn>i{display:none}
+.ifc-category-entry.has-inline-object .ifc-category-node.ant-btn>span{flex:0 0 auto;overflow:visible}
+.ifc-category-entry.has-inline-object .ifc-category-node.ant-btn>em{display:none}
+.ifc-category-inline-object{padding-right:4px;line-height:20px}

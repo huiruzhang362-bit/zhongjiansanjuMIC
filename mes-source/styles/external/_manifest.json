@@ -1,0 +1,117 @@
+[
+  {
+    "name": "layout-fix-20261211",
+    "file": "layout-fix-20261211.css",
+    "originalIndex": null,
+    "bytes": 0,
+    "note": "新增：全站 canvas 底部内边距统一 24px + 生产建模按钮错位修复配套"
+  },
+  {
+    "name": "route-updates-1203",
+    "file": "route-updates-1203.css",
+    "originalIndex": 18,
+    "bytes": 19534
+  },
+  {
+    "name": "block-16",
+    "file": "block-16.css",
+    "originalIndex": 16,
+    "bytes": 222
+  },
+  {
+    "name": "block-15",
+    "file": "block-15.css",
+    "originalIndex": 15,
+    "bytes": 273
+  },
+  {
+    "name": "block-14",
+    "file": "block-14.css",
+    "originalIndex": 14,
+    "bytes": 582
+  },
+  {
+    "name": "block-13",
+    "file": "block-13.css",
+    "originalIndex": 13,
+    "bytes": 238
+  },
+  {
+    "name": "block-12",
+    "file": "block-12.css",
+    "originalIndex": 12,
+    "bytes": 152
+  },
+  {
+    "name": "block-11",
+    "file": "block-11.css",
+    "originalIndex": 11,
+    "bytes": 125
+  },
+  {
+    "name": "block-10",
+    "file": "block-10.css",
+    "originalIndex": 10,
+    "bytes": 3
+  },
+  {
+    "name": "block-09",
+    "file": "block-09.css",
+    "originalIndex": 9,
+    "bytes": 889
+  },
+  {
+    "name": "work-order-inline-page-styles",
+    "file": "work-order-inline-page-styles.css",
+    "originalIndex": 8,
+    "bytes": 6383
+  },
+  {
+    "name": "work-order-operation-table-styles",
+    "file": "work-order-operation-table-styles.css",
+    "originalIndex": 7,
+    "bytes": 749
+  },
+  {
+    "name": "work-order-management-preview-styles",
+    "file": "work-order-management-preview-styles.css",
+    "originalIndex": 6,
+    "bytes": 8185
+  },
+  {
+    "name": "nesting-part-count-ui",
+    "file": "nesting-part-count-ui.css",
+    "originalIndex": 5,
+    "bytes": 366
+  },
+  {
+    "name": "model-info-card-style",
+    "file": "model-info-card-style.css",
+    "originalIndex": 4,
+    "bytes": 900
+  },
+  {
+    "name": "dajie-orders-summary-polish",
+    "file": "dajie-orders-summary-polish.css",
+    "originalIndex": 3,
+    "bytes": 8358
+  },
+  {
+    "name": "dajie-global-polish",
+    "file": "dajie-global-polish.css",
+    "originalIndex": 2,
+    "bytes": 763
+  },
+  {
+    "name": "dajie-orange-design-spec-v2",
+    "file": "dajie-orange-design-spec-v2.css",
+    "originalIndex": 1,
+    "bytes": 315114
+  },
+  {
+    "name": "dajie-orange-v2-overrides",
+    "file": "dajie-orange-v2-overrides.css",
+    "originalIndex": 0,
+    "bytes": 595
+  }
+]

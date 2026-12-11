@@ -1,0 +1,68 @@
+.grouped-selection-form.is-inline-page{height:100%;min-height:calc(100dvh - 150px);padding:20px;background:#F8F9FA;overflow:auto}.is-inline-page .work-order-preview-split{grid-template-columns:minmax(320px,24%) minmax(0,1fr);gap:16px;align-items:start}.work-order-number{margin:0 0 10px}.work-order-number label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#64748b}.work-order-number .grouped-selection-date{height:34px;background:#fff}.grouped-selection-form.is-inline-page .work-order-scope{height:calc(100dvh - 256px);min-height:520px;background:#fff;overflow:hidden}
+.grouped-selection-form.is-inline-page .work-order-preview-main{height:calc(100dvh - 256px);min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+.grouped-selection-form.is-inline-page .work-order-preview-main>.work-order-operation-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-wrapper,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin-nested-loading,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin-container{flex:1;min-height:0;display:flex;flex-direction:column}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-wrapper,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin-nested-loading,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-spin-container,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table,.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-container{height:100%;min-height:0;box-sizing:border-box}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table{flex:1;min-height:0;display:flex;flex-direction:column}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-container{flex:1;min-height:0;display:flex;flex-direction:column}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-header{flex:0 0 auto}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table-body{flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#D9D9D9 transparent}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table:has(.ant-table-placeholder) .ant-table-body{scrollbar-width:none}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table:has(.ant-table-placeholder) .ant-table-body table{height:100%;width:100%!important}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table:has(.ant-table-placeholder) .ant-table-body col{width:auto!important}
+.grouped-selection-form.is-inline-page .work-order-preview-main .ant-table:has(.ant-table-placeholder) .ant-table-placeholder{height:100%}.is-inline-page .work-order-scope>.work-order-number,.is-inline-page .work-order-scope>.grouped-selection-controls.work-order-project{flex:0 0 auto}.is-inline-page .work-order-scope-tree{flex:1 1 auto;min-height:240px;overflow-y:auto}.work-order-tree-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;padding:2px 0 0;font-size:12px;color:#64748b}.work-order-tree-actions{display:flex;align-items:center;gap:2px}.work-order-tree-filter{width:132px;height:26px;padding:2px 8px;border:1px solid #D9D9D9;border-radius:4px;font-size:12px;color:#262626;background:#fff}.work-order-tree-filter:focus{border-color:#f5a900;outline:2px solid #fff3d6}.work-order-tree-toolbar .ant-btn{padding:0 4px;height:22px;font-size:12px}.is-inline-page .work-order-tree-toolbar{order:3}.is-inline-page .work-order-scope>.work-order-scope-tree{order:4}.work-order-operation-group-title{display:flex;flex-direction:column;gap:2px}.work-order-operation-group-title strong{font-weight:600}.work-order-operation-group-title span{font-size:11px;color:#8C8C8C}.is-inline-page .work-order-operation-table .ant-table-cell{white-space:normal;word-break:break-word}.work-order-tree-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:220px;color:#8C8C8C;font-size:12px;border:1px dashed #D9D9D9;border-radius:4px}.is-inline-page .work-order-scope>.work-order-number{order:0}.is-inline-page .work-order-scope>.grouped-selection-controls.work-order-project{order:1}.is-inline-page .work-order-dates{order:2;flex:0 0 auto;margin:0;padding-bottom:8px;background:#fff;border-bottom:1px solid #F0F0F0;z-index:2}.is-inline-page .work-order-scope>.work-order-scope-tree{order:3}.is-inline-page .work-order-scope>.ant-segmented,.is-inline-page .work-order-scope>.ant-select{order:3}.is-inline-page .work-order-preview-main,.is-inline-page .work-order-operation-table{min-height:560px}.is-inline-page .work-order-operation-table{height:calc(100dvh - 330px);overflow:auto;background:#fff}.is-inline-page .work-order-operation-table .ant-table-wrapper,.is-inline-page .work-order-operation-table .ant-table-container{min-height:180px}.is-inline-page .grouped-selection-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;position:sticky;bottom:0;z-index:20;margin:12px -20px 0;padding:12px 20px;background:#fff;border-top:1px solid #F0F0F0;box-shadow:0 -2px 8px rgba(0,0,0,.06)}@media(max-width:940px){.is-inline-page .work-order-preview-split{grid-template-columns:minmax(0,1fr)}.is-inline-page .work-order-scope:has(.work-order-scope-tree){height:auto;min-height:360px}.is-inline-page .work-order-operation-table{height:auto}}
+/* 2026-12-08 交互走查修复：创建页高度自适应视口，footer（取消/创建工单）始终可见可点。
+   原因：form height:100% 跟随引擎容器（可达 751px），容器底部超出视口被 overflow:hidden 裁切，
+   footer 卡在裁切线上（实测按钮 y=826 vs 视口 813），用户看不到提交按钮。 */
+.grouped-selection-form.is-inline-page{height:auto!important;max-height:calc(100dvh - 140px)!important}
+.grouped-selection-form.is-inline-page .work-order-preview-split{min-height:0}
+
+/* 2026-12-11 新建工单页布局规整（仅 .is-inline-page 作用域，其他页面零影响） */
+/* 1) 标题行（h2 + 返回按钮）已在组件层整块移除，内容区上移并由 calc(100dvh - 256px) 自适应拉长填满 */
+/* 2) 左侧小标题删除后：项目下拉与工具栏上移，去掉多余间距，自适应填补 */
+.grouped-selection-form.is-inline-page .work-order-project label{font-size:0}
+.grouped-selection-form.is-inline-page .work-order-project label .ant-select{font-size:14px}
+.grouped-selection-form.is-inline-page .work-order-tree-toolbar{justify-content:flex-start;gap:8px;padding-top:0}
+/* 3) 检索区查询/重置按钮：复用规范按钮，紧凑内联，间距与现有筛选控件对齐 */
+.is-inline-page .work-order-tree-actions{gap:6px;flex-wrap:wrap}
+.is-inline-page .work-order-tree-actions .wo-filter-actions{display:inline-flex;align-items:center;gap:4px}
+.is-inline-page .work-order-tree-actions .wo-filter-actions .dajie-filter-button{padding:0 8px!important;height:26px!important;min-height:26px!important;font-size:12px!important;gap:4px}
+.is-inline-page .work-order-tree-actions .wo-filter-actions .dajie-filter-button>svg{flex-basis:11px;width:11px;height:11px}
+
+/* 2026-12-11 工具栏换行不裁切（避免旧缓存下挤压） */
+.is-inline-page .work-order-tree-toolbar{overflow:visible;flex-wrap:wrap;align-items:center}
+.is-inline-page .work-order-tree-actions{flex:1 1 auto;min-width:0;overflow:visible;flex-wrap:wrap}
+.is-inline-page .work-order-tree-actions>*{flex:0 0 auto}
+.is-inline-page .work-order-tree-actions .wo-filter-actions{flex:0 0 auto;margin-left:0}
+
+/* ===== 2026-12-11 提取到外部工具条（图二「工序管理」顶部横排规范）=====
+   把「项目下拉 + 按构件名称筛选 + 全部展开/折叠 + 查询/重置」从左侧栏提取到页面顶部，
+   横排、gap 8px、控件高 32px、查询橙实心、重置描边；仅 .is-inline-page 作用域。 */
+.is-inline-page .wo-external-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid #F0F0F0;border-radius:4px;box-sizing:border-box}
+.is-inline-page .wo-external-toolbar .work-order-project,
+.is-inline-page .wo-external-toolbar .work-order-tree-toolbar{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+.is-inline-page .wo-external-toolbar .work-order-project{flex:0 0 auto;width:264px}
+.is-inline-page .wo-external-toolbar .work-order-project .ant-select{width:264px;font-size:14px}
+.is-inline-page .wo-external-toolbar .work-order-tree-toolbar{flex:1 1 auto;min-width:0;justify-content:flex-start;gap:8px}
+.is-inline-page .wo-external-toolbar .work-order-tree-actions{gap:8px;flex-wrap:nowrap}
+.is-inline-page .wo-external-toolbar .work-order-tree-filter{width:360px;max-width:100%;height:32px;padding:0 11px;font-size:14px;border-radius:4px}
+.is-inline-page .wo-external-toolbar .work-order-tree-toolbar .ant-btn{height:32px;font-size:14px;padding:0 6px}
+/* 外部工具条沿用规范按钮：高 32 / 圆角 4 / padding 0 24；查询橙实心，重置描边 */
+.is-inline-page .wo-external-toolbar .wo-filter-actions .dajie-filter-button{height:32px!important;min-height:32px!important;padding:0 24px!important;font-size:14px!important;gap:6px!important;border-radius:4px!important}
+.is-inline-page .wo-external-toolbar .wo-filter-actions .dajie-filter-button>svg{flex-basis:12px;width:12px;height:12px}
+.is-inline-page .wo-external-toolbar .wo-filter-actions .dajie-filter-query{background:#EE6402!important;border-color:#EE6402!important;color:#fff!important;box-shadow:0 2px 0 rgba(255,145,5,.1)!important}
+.is-inline-page .wo-external-toolbar .wo-filter-actions .dajie-filter-query:hover:not(:disabled){background:#fb7c1a!important;border-color:#fb7c1a!important;color:#fff!important}
+.is-inline-page .wo-external-toolbar .wo-filter-actions .dajie-filter-reset{background:#fff!important;border:1px solid #D9D9D9!important;color:rgba(0,0,0,.85)!important}
+/* 工具条占约 54px，内容区高度相应缩短以保持 footer 固定可见 */
+.is-inline-page .work-order-preview-split{height:calc(100dvh - 310px)!important;min-height:480px}
+
+/* ===== 2026-12-11 展开/折叠按钮回归左侧树列表头（合并为一个切换按钮）=====
+   外部工具条中隐藏原「全部展开/全部折叠」两个 antd 按钮（保留 DOM 以复用其 click 事件）。 */
+.is-inline-page .wo-external-toolbar .work-order-tree-actions>.ant-btn{display:none!important}
+/* 左侧树列表头：名称在前、切换按钮在后；参考图二「文件目录」标题 + 橙色描边按钮 */
+.is-inline-page .wo-tree-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;padding:0 0 8px}
+.is-inline-page .wo-tree-header-title{font-size:14px;font-weight:600;color:rgba(0,0,0,.85);line-height:22px}
+.is-inline-page .wo-tree-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:28px;padding:0 12px;background:#fff;border:1px solid #EE6402;border-radius:4px;color:#EE6402;font-family:var(--font-family);font-size:12px;font-weight:400;line-height:14px;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.is-inline-page .wo-tree-toggle:hover{background:#FFF3E8;border-color:#fb7c1a;color:#fb7c1a}
+.is-inline-page .wo-tree-toggle:active{background:#FFE7D4;border-color:#d95500;color:#d95500}
+.is-inline-page .wo-tree-toggle svg{flex:0 0 14px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

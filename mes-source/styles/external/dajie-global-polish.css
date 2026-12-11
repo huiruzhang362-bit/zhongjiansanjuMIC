@@ -1,0 +1,26 @@
+
+/* ===== 全站滚动条规范：细条；overflow:auto 下无溢出即不显示 ===== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#DDDDDD;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#CFCFCF}
+*{scrollbar-width:thin;scrollbar-color:#DDDDDD transparent}
+/* 顶部统计行：纵向仅数像素溢出也禁止出现滚动条 */
+.orders-summary::-webkit-scrollbar{display:none}
+.orders-summary{scrollbar-width:none}
+/* ===== 页头：移除白底卡片，标题直接落在页面底色上 ===== */
+.grid-container:has(>.container-business-content>.canvas-title-content)>.container-business-content,
+.grid-container:has(>.container-business-content>.canvas-button-group)>.container-business-content{background:transparent!important;border-radius:0!important;box-shadow:none!important}
+
+/* 空项目未导入模型时：隐藏 React 默认产品数据渲染出的假模型树（仅视觉隐藏，不动DOM/React状态） */
+[data-container-id="project-detail-tree"].dj-model-hidden-empty .ant-tree,
+[data-container-id="project-detail-tree"].dj-model-hidden-empty .canvas-tree-content{visibility:hidden!important}
+
+/* 空项目详情内联上传区（对齐导入页上传区外观：橙色虚线框 + 居中选择按钮） */
+#dj-empty-model .dj-inline-upload{border:1px dashed #EE6402;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#dj-empty-model .dj-inline-upload-inner{text-align:center}
+#dj-empty-model .dj-inline-pick{height:32px;padding:0 16px;border:none;border-radius:6px;background:#EE6402;color:#fff;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#dj-empty-model .dj-inline-pick:hover{background:#ff7a1a}
+#dj-empty-model .dj-inline-hint{margin-top:6px;font-size:12px;color:#8c8c8c}
+
+/* 再次导入二次确认弹窗（规范 v2.0） */

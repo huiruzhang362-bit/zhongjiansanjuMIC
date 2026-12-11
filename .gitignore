@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# WorkBuddy 内部数据（项目记忆、会话、发布临时产物）
+.workbuddy/
+.site-publish/
+*.genie
+
+# 历史快照备份（体积过大，历史版本由 Git 提交历史承担）
+备份归档/
+backup-*.html
+
+# 样式/文件的本地临时备份
+*.bak
+*.bak-*
+
+# 编辑器与日志
+.vscode/
+.idea/
+*.log
