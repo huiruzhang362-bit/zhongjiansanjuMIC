@@ -1,0 +1,8 @@
+
+/* 导入 IFC 页：小屏高度不足时右侧归类面板内部出滚动条，"添加"按钮可滚动显示 */
+body:not(#__dj_ifc_sc__) .ifc-review-grid .ifc-classification-panel {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+body:not(#__dj_ifc_sc__) .ifc-review-grid > * { min-height: 0 !important; }

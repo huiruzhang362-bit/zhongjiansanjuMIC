@@ -1,0 +1,11 @@
+
+/* ============================================================
+ * 模型管理「产品构件列表」树：与生产建模「工厂模型」树统一（图三→图四）
+ * 1) 只保留一条滚动条：内层 .ant-tree 不再滚动（原来 .directory-list 与
+ *    .ant-tree 双层 overflow:auto 产生双滚动条），滚动交给 .directory-list
+ * 2) hover #fafafa / 选中底 #fff4ea 已与工厂树一致；选中左橙条与橙字已移除
+ * ============================================================ */
+body .preview-mode .tree-directory.is-model-directory .ant-tree {
+  overflow: visible !important;
+  height: auto !important;
+}

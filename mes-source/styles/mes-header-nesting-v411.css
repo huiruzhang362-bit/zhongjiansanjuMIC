@@ -1,0 +1,177 @@
+/* 页头以 64px 导航高度、24px 品牌图形和 20px 操作图标为基准。 */
+@layer mesSurfaces {
+  .preview-mode .layout-header {padding-inline:24px !important; gap:16px !important;}
+  .preview-mode .layout-header .layout-brand {gap:10px !important; flex:1 1 auto; min-width:0;}
+  .preview-mode .layout-brand > .anticon-database {width:24px !important;height:32px !important;}
+  .preview-mode .layout-brand > .anticon-database::before {width:calc(28px * 24.0078 / 30) !important;height:28px !important;object-fit:contain;}
+  .preview-mode .layout-brand > span:last-child {font-size:16px !important;line-height:24px !important;font-weight:600 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .preview-mode .layout-header-actions {display:flex !important;align-items:center;gap:12px !important;flex:none;}
+  .preview-mode .layout-header-actions > button {display:inline-flex !important;align-items:center;justify-content:center;height:32px !important;border-radius:4px !important;color:#595959 !important;background:transparent !important;gap:8px !important;}
+  .preview-mode .layout-header-actions > button[aria-label="搜索"] {display:none !important;}
+  .preview-mode .layout-header-actions > button[aria-label="通知"] {width:32px !important;padding:0 !important;}
+  .preview-mode .layout-header-actions > button:hover {background:#e8e8e8 !important;}
+  .preview-mode .layout-header-actions > button .anticon,
+  .preview-mode .layout-header-actions > button .anticon > svg {width:20px !important;height:20px !important;font-size:20px !important;line-height:1 !important;}
+  .preview-mode .layout-header-actions .layout-user-trigger {width:auto !important;padding:0 8px !important;}
+  .preview-mode .layout-user-name {color:rgba(0,0,0,.85) !important;font-size:14px !important;font-weight:500 !important;line-height:22px !important;}
+  .preview-mode .layout-user-caret {font-size:12px !important;color:#8c8c8c !important;}
+  @media(max-width:640px) {
+    .preview-mode .layout-header {padding-inline:12px !important;gap:8px !important;}
+    .preview-mode .layout-header-actions {gap:4px !important;}
+    .preview-mode .layout-brand > span:last-child {font-size:14px !important;}
+  }
+
+  /* 管材套料：常规文档流。工具栏和批量操作各占自然行，表格独立滚动。 */
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas {
+    display:flex !important;flex-direction:column !important;gap:0 !important;
+    padding:0 !important;height:auto !important;min-height:calc(100dvh - 146px) !important;overflow:visible !important;
+  }
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas > section.grid-container:is([data-container-id="project-section-tabs-project-model"],[data-container-id="project-section-tabs-project-nesting-page"],[data-container-id="project-detail-nesting-filter"],[data-container-id="project-detail-nesting-table"]) {
+    position:relative !important;inset:auto !important;transform:none !important;
+    width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;
+    margin:0 !important;padding:0 16px !important;flex:none !important;overflow:visible !important;background:transparent !important;
+  }
+  /* 两个详情页共用标签行。模型页工具栏在标签容器内，套料页紧随其后。 */
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs,
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs .ant-tabs {
+    position:static !important;inset:auto !important;height:45px !important;min-height:45px !important;max-height:45px !important;
+    width:100% !important;margin:0 !important;padding:0 !important;transform:none !important;
+  }
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas > :is([data-container-id="project-section-tabs-project-model"],[data-container-id="project-section-tabs-project-nesting-page"]) {order:-3 !important;}
+  body.dajie-page-model [data-container-id="project-section-tabs-project-model"] > .dj-v6-proj-wrap {
+    width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;padding:0 !important;gap:0 !important;
+  }
+  body.dajie-page-model [data-container-id="project-section-tabs-project-model"] .container-business-content {
+    height:45px !important;min-height:45px !important;max-height:45px !important;overflow:visible !important;margin:0 !important;padding:0 !important;
+  }
+  body.dajie-page-model .content-grid-canvas > [data-container-id="project-detail-tree"] {
+    order:-1 !important;flex:none !important;width:100% !important;position:relative !important;inset:auto !important;transform:none !important;
+    margin:0 !important;padding:12px 16px 16px !important;min-height:280px !important;box-sizing:border-box !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] {order:-2 !important;}
+  body.dajie-page-nest [data-container-id="project-detail-nesting-table"] {order:-1 !important;}
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs .ant-tabs-nav {
+    margin:0 !important;transform:none !important;width:100% !important;height:45px !important;min-height:45px !important;max-height:45px !important;
+  }
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs .ant-tabs-nav-wrap {height:44px !important;min-height:0 !important;}
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs .ant-tabs-nav-list {padding-left:4px !important;}
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas .project-section-tabs .ant-tabs-content-holder {display:none !important;}
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .container-business-content,
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-content {
+    height:auto !important;min-height:0 !important;padding:0 !important;overflow:visible !important;
+  }
+  body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar,
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout {
+    position:static !important;inset:auto !important;transform:none !important;box-sizing:border-box !important;
+    height:auto !important;min-height:0 !important;padding:16px 0 12px !important;
+    gap:12px !important;flex-wrap:wrap !important;align-items:center !important;box-shadow:none !important;
+  }
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas :is(.dj-v6-proj-bar > button.ant-btn-primary,.canvas-filter-layout .dajie-nest-new) {
+    width:109px !important;min-width:109px !important;flex-shrink:0 !important;
+  }
+  @media(max-width:1200px) {
+    body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas {min-height:calc(100dvh - 126px) !important;}
+    /* 原窄屏模型目录将三维预览排在树下方，允许滚动到预览。 */
+    body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory.is-model-directory {
+      overflow-y:auto !important;pointer-events:auto !important;
+    }
+  }
+  /* 主操作和检索组之间保留与模型管理相同的轻分隔。 */
+  body:is(.dajie-page-model,.dajie-page-nest) .content-grid-canvas :is(.dj-v6-proj-bar > button.ant-btn-primary,.canvas-filter-layout .dajie-nest-new)::after {
+    content:"" !important;display:block !important;position:absolute !important;right:-21px !important;left:auto !important;
+    top:50% !important;bottom:auto !important;width:1px !important;height:16px !important;background:#e8e8e8 !important;
+    transform:translateY(-50%) !important;pointer-events:none !important;
+  }
+  body.dajie-page-nest .canvas-filter-layout .canvas-filter-item {margin:0 !important;min-width:0 !important;}
+  body.dajie-page-nest .canvas-filter-layout .canvas-filter-item.type-text {flex:1 1 220px !important;max-width:318px !important;}
+  body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .container-business-content {height:auto !important;overflow:visible !important;}
+  body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list {
+    padding:0 0 16px !important;margin:0 !important;height:auto !important;background:transparent !important;box-shadow:none !important;
+  }
+  body.dajie-page-nest .nesting-task-list > header {height:auto !important;min-height:0 !important;margin:0 0 12px !important;padding:0 !important;}
+  body.dajie-page-nest .nesting-task-batch {position:relative !important;inset:auto !important;flex-wrap:wrap !important;justify-content:flex-end !important;gap:8px !important;}
+  body.dajie-page-nest .nesting-task-batch > span {margin-right:auto !important;}
+  body.dajie-page-nest .nesting-task-batch button {margin:0 !important;}
+  body.dajie-page-nest .nesting-task-list .ant-table-wrapper {border:1px solid #f0f0f0 !important;border-radius:6px !important;}
+  body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr.ant-table-row > td {border-bottom:1px solid #f0f0f0 !important;padding:12px !important;}
+  body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr:last-child > td {border-bottom:0 !important;}
+  body.dajie-page-nest .nesting-task-list .ant-table-thead > tr > th {font-weight:500 !important;font-size:14px !important;}
+  body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr.ant-table-row > td {font-size:14px !important;}
+  /* 测量行仅用于 Ant Design 列宽计算，不能继承业务数据行的 padding。 */
+  body.dajie-page-nest .nesting-task-list .ant-table-measure-row,
+  body.dajie-page-nest .nesting-task-list .ant-table-measure-row > td {
+    height:0 !important;min-height:0 !important;padding:0 !important;border:0 !important;
+    font-size:0 !important;line-height:0 !important;visibility:hidden !important;pointer-events:none !important;
+  }
+  body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr.ant-table-row:not(.ant-table-row-selected):hover > td,
+  body.dajie-page-nest .nesting-task-list .ant-table-tbody > tr.ant-table-row:not(.ant-table-row-selected) > td.ant-table-cell-row-hover {
+    background:#fafafa !important;
+  }
+  /* 新建套料：复合选件表单依然使用可调宽双栏。短窗口滚动正文。 */
+  .ant-modal.nesting-task-modal .ant-modal-body {padding:20px 24px 0 !important;overflow:auto !important;}
+  .ant-modal.nesting-task-modal .surface-pixel-scroll {height:auto !important;max-height:none !important;overflow:visible !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace {height:auto !important;min-height:0 !important;gap:16px !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-split {height:clamp(300px,calc(100dvh - 228px),640px) !important;flex:none !important;grid-template-rows:minmax(0,1fr) !important;min-height:0 !important;gap:0 !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-left {min-width:0 !important;overflow:auto !important;padding-right:12px !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-tree {min-height:160px !important;overflow:auto !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-right {border:1px solid #f0f0f0 !important;border-radius:6px !important;min-width:0 !important;overflow:auto !important;}
+  .ant-modal.nesting-task-modal .selection-summary-total {background:#fafafa !important;border-top:1px solid #f0f0f0 !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-right .selection-summary {height:100% !important;min-height:0 !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-right footer {padding:12px 16px !important;border-top:1px solid #f0f0f0 !important;gap:12px !important;flex-wrap:wrap !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-right footer button {height:32px !important;border-radius:4px !important;}
+  .ant-modal.nesting-task-modal .nesting-workspace-right footer .nesting-cancel {margin-right:auto; background:#fff !important;border:1px solid #d9d9d9 !important;box-shadow:none !important;color:rgba(0,0,0,.85) !important;padding:0 24px !important;font-size:14px !important;}
+  @media(max-width:700px) {
+    .ant-modal.nesting-task-modal .ant-modal-body {padding:16px 16px 0 !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-split {display:flex !important;flex-direction:column !important;height:auto !important;gap:12px !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-left,.ant-modal.nesting-task-modal .nesting-workspace-right {width:100% !important;flex:none !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-tree {height:240px !important;max-height:240px !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-right {min-height:280px !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-split > :is(.nesting-workspace-resizer,.nesting-workspace-divider) {display:none !important;}
+    .ant-modal.nesting-task-modal .nesting-workspace-name {flex-wrap:wrap !important;height:auto !important;}
+  }
+}
+/* 旧版独立弹窗采用与新建项目相同的三段布局，不改变核验、文件解析等逻辑。 */
+.nr-mask {background:rgba(0,0,0,.45);}
+.nr-mask .nr-panel {
+  max-width:calc(100vw - 32px) !important;max-height:calc(100dvh - 64px);
+  border-radius:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.16),0 0 1px rgba(0,0,0,.10);
+}
+.nr-mask .nr-head {position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;flex:none;padding:20px 56px 16px 24px;min-height:61px;}
+.nr-mask .nr-head strong {font-size:16px;font-weight:500;line-height:24px;color:rgba(0,0,0,.85);}
+.nr-mask .nr-head span {font-size:13px;line-height:20px;color:#8c8c8c;}
+.nr-mask .nr-close {position:absolute;top:18px;right:18px;width:24px;height:24px;display:grid;place-items:center;border-radius:4px;padding:0;}
+.nr-mask .nr-body {flex:1 1 auto;min-height:0;overflow:auto;padding:20px 24px;overscroll-behavior:contain;}
+.nr-mask .nr-task {display:flex;flex-wrap:wrap;gap:8px 24px;background:#fafafa;border:1px solid #f0f0f0;border-radius:6px;padding:12px;font-size:14px;line-height:22px;margin-bottom:16px;overflow-wrap:anywhere;}
+.nr-mask .nr-task b {font-weight:500;}
+.nr-mask .nc-summary {background:#fff7e6;border-color:#ffe7ba;font-size:14px;line-height:22px;padding:12px;margin-bottom:16px;}
+.nr-mask .nc-table-wrap {max-height:none;overflow:auto;pointer-events:auto;}
+.nr-mask .nc-table {min-width:740px;font-size:14px;}
+.nr-mask .nc-table th {padding:12px;font-weight:500;}
+.nr-mask .nc-table td {padding:12px;line-height:22px;}
+.nr-mask .nc-table tr.miss td {background:#fff;}
+.nr-mask .nc-table tr:hover td {background:#fafafa;}
+.nr-mask .nc-note {font-size:14px;line-height:22px;margin-top:16px;}
+.nr-mask .nr-foot {flex:none;gap:12px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid #f0f0f0;}
+.nr-mask .nr-btn {height:32px;padding:0 24px;border-radius:4px;font-size:14px;}
+.nr-mask .nr-btn.primary:not(:disabled) {background:#ee6402;border-color:#ee6402;}
+.nr-mask .nr-btn.primary:disabled {background:#f5f5f5;color:#bfbfbf;border-color:#d9d9d9;opacity:1;cursor:not-allowed;}
+.nr-mask .nr-drop {border:1px dashed #d9d9d9;background:#fafafa;border-radius:6px;}
+.nr-mask .nr-drop:hover,.nr-mask .nr-drop.over {border-color:#ee6402;background:#fff7e6;}
+.nr-mask :is(.nr-drop-icon,.nr-drop-title em,.nr-close:hover) {color:#ee6402;}
+@media(max-width:640px) {
+  .nr-mask .nr-head {padding-left:16px;}
+  .nr-mask .nr-body,.nr-mask .nr-foot {padding-left:16px;padding-right:16px;}
+  .nr-mask .nc-count {flex-basis:100%;}
+}
+
+/* 详情是既有规范抽屉，保留信息层级与两个可切换视图。 */
+.ant-drawer .nd-tabs {gap:8px;border-bottom:1px solid #f0f0f0;padding-bottom:12px;}
+.ant-drawer .nd-tabs button {height:32px;border-radius:4px;font-size:14px;}
+.ant-drawer .nd-tabs button.on {background:#ee6402;border-color:#ee6402;}
+.ant-drawer .nd-sheet tr.nd-head td,.ant-drawer .nd-nesting-tree .ant-table-thead>tr>th {background:#fafafa;}
+
+/* 导入模型原有返回按钮位于浮动标题区，保持在上传区上层。 */
+@layer mesSurfaces {
+  body.dajie-page-import .ifc-import-page-header {z-index:2 !important;pointer-events:none;}
+  body.dajie-page-import .ifc-import-page-header button {pointer-events:auto !important;}
+}

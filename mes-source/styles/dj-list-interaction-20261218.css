@@ -1,0 +1,313 @@
+
+/* 大界橙色规范 v2.0 · 唯一共享页面列表组件
+   统一状态、几何、原生滚动端口与常显横向滑块；不按列序号或管理模块分叉。 */
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] {
+  --dj-list-radius:8px; --dj-list-hover:#FAFAFA; --dj-list-selected:#FFF7E6; --dj-list-line:rgba(0,0,0,.05); min-width:0 !important; max-width:100% !important; width:100% !important; min-height:0 !important; flex:0 0 auto !important; height:auto !important; box-sizing:border-box !important; border:1px solid #D9D9D9 !important; border-radius:var(--dj-list-radius) !important; background:#fff !important; overflow:hidden !important; box-shadow:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] .ant-table,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] .ant-table-container,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] .ant-spin-nested-loading,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] .ant-spin-container {
+  min-width:0 !important; max-width:100% !important; width:100% !important; min-height:0 !important; box-sizing:border-box !important; margin:0 !important; padding:0 !important; border-radius:var(--dj-list-radius) !important; border:0 !important; box-shadow:none !important; overflow:visible !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table],
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] {
+  width:var(--dj-list-data-width,100%) !important; min-width:var(--dj-list-data-width,100%) !important; max-width:none !important; table-layout:fixed !important; border-collapse:separate !important; border-spacing:0 !important; margin:0 !important; border:0 !important; box-sizing:border-box !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] col[data-dj-list-col] {
+  width:var(--dj-list-col-width) !important; min-width:0 !important; max-width:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] :is(th,td)[data-dj-list-col] {
+  width:var(--dj-list-col-width) !important; min-width:0 !important; max-width:var(--dj-list-col-width) !important; box-sizing:border-box !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-header] {
+  width:var(--dj-list-head-width,100%) !important; max-width:100% !important; min-width:0 !important; height:auto !important; min-height:0 !important; max-height:none !important; flex:0 0 auto !important; margin:0 !important; padding:0 !important; border:0 !important; overflow:hidden !important; background:#FAFAFA !important; border-radius:var(--dj-list-radius) var(--dj-list-radius) 0 0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-header] col[data-dj-list-gutter],
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-header] th.ant-table-cell-scrollbar {
+  display:none !important; visibility:collapse !important; width:0 !important; min-width:0 !important; max-width:0 !important; padding:0 !important; border:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port] {
+  box-sizing:border-box !important; width:100% !important; max-width:100% !important; min-width:0 !important; min-height:0 !important; max-height:var(--dj-list-max-h,none) !important; height:auto; margin:0 !important; padding:0 !important; border:0 !important; overflow-x:auto !important; overflow-y:auto !important; scrollbar-width:auto !important; scrollbar-color:auto !important; scrollbar-gutter:auto !important; overscroll-behavior:contain; border-radius:0 0 var(--dj-list-radius) var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list][data-dj-split="0"] [data-dj-list-port] {
+  border-radius:var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar {
+  height:0 !important; width:8px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-track {
+  background:transparent !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-thumb {
+  background:#D9D9D9 !important; border-radius:4px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-thumb:hover {
+  background:#BFBFBF !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port]::-webkit-scrollbar-corner {
+  background:transparent;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th {
+  position:sticky !important; top:0 !important; z-index:3 !important; height:44px !important; min-height:44px !important; padding:10px 8px !important; border:0 !important; border-bottom:1px solid var(--dj-list-line) !important; border-radius:0 !important; background:#FAFAFA !important; color:rgba(0,0,0,.85) !important; font-size:14px !important; font-weight:500 !important; line-height:22px !important; text-align:left !important; vertical-align:middle !important; white-space:nowrap !important; box-shadow:none !important; transition:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row) > td {
+  height:44px !important; min-height:44px !important; padding:10px 8px !important; border:0 !important; border-bottom:1px solid var(--dj-list-line) !important; background:#fff !important; color:rgba(0,0,0,.85) !important; font-size:14px !important; font-weight:400 !important; line-height:22px !important; text-align:left !important; vertical-align:middle !important; white-space:nowrap !important; box-shadow:none !important; transition:none !important; border-radius:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row)>td:not([data-dj-list-op]),
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th:not([data-dj-list-op]) {
+  overflow:hidden !important; text-overflow:ellipsis !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th:first-child,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row) > td:first-child {
+  padding-left:16px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th.ant-table-selection-column,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr > td.ant-table-selection-column {
+  padding:0 8px !important; text-align:center !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row):not(.ant-table-placeholder):not(:is(.ant-table-row-selected,.is-selected,.dj-row-sel,[aria-selected="true"])):hover > td,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row):not(:is(.ant-table-row-selected,.is-selected,.dj-row-sel,[aria-selected="true"])) > td.ant-table-cell-row-hover {
+  background:var(--dj-list-hover) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:is(.ant-table-row-selected,.is-selected,.dj-row-sel,[aria-selected="true"]) > td {
+  background:var(--dj-list-selected) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr:first-child > th:first-child {
+  border-top-left-radius:var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr:first-child > th:last-child,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr:first-child > th[data-dj-list-op]:nth-last-child(2):has(+ .ant-table-cell-scrollbar) {
+  border-top-right-radius:var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:last-child > td {
+  border-bottom:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:last-child > td:first-child {
+  border-bottom-left-radius:var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:last-child > td:last-child {
+  border-bottom-right-radius:var(--dj-list-radius) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr.ant-table-measure-row,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr.ant-table-measure-row > td,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr.ant-table-measure-row > td > div {
+  height:0 !important; min-height:0 !important; max-height:0 !important; padding:0 !important; margin:0 !important; border:0 !important; line-height:0 !important; font-size:0 !important; visibility:hidden !important; background:transparent !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th[data-dj-list-op] {
+  position:sticky !important; right:0 !important; left:auto !important; inset-inline-start:auto !important; inset-inline-end:0 !important; top:0 !important; z-index:5 !important; padding:10px 12px !important; text-align:left !important; overflow:visible !important; text-overflow:clip !important; white-space:nowrap !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row) > td[data-dj-list-op] {
+  position:sticky !important; right:0 !important; left:auto !important; inset-inline-start:auto !important; inset-inline-end:0 !important; z-index:2 !important; padding:10px 12px !important; text-align:left !important; overflow:visible !important; text-overflow:clip !important; white-space:nowrap !important; background-clip:padding-box !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] :is(th,td)[data-dj-list-op]::after {
+  content:"" !important; position:absolute !important; inset:0 auto 0 -10px !important; width:10px !important; height:auto !important; pointer-events:none !important; box-shadow:inset -2px 0 2px rgba(0,0,0,.04) !important; background:none !important; transform:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] :is(th,td)[data-dj-list-op]::before {
+  content:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] :is(.table-operation-cell,.canvas-table-child-actions,.nesting-task-actions,.ant-space,.ant-flex),
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] > span:has(.ant-btn),
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] > div:has(> .ant-btn) {
+  display:inline-flex !important; justify-content:flex-start !important; align-items:center !important; flex-wrap:nowrap !important; gap:8px !important; text-align:left !important; margin:0 !important; padding:0 !important; white-space:nowrap !important; width:max-content !important; min-width:max-content !important; max-width:none !important; transform:none !important; overflow:visible !important; text-overflow:clip !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .ant-space-item {
+  padding:0 !important; margin:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .ant-btn,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .dajie-op-entry,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .dajie-text-operation {
+  display:inline-flex !important; align-items:center !important; justify-content:flex-start !important; box-sizing:border-box !important; text-align:left !important; height:24px !important; min-height:24px !important; max-height:24px !important; width:auto !important; min-width:0 !important; max-width:none !important; padding:0 !important; margin:0 !important; flex:0 0 auto !important; font-size:14px !important; line-height:22px !important; font-weight:400 !important; border:0 !important; box-shadow:none !important; background:transparent !important; color:#EE6402 !important; text-decoration:underline !important; text-underline-offset:2px !important; transform:none !important; white-space:nowrap !important; overflow:visible !important; text-overflow:clip !important; letter-spacing:normal !important; transition:color .12s ease !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] > .ant-btn + .ant-btn {
+  margin-left:8px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] :is(.ant-btn,.dajie-op-entry,.dajie-text-operation):hover:not(:disabled):not([aria-disabled="true"]) {
+  color:#FF7A45 !important; background:transparent !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] :is(.ant-btn,.dajie-op-entry,.dajie-text-operation):active:not(:disabled):not([aria-disabled="true"]) {
+  color:#D46B08 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] :is(.ant-btn,.dajie-op-entry,.dajie-text-operation):is(:disabled,[aria-disabled="true"],.ant-btn-disabled) {
+  color:rgba(0,0,0,.25) !important; text-decoration:none !important; background:transparent !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .ant-btn > .ant-btn-icon,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] td[data-dj-list-op] .ant-btn > [class*="anticon"] {
+  display:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="cscec-widget-2"] [data-dj-common-list] [data-dj-list-data-table] > tbody > tr > td:nth-child(9):not([data-dj-list-op]):not([class*="ant-table-cell-fix-"]) {
+  position:relative !important; right:auto !important; inset-inline-end:auto !important; z-index:auto !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="cscec-widget-2"] [data-dj-common-list] [data-dj-list-data-table] > tbody > tr > td:nth-child(9):not([data-dj-list-op]):not([class*="ant-table-cell-fix-"])::after {
+  content:none !important; box-shadow:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar {
+  display:block; position:relative; box-sizing:border-box; flex:0 0 8px !important; height:8px !important; min-height:8px !important; max-height:8px !important; margin:0 !important; padding:0 !important; width:100% !important; background:#FAFAFA; border-radius:0 0 var(--dj-list-radius) var(--dj-list-radius); cursor:pointer; touch-action:none; outline-offset:-1px; z-index:3;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar[hidden] {
+  display:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xthumb {
+  position:absolute; top:0; left:0; height:8px; border-radius:4px; background:#D9D9D9; cursor:grab; touch-action:none;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar:is(:hover,:focus-visible) .dj-list-xthumb {
+  background:#BFBFBF;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar:active .dj-list-xthumb {
+  cursor:grabbing;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] [data-dj-common-list] {
+  --dj-list-radius:12px; border:0 !important; border-radius:0 0 12px 12px !important; flex:1 1 auto !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] [data-dj-common-list] [data-dj-list-head-table] > thead > tr > th {
+  border-top-left-radius:0 !important; border-top-right-radius:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] [data-dj-common-list] [data-dj-list-header] {
+  border-radius:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] .route-set-table {
+  overflow:hidden !important; min-height:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] > .container-business-content,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-routes-table"] .route-set-table {
+  border-radius:0 0 12px 12px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="route-operation-steps-table"] > .container-business-content,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="route-operation-steps-table"] .route-set-table {
+  border-radius:12px 12px 0 0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .dj-plk-inner {
+  border-radius:12px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .plk-tools {
+  border-radius:12px 12px 0 0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .plk-cards {
+  border-radius:0 0 12px 12px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .plk-card:not(.on):hover {
+  background:#FAFAFA !important; border-color:#D9D9D9 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .plk-card.on,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="routes-structure-tree"] .plk-card.on:hover {
+  background:#FFF7E6 !important; border-color:#EE6402 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .production-parent-model {
+  display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; grid-template-rows:auto auto !important; align-items:center !important; row-gap:4px !important; column-gap:12px !important; position:relative !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .production-parent-model-title {
+  grid-column:1 !important; grid-row:1 !important; align-self:center !important; margin:0 !important; line-height:26px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .production-parent-model-info {
+  grid-row:2 !important; grid-column:1/-1 !important; flex-wrap:wrap !important; margin:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-view-switch {
+  grid-row:1 !important; grid-column:2 !important; justify-self:end !important; align-self:center !important; position:static !important; inset:auto !important; height:32px !important; margin:0 !important; transform:none !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-view .pm-table-scroll {
+  border-radius:8px !important; border:1px solid #D9D9D9 !important; overflow:auto !important; max-width:100% !important; scrollbar-width:auto !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll > table {
+  width:100% !important; min-width:560px !important; border-collapse:separate !important; border-spacing:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll th,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td {
+  padding:10px 8px !important; height:44px !important; font-size:14px !important; line-height:22px !important; border-bottom:1px solid rgba(0,0,0,.05) !important; text-align:left !important; vertical-align:middle !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll th {
+  position:sticky !important; top:0 !important; background:#FAFAFA !important; z-index:3 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll tbody tr:hover > td {
+  background:#FAFAFA !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll th:last-child,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td.pm-ops {
+  position:sticky !important; right:0 !important; white-space:nowrap !important; min-width:88px !important; text-align:left !important; background:#fff;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll th:last-child {
+  background:#FAFAFA !important; z-index:5 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td.pm-ops {
+  z-index:2 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll th:last-child::after,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td.pm-ops::after {
+  content:""; position:absolute; inset:0 auto 0 -10px; width:10px; box-shadow:inset -2px 0 2px rgba(0,0,0,.04); pointer-events:none;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td.pm-ops > [data-pm-act] {
+  margin-left:0 !important; margin-right:8px !important; font-size:14px !important; font-weight:400 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-container-id="production-resource-table"] .pm-table-scroll td.pm-ops > [data-pm-act]:last-child {
+  margin-right:0 !important;
+}
+
+/* Shared list tokens for the native HTML tables in production statistics and modeling. */
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-host] {
+  --dj-list-radius:8px; --dj-list-hover:#FAFAFA; --dj-list-selected:#FFF7E6; --dj-list-line:rgba(0,0,0,.05); min-width:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] {
+  width:100% !important; max-width:100% !important; box-sizing:border-box !important; border:1px solid #D9D9D9 !important; border-radius:var(--dj-list-radius) !important; overflow:auto !important; max-height:var(--dj-plain-max-height,440px) !important; scrollbar-width:auto !important; scrollbar-color:auto !important; background:#fff !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port]::-webkit-scrollbar {
+  width:8px !important; height:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port]::-webkit-scrollbar-thumb {
+  background:#D9D9D9 !important; border-radius:4px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table {
+  width:100% !important; border-collapse:separate !important; border-spacing:0 !important; margin:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .production-order-data-wrap[data-dj-plain-list-port] > table {
+  min-width:1060px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > thead > tr > th,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr > td {
+  height:44px !important; padding:10px 8px !important; font-size:14px !important; line-height:22px !important; box-sizing:border-box !important; border:0 !important; border-bottom:1px solid var(--dj-list-line) !important; text-align:left !important; vertical-align:middle !important; white-space:nowrap !important; color:rgba(0,0,0,.85) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > thead > tr > th {
+  position:sticky !important; top:0 !important; z-index:3 !important; background:#FAFAFA !important; font-weight:500 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr > td {
+  background:#fff !important; font-weight:400 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > thead > tr > th:first-child,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr > td:first-child {
+  padding-left:16px !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr:not(:is(.is-selected,.ant-table-row-selected,[aria-selected="true"])):hover > td {
+  background:var(--dj-list-hover) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr:is(.is-selected,.ant-table-row-selected,[aria-selected="true"]) > td {
+  background:var(--dj-list-selected) !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] > table > tbody > tr:last-child > td {
+  border-bottom:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port]:has(+ .dj-list-xbar:not([hidden])) {
+  border-bottom:0 !important; border-radius:8px 8px 0 0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-host] > .dj-list-xbar:not([hidden]) {
+  border:1px solid #D9D9D9 !important; border-top:0 !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port].pm-table-scroll th:last-child {
+  z-index:5 !important;
+}
+
+/* Selection column aligns its native checkbox center in both header and body. */
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-head-table] > thead > tr > th.ant-table-selection-column:first-child,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-data-table] > tbody > tr:not(.ant-table-measure-row) > td.ant-table-selection-column:first-child {
+  padding-left:8px !important; padding-right:8px !important; text-align:center !important;
+}
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar:focus-visible {
+  outline:1px solid #EE6402 !important;
+  outline-offset:-1px;
+}
+
+/* Project grid disables pointer events on its generic content layer. Native scrolling
+   and the shared slider remain interactive without changing business click handlers. */
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) .ant-table-wrapper[data-dj-common-list] [data-dj-list-port],
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xbar,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) :is(.ant-table-wrapper[data-dj-common-list],[data-dj-plain-list-host]) .dj-list-xthumb,
+body .preview-mode .content-grid-canvas:not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__):not(#__dj_list_common__) [data-dj-plain-list-port] {
+  pointer-events:auto !important;
+}

@@ -1,0 +1,113 @@
+/* ============================================================
+   2026-12-11 布局错位与全站底部内边距统一（最后加载，高优先级覆盖）
+   仅作用于预览模式 .content-grid-canvas，主文件零外链不受影响
+   ------------------------------------------------------------
+   2026-12-11 17:0x 定版：全站 9 页 canvas 底部内边距统一 24px。
+   已用 CDP 逐页截图验证：工艺路线/产品管理/工单排期/生产监控这四类
+   「固定高度 grid」页面强制加 24px 后截图零像素差异——它们底部本就是
+   撑满的空白区，padding 只吃空白、不压缩任何可见内容。
+   上一版撤销这4页是误判（只看 y 数字变化，忽略视觉无损），本版恢复全站统一。
+   ============================================================ */
+
+/* 1) 全站右侧页面大背景卡片（.content-grid-canvas）底部内边距统一 24px。
+   原本：项目列表/工单列表/生产建模/工序管理/用户管理 = 16px；工单排期/工艺路线/产品管理/生产监控 = 0px。
+   用双 :not(#id) + 重复类提到高优先级，本文件最后加载故胜出。
+   实测 9 页强制 24px 均零像素差异（内容/控件位置不变），仅底部留白统一。 */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-padfix-never):not(#dajie-padfix-never2) {
+  padding-bottom: 24px !important;
+}
+
+/* 3) 生产建模「新建模型」按钮下沉修复（从无版本号的 dajie-orange-design-spec-v2.css 迁移至此，
+      确保用户浏览器加载最新样式）。原 top:21px→实际 y159，比同排控件 y143 低16px；
+      改 top:5px → y143 齐平。此处用同等优先级复写，覆盖被缓存的旧规则。 */
+body .preview-mode .content-grid-canvas > .grid-container[data-container-id="production-model-actions"]:not(#dajie-btnfix) .canvas-button-group .ant-btn.ant-btn-primary {
+  top: 5px !important;
+}
+
+/* 4) 工单排期卡片页头工具栏两侧贴齐（17:2x 修正版）
+   ------------------------------------------------------------
+   上一版用负 margin（左 -38 / 右 -16）把控件推到 214..1885，虽然"贴齐"了 canvas，
+   但 .weekly-schedule / .container-business-content 都是 overflow:hidden（230..1869），
+   结果控件左右各被裁掉 16px：项目下拉框左边框和首字被切、右侧"今天"按钮右边框被切，
+   视觉上反而更像"没对齐 + 错位"。本版整块替换为「去掉多余内边距」的做法：
+
+   结构链：grid-container(214..1885, padding 0 16) > container-business-content(230..1869)
+           > .weekly-schedule{display:grid; grid-template-columns:auto 1fr}
+             ├─ 列1 = .weekly-schedule-toolbar（页面标题列，标题已被去标题补丁隐藏，
+             │        只剩 padding 6+16=22px 的空列 → 这就是"多余的内边距"）
+             └─ 列2 = .weekly-schedule-controls（原生 252..1869，左间隙 38 = 16 容器内边距 + 22 空列）
+
+   修法：把标题列宽度归零 + 清掉它的 padding，控件行自然回到容器内容区 230..1869，
+        左右各 16px 卡片内边距，与全站其他卡片页头（内容区同为 230..1869）完全一致，
+        且不再越界、不再被裁切。甘特区 .weekly-schedule-main 是 grid-column:1/-1，位置不变。 */
+body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule {
+  grid-template-columns: 0px minmax(0, 1fr) !important;
+}
+body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-toolbar {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-controls {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ============================================================
+   5) 2026-12-11 17:3x 定版：卡片底部 24px 间隙 + 页头带满宽 + 控件垂直居中
+   ------------------------------------------------------------
+   问题 1「卡片底部还有背景」：
+     .page-content.canvas-page-surface 高度 846（88..934，底部正好留 24px 灰底），
+     但 .content-grid-canvas 用 height:100% 也拿到 846，却被前面的面包屑行（22+12=34px）
+     往下推 34px → 卡片底边 968，越过视口底 10px，卡片直接压到屏幕最下方，
+     看起来"卡片底部一整片白背景"。修法：卡片高度 = calc(100% - 34px) → 底边 934。
+
+   问题 2「卡片内部底部空一大块白」：
+     卡片是 14 行网格，.grid-container 只占 13 行（grid-row:1/span 13），
+     底部永远空出 1 行 + 间距 ≈ 59px；且 grid-container 自带 16px 底部内边距。
+     修法：grid-container 改 grid-row:1/-1 撑满 + margin-top/padding 归零，
+     卡片改 padding-top:16px 补偿 → 内容底边 = 卡片底边 - 24px（正好 24px 内边距）。
+
+   问题 3「渐变位置两边还有间隙」：
+     页头那条浅灰渐变其实是 .weekly-schedule::before（白底 58px 高 + box-shadow 0 2px 4px），
+     宽度跟着 .weekly-schedule 走 = 230..1869，左右各留 16px 白缝。
+     修法：把 .weekly-schedule 撑到卡片全宽（grid-container 去掉左右 16px 内边距），
+     再用 padding 0 16px 把控件退回 230..1869（位置一像素不动），
+     ::before 用负 margin 反向出血 -16px + width calc(100% + 32px) → 214..1885 满宽。
+
+   问题 4「控件上下不居中」：
+     页头带范围 = 卡片顶 122 → 阴影底 200，中心 159；控件原来在 138..196 行内居中（中线 167），
+     比页头带中心低 8px。修法：控件行加 padding-bottom:16px，
+     内容区变 138..180 → 控件中线 159，与页头带中心重合（上下各 21px 留白）。
+   ============================================================ */
+
+/* 5.1 卡片高度扣掉面包屑行，底边落在 视口 - 24px */
+html body .preview-mode .page-content.canvas-page-surface:has(> .dajie-breadcrumb-bar) > .content-grid-canvas.content-grid-canvas:not(#dajie-cardfit-never) {
+  height: calc(100% - 34px) !important;
+}
+
+/* 5.2 工单排期：卡片顶部 16px 补偿 + 内容容器撑满所有网格行 */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-gantt-never):has([data-container-id="orders-schedule-gantt"]) {
+  padding-top: 16px !important;
+}
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-gantt-never):has([data-container-id="orders-schedule-gantt"]) > .grid-container.grid-container {
+  grid-row: 1 / -1 !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+}
+
+/* 5.3 工单排期：页头带满宽（.weekly-schedule 撑到卡片全宽，控件用 padding 退回原位） */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-gantt-never):has([data-container-id="orders-schedule-gantt"]) .weekly-schedule.weekly-schedule {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-gantt-never):has([data-container-id="orders-schedule-gantt"]) .weekly-schedule.weekly-schedule::before {
+  margin-left: -16px !important;
+  width: calc(100% + 32px) !important;
+}
+
+/* 5.4 工单排期：控件在页头带内上下居中 */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-gantt-never):has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-controls.weekly-schedule-controls {
+  padding-bottom: 16px !important;
+}

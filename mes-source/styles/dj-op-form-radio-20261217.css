@@ -1,0 +1,10 @@
+
+/* 工序编辑弹窗：是/否 单选按钮（大界规范 .demo-rd：16 圆点 / 8 内点 / #EE6402 / #D9D9D9） */
+.production-process-form-body .dj-rd-group{display:flex;align-items:center;gap:24px;height:32px;margin-top:8px;box-sizing:border-box}
+.production-process-form-body .dj-rd{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:22px;color:rgba(0,0,0,.85);cursor:pointer;user-select:none;white-space:nowrap}
+.production-process-form-body .dj-rd-dot{width:16px;height:16px;border-radius:50%;border:1px solid #D9D9D9;background:#fff;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s;flex:none;box-sizing:border-box}
+.production-process-form-body .dj-rd-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#EE6402;transform:scale(0);transition:transform .15s}
+.production-process-form-body .dj-rd:hover .dj-rd-dot{border-color:#EE6402}
+.production-process-form-body .dj-rd.is-checked .dj-rd-dot{border-color:#EE6402}
+.production-process-form-body .dj-rd.is-checked .dj-rd-dot::after{transform:scale(1)}
+.production-process-form-body .production-standard-time{margin-top:8px}

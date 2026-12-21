@@ -1,0 +1,33 @@
+@layer mesSurfaces {
+  /* Use one 8px gap between each toolbar and the content immediately below. */
+  body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list {
+    gap:8px !important;
+  }
+  body.dajie-page-nest .nesting-task-list > header {
+    margin-bottom:0 !important;
+  }
+  body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar {
+    padding-bottom:0 !important;
+  }
+  body.dajie-page-model .content-grid-canvas > [data-container-id="project-detail-tree"] {
+    padding-top:8px !important;
+  }
+  .preview-mode [data-container-id="operations-filter"] .canvas-filter-item.type-text {
+    flex:0 1 420px !important;
+    width:420px !important;min-width:0 !important;max-width:100% !important;
+  }
+  .preview-mode [data-container-id="operations-filter"] .canvas-filter-item.type-text input {width:100% !important;}
+  .preview-mode .production-resource-search-info {
+    grid-column:1/-1;grid-row:2;
+    margin:0;color:#595959;font-size:13px;line-height:22px;
+    overflow-wrap:anywhere;
+  }
+  .preview-mode .pm-table-scroll td.pm-search-empty {
+    height:88px !important;color:#8c8c8c !important;text-align:center !important;
+  }
+  @media(max-width:1200px) {
+    .preview-mode [data-container-id="operations-filter"] .canvas-filter-item.type-text {
+      flex:1 1 280px !important;width:auto !important;max-width:420px !important;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+
+.cut-report-name{display:flex;align-items:center;gap:8px;min-width:0}
+.cut-report-name input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:#EE6402;cursor:pointer;flex-shrink:0}
+.cut-report-name>span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.cut-report-done{font-size:11px;color:#389e0d;background:#f6ffed;border:1px solid #b7eb8f;border-radius:3px;padding:0 5px;line-height:18px;flex-shrink:0}
+.cut-report-time{width:100%;border:1px solid #d9d9d9;border-radius:4px;padding:2px 6px;font-size:12px;color:#262626;background:#fff;min-width:0}
+.cut-report-time:focus{border-color:#EE6402;outline:none;box-shadow:0 0 0 2px rgba(238,100,2,.12)}
+.work-order-report-modal .nd-nesting-meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 12px;margin-bottom:10px;border:1px solid #f0f0f0;border-radius:6px;background:#fafafa;font-size:13px;color:#595959}

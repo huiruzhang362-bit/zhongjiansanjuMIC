@@ -1,0 +1,152 @@
+/* 品牌资源保持原样，使用 background-size 让 SVG 真实按比例缩放。 */
+@layer mesSurfaces {
+  .preview-mode .layout-brand > .anticon-database {
+    width:20px !important; height:24px !important;
+  }
+  .preview-mode .layout-brand > .anticon-database::before {
+    content:"" !important; background-image:url("data:image/svg+xml,%3Csvg%20overflow%3D%22visible%22%20style%3D%22display%3A%20block%3B%22%20width%3D%2224.0078%22%20height%3D%2230%22%20viewBox%3D%220%200%2024.0078%2030%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20id%3D%22Group%2013%22%3E%0A%3Cpath%20id%3D%22Union%22%20d%3D%22M6.6%208.40028V5.40029H3V8.40028H0V12.0003H3V15.0003H6.6V12.0003H9.6V8.40028H6.6Z%22%20fill%3D%22%23EE6402%22%2F%3E%0A%3Cpath%20id%3D%22Rectangle%206%22%20d%3D%22M6.59375%2022.7991L6.59375%2029.9991L2.99375%2029.9991L2.99375%2019.1991L6.59375%2022.7991Z%22%20fill%3D%22%23EE6402%22%2F%3E%0A%3Cg%20id%3D%22Union_2%22%3E%0A%3Cpath%20d%3D%22M3.00781%203.6V0H22.2078V17.7333C22.2078%2019.2061%2021.0139%2020.4%2019.5411%2020.4H14.1078L24.0078%2030H16.2078L3.00781%2016.8H17.2745C18.0109%2016.8%2018.6078%2016.203%2018.6078%2015.4667V3.6H3.00781Z%22%20fill%3D%22%23EE6402%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A");
+    background-size:contain; background-repeat:no-repeat; background-position:center;
+    width:calc(22px * 24.0078 / 30) !important;height:22px !important;
+  }
+  .preview-mode .layout-header .layout-brand {gap:10px !important;}
+
+  /* 抽屉 v2.0：顶端避开页头、左侧 8px 圆角、半透明浮动面板、标题和正文共用边线。 */
+  .ant-drawer.ant-drawer-right .ant-drawer-content-wrapper {
+    top:64px !important;bottom:0 !important;height:auto !important;
+    max-width:100vw !important;border-radius:8px 0 0 8px !important;
+    border-top:1px solid #d9d9d9 !important;overflow:hidden !important;
+    background:rgba(255,255,255,.9) !important;box-shadow:none !important;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-mask {
+    top:64px !important;background:rgba(0,0,0,.45) !important;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-content {
+    background:transparent !important;box-shadow:none !important;
+    border-radius:8px 0 0 8px !important;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-header {
+    height:36px !important;min-height:36px !important;flex:none !important;
+    margin:24px 24px 0 16px !important;padding:0 16px 0 11px !important;
+    border:0 !important;border-left:5px solid #ee6402 !important;border-radius:2px !important;
+    background:linear-gradient(90deg,#3d3d3d,rgba(61,61,61,.03)) !important;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-header-title {align-items:center !important;gap:8px !important;}
+  .ant-drawer.ant-drawer-right .ant-drawer-title {font-size:14px !important;line-height:22px !important;font-weight:500 !important;}
+  .ant-drawer.ant-drawer-right .ant-drawer-close {
+    color:rgba(0,0,0,.65) !important;
+    width:24px !important;height:24px !important;display:inline-flex !important;
+    align-items:center;justify-content:center;margin:0 !important;padding:0 !important;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-close:hover {color:#ee6402 !important;background:rgba(238,100,2,.08) !important;}
+  .ant-drawer.ant-drawer-right .ant-drawer-close .anticon {font-size:14px !important;}
+  .ant-drawer.ant-drawer-right .ant-drawer-body {
+    padding:8px 24px 24px 16px !important;overflow-x:auto !important;overflow-y:auto !important;min-height:0 !important;
+    background:transparent !important;scrollbar-width:thin;scrollbar-color:#d9d9d9 transparent;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-footer {
+    background:transparent !important;border-top:1px solid #f0f0f0 !important;
+    display:flex !important;justify-content:flex-end !important;align-items:center !important;gap:12px !important;
+    padding:16px 24px !important;
+  }
+  .ant-drawer.ant-drawer-right .ant-drawer-footer .ant-btn {height:32px !important;}
+  .ant-drawer.ant-drawer-right .ant-table-wrapper {background:#fff !important;border-radius:6px !important;max-width:100% !important;overflow-x:auto !important;}
+  .ant-drawer.ant-drawer-right .ant-table-tbody > tr.ant-table-row > td {font-size:14px !important;line-height:22px !important;}
+  .ant-drawer .ant-table-measure-row,.ant-drawer .ant-table-measure-row > td {
+    height:0 !important;min-height:0 !important;padding:0 !important;border:0 !important;
+    line-height:0 !important;font-size:0 !important;visibility:hidden !important;
+  }
+  /* 内容视图切换采用页级 Tabs。日期筛选的分段控件仍遵守筛选规范。 */
+  .ant-drawer .nd-tabs {
+    display:flex !important;align-items:center !important;gap:24px !important;
+    margin:0 0 12px !important;padding:0 !important;
+    border-bottom:1px solid #f0f0f0 !important;background:transparent !important;
+  }
+  .ant-drawer .nd-tabs button {
+    height:40px !important;padding:9px 0 !important;line-height:20px !important;font-size:14px !important;font-weight:400 !important;
+    border:0 !important;border-radius:0 !important;border-bottom:2px solid transparent !important;
+    color:#595959 !important;background:transparent !important;box-shadow:none !important;white-space:nowrap;
+  }
+  .ant-drawer .nd-tabs button.on {
+    color:#ee6402 !important;font-weight:500 !important;border-bottom-color:#ee6402 !important;background:transparent !important;
+  }
+  .ant-drawer .nd-tabs button:hover {color:#ee6402 !important;}
+  .ant-drawer .nd-tabs button:focus-visible {outline:2px solid #ee6402;outline-offset:2px;}
+  @media(max-width:700px) {
+    .ant-drawer.ant-drawer-right .ant-drawer-header {margin-right:16px !important;}
+    .ant-drawer.ant-drawer-right .ant-drawer-body {padding-right:16px !important;}
+    .ant-drawer .nd-tabs {gap:20px !important;}
+  }
+
+  /* 管材套料的两类 Ant Select 均为当前版本的 content + suffix 结构。 */
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout .ant-select {
+    display:flex !important;flex-direction:row !important;align-items:center !important;
+    box-sizing:border-box !important;min-height:32px !important;height:auto !important;
+    padding:0 10px !important;gap:6px !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select .ant-select-content {
+    flex:1 1 auto !important;min-width:0 !important;min-height:30px !important;
+    display:flex !important;align-items:center !important;align-content:center !important;padding:0 !important;margin:0 !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select .ant-select-content-item {
+    align-self:center !important;align-items:center !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select-multiple .ant-select-content-item-prefix:has(.ant-select-placeholder) {
+    flex:none !important;display:flex !important;align-items:center !important;height:22px !important;
+    min-width:max-content !important;max-width:none !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select-multiple .ant-select-content-item-prefix .ant-select-placeholder {
+    width:auto !important;max-width:none !important;min-width:max-content !important;overflow:visible !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select-multiple:has(.ant-select-placeholder) .ant-select-content-item-suffix {
+    margin-left:4px !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select .ant-select-placeholder {
+    position:static !important;inset:auto !important;transform:none !important;
+    font-size:14px !important;line-height:22px !important;font-weight:400 !important;white-space:nowrap;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select .ant-select-suffix {
+    position:static !important;inset:auto !important;transform:none !important;margin:0 !important;
+    flex:0 0 12px !important;width:12px !important;height:16px !important;
+    align-self:center !important;display:flex !important;align-items:center !important;justify-content:center !important;
+  }
+  body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-select .ant-select-suffix .anticon {
+    font-size:12px !important;width:12px !important;height:12px !important;line-height:12px !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-related-products {
+    display:inline-flex;vertical-align:middle;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-related-product {
+    display:block;padding:2px 8px;border-radius:4px;background:#f5f5f5;color:#595959;
+    font-size:13px;line-height:20px;white-space:normal;overflow-wrap:anywhere;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-related-empty {color:#8c8c8c;}
+  body.dajie-page-nest .nesting-task-list .nesting-task-actions {
+    display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:8px !important;white-space:nowrap !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-task-actions button {flex:none !important;}
+  body.dajie-page-nest .nesting-task-list .nesting-task-batch {
+    box-sizing:border-box;min-height:48px !important;border:1px solid #f0f0f0;
+    border-radius:6px;background:#fafafa !important;padding:7px 12px !important;
+    display:flex !important;align-items:center !important;justify-content:flex-end !important;gap:8px !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-task-batch-count {
+    color:#595959 !important;font-size:14px !important;line-height:22px !important;font-weight:400 !important;
+    margin-right:auto !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-task-batch button:not(:disabled) {
+    color:#595959 !important;background:#fff !important;border-color:#d9d9d9 !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-task-batch button:not(:disabled):hover {
+    border-color:#ee6402 !important;color:#ee6402 !important;
+  }
+  body.dajie-page-nest .nesting-task-list .nesting-task-batch button:disabled {
+    color:#bfbfbf !important;background:#f5f5f5 !important;border-color:#d9d9d9 !important;
+  }
+  @media(max-width:1024px) {
+    body.dajie-page-nest .nesting-task-list .nesting-task-batch {padding:7px 8px !important;gap:6px !important;}
+  }
+  @media(max-width:600px) {
+    body.dajie-page-nest .nesting-task-list .nesting-task-batch-count {flex:1 1 100%;}
+  }
+}

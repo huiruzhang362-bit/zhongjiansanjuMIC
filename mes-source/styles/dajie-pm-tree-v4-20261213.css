@@ -1,0 +1,143 @@
+
+/* ============================================================================
+ * 生产建模页 · 左侧树：单一外框 + demo 一键展开/折叠  dajie-pm-tree-v4
+ * ----------------------------------------------------------------------------
+ * 1) 去掉嵌套双框：外层 SECTION 只留 1px #e8e8e8 / 8px；内层
+ *    .container-business-content 的 1px #d9d9d9 / 6px / 白底 全部抹平。
+ *    同时压掉原页面 padding 4px 0 12px 12px（内框缩进来源）。
+ * 2) 树头 46px 浅灰底 + 下边框，右侧新增 demo 同款「一键折叠/展开」按钮。
+ * 3) 树节点数据/层级/交互不动；只调容器与间距。
+ * ========================================================================== */
+
+/* ---------- A. 外层容器：唯一的一个框 ---------- */
+body .preview-mode .content-grid-canvas:has(.canvas-tree-content) > .grid-container[data-container-id="production-resource-tree"] {
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+/* ---------- B. 抹平内层框（双框的来源） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .container-business-content,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .canvas-tree-content {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  overflow: visible !important;
+}
+
+/* ---------- C. 树头：46px 浅灰底 + 下边框 + 右侧按钮横排 ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .factory-model-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  flex: 0 0 46px !important;
+  padding: 0 12px 0 16px !important;
+  margin: 0 !important;
+  background: #fcfcfd !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .fm-title-text {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: #1f1f1f !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+
+/* ---------- D. 一键展开/折叠按钮：复刻 demo .tree-action-btn ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #595959 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  flex: none !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background .2s, color .2s, border-color .2s !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn:hover {
+  background: #fff4ea !important;
+  color: #ee6402 !important;
+  border-color: #ffd7b8 !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn:active {
+  background: #ffeadb !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn:focus-visible {
+  outline: 2px solid #ee6402 !important;
+  outline-offset: 1px !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex: none !important;
+  display: block !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .dajie-tree-all-btn[disabled] {
+  opacity: .55 !important;
+  cursor: default !important;
+}
+
+/* ---------- E. 树区：白底 8/8/12，内部滚动 ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .tree-directory {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: 8px 8px 12px !important;
+  margin: 0 !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* ---------- F. 树内部再清理：不留任何额外框/底 ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .directory-list,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-list,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-list-holder,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-list-holder-inner {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}

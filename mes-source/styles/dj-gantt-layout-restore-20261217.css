@@ -1,0 +1,11 @@
+
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule{position:relative;display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:40px minmax(0,1fr) auto;gap:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;height:100%;min-height:0;overflow:hidden}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-toolbar{grid-column:1;grid-row:1;display:flex;align-items:center;min-height:40px;padding:0 16px 0 6px;border-bottom:0}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-controls{grid-column:2;grid-row:1;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:0;min-height:40px;background:transparent}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-main{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;min-height:0;contain:size;margin:0 24px}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-main>.weekly-schedule-content{flex:1;min-height:0}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-grid-head,body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-grid-body,body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-row{width:max-content}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-content{scrollbar-width:none}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-controls .weekly-schedule-filters{flex:0 0 auto!important;width:auto!important;min-width:0!important;justify-content:flex-start!important;gap:8px!important}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule-controls .dajie-filter-actions{margin-left:0!important;justify-content:flex-start!important;flex:0 0 auto!important}
+body .preview-mode .content-grid-canvas:has(.weekly-schedule) .weekly-schedule .dajie-gantt-hscroll{grid-column:1/-1;grid-row:3;height:14px;overflow-x:scroll;overflow-y:hidden;box-sizing:border-box;margin:0 24px;scrollbar-width:thin;scrollbar-color:#D9D9D9 transparent}

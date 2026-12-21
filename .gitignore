@@ -1,0 +1,11 @@
+# Generated local metadata and caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.cache/
+*.tmp-*
+*.dedup-tmp
+# Local snapshots / test runs are not source code
+/assets/备份/
+/assets/临时测试/*.html
+# Keep IFC fixtures and documentation, do not ignore project data.

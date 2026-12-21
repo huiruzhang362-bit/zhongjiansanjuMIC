@@ -1,0 +1,71 @@
+
+/* ==============================================================================
+ * 管材套料页 UI 重构（Ant Design 规范）
+ * 范围：仅 body.dajie-page-nest（页面级隔离，抽屉套料详情走 portal 不受影响）
+ * 保留：新建套料/查询/重置按钮现有样式（见 align 块 X25/X26 段与按钮内联变量）
+ * 设计令牌：主橙 #EE6402 / 分隔线 #f0f0f0 / 控件边 #d9d9d9 / 主文本 #262626
+ *           次文本 #595959 / 弱文本 #8c8c8c / 圆角 卡8 控件6 按钮4
+ * ============================================================================== */
+/* ---- A. 骨架：tabs 一行、工具栏、表格卡自上而下 16px 节奏，清除历史位移链 ---- */
+body.dajie-page-nest [data-container-id="project-section-tabs-project-nesting-page"]{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+body.dajie-page-nest [data-container-id="project-section-tabs-project-nesting-page"] .ant-tabs-nav{margin:0!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"]{background:transparent!important;border:none!important;box-shadow:none!important;margin:16px 0 0!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"]{margin:16px 0 0!important;padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout{position:static!important;transform:none!important}
+/* ---- B. 工具栏（表单区）：AntD 32px 控件 / 6px 圆角 / 统一间距 ---- */
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-text{flex:0 0 260px}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-text > input.ant-input{height:32px!important;min-height:32px!important;border-radius:6px!important;border-color:#d9d9d9!important;background:#fff!important;font-size:13px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-text > input.ant-input:hover{border-color:#EE6402!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-text > input.ant-input:focus{border-color:#EE6402!important;box-shadow:0 0 0 2px rgba(238,100,2,.1)!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-multiSelect .ant-select,
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-select .ant-select{height:32px!important;border-radius:6px!important;font-size:13px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-multiSelect .ant-select-content,
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-select .ant-select-content{min-height:30px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-multiSelect .ant-select-placeholder,
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-item.type-select .ant-select-placeholder{font-size:13px!important;color:#bfbfbf!important}
+/* ---- C. 表格卡：白卡 8px 圆角；标题行整行折叠置 0（标题/计数/提示已删，批量组外浮至工具栏行） ---- */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list{margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;height:100%!important;overflow:visible!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list > header{display:block!important;position:relative!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:none!important;background:#fff!important;overflow:visible!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list > header > strong{display:none!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .dajie-count-badge{display:none!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-batch{position:absolute!important;display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:0!important;z-index:5!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-batch > span{font-size:13px!important;color:#595959!important;font-weight:400!important;white-space:nowrap!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-batch > button.ant-btn{height:32px!important;padding:0 12px!important;border-radius:6px!important;font-size:13px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-batch .ant-btn[disabled]{color:#bfbfbf!important;background:#fff!important;border-color:#d9d9d9!important}
+/* 表格圆角改由内层表格自裁（外层卡 overflow 已放开供批量组外浮） */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list .ant-table-wrapper{border-radius:8px!important;overflow:hidden!important}
+/* ---- D. 表格：AntD 表格规范（#fafafa 表头、行 hover、分隔线、列宽比例） ---- */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table{background:#fff!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table-thead > tr > th{background:#fafafa!important;color:#595959!important;font-weight:600!important;font-size:13px!important;padding:11px 12px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table-thead > tr > th::before{display:none!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table-tbody > tr > td{padding:12px!important;border-bottom:1px solid #f0f0f0!important;font-size:13px!important;color:rgba(0,0,0,.88)!important;white-space:normal!important;word-break:break-word!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table-tbody > tr:hover > td{background:#fafafa!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table-tbody > tr.ant-table-row-selected > td{background:rgba(238,100,2,.06)!important}
+/* 列宽：勾选 44px 固定 + 其余比例 */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(1){width:44px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(2){width:12%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(3){width:11%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(4){width:13%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(5){width:7%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(6){width:7%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(7){width:10%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(8){width:5%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(9){width:16%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .ant-table colgroup col:nth-child(10){width:17%!important}
+/* ---- E. 操作列：AntD link 按钮（橙色文字、无边框、换行整齐） ---- */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-actions{display:flex!important;flex-wrap:wrap!important;gap:6px 12px!important;justify-content:flex-start!important;align-items:center!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-actions .ant-btn{height:22px!important;padding:0!important;margin:0!important;border:none!important;background:transparent!important;box-shadow:none!important;color:#EE6402!important;font-size:13px!important;line-height:22px!important;white-space:nowrap!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-actions .ant-btn:hover{color:#FF7A45!important;background:transparent!important;border-color:transparent!important}
+/* ---- F. 状态步骤（nsp）与材质胶囊（AntD tag 规范） ---- */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nsp{min-width:0!important;max-width:100%!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nsp-steps{font-size:12px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nsp-desc{font-size:12px!important;color:#8c8c8c!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .dajie-status-tag{display:inline-flex!important;align-items:center!important;font-size:12px!important;line-height:20px!important;padding:0 8px!important;border-radius:4px!important;gap:5px!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .dajie-status-tag.is-done{background:#f6ffed!important;border:1px solid #b7eb8f!important;color:#389e0d!important}
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .dajie-status-tag.is-pending{background:#fff7e6!important;border:1px solid #ffd591!important;color:#d46b08!important}
+/* ---- G. 新建套料弹窗容器（AntD Modal 规范；内部业务布局不动） ---- */
+.ant-modal.nesting-task-modal .ant-modal-content{border-radius:8px!important;overflow:hidden}
+.ant-modal.nesting-task-modal .ant-modal-header{padding:16px 24px!important;border-bottom:1px solid #f0f0f0!important;margin:0!important;border-radius:0!important}
+.ant-modal.nesting-task-modal .ant-modal-title{font-size:16px!important;font-weight:600!important;color:#262626!important}
+.ant-modal.nesting-task-modal .ant-modal-body{padding:16px 24px!important}
+.ant-modal.nesting-task-modal .ant-modal-close{top:14px!important;right:20px!important}

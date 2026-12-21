@@ -1,0 +1,9 @@
+
+/* 工序管理表格：标准工时合并列 + 状态/套料标签（大界规范状态标签：24px 高、2px 圆角、12px 字号） */
+.dajie-op-std-cell{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.dajie-op-std-cell .editable-table-cell{flex:none!important}
+.dajie-op-std-val{font-size:13px!important;color:#262626!important;white-space:nowrap!important}
+.dajie-op-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:24px!important;padding:0 6px!important;border-radius:2px!important;font-size:12px!important;font-family:inherit!important;line-height:1!important;border:0!important;cursor:pointer!important;white-space:nowrap!important;flex:none!important;transition:background .15s,color .15s!important}
+.dajie-op-tag.dajie-tag-on{background:#F6FFED!important;color:#52C41A!important}
+.dajie-op-tag.dajie-tag-off{background:#F5F5F5!important;color:#595959!important}
+.dajie-op-tag:hover{filter:brightness(.97)}

@@ -1,0 +1,375 @@
+
+/* ============================================================================
+ * 生产建模页 · 按 demo 一比一对齐 + 新增列表视图切换  dajie-pm-align-v3
+ * ----------------------------------------------------------------------------
+ * 1) 间距/尺寸对齐 demo（树容器、树头、树区、节点、元信息条、内容头、网格）
+ * 2) 新增卡片/列表切换 + 列表(表格)视图（原页面没有，按 demo 补齐）
+ * 3) 树的结构/图标/交互一律不动，仅调间距
+ * 约束：不声明 position/z-index/pointer-events/visibility 破坏命中；投影按 demo
+ * ========================================================================== */
+
+/* ---------- A. 画布内边距（demo .page 20 28 24） ---------- */
+body .preview-mode .content-grid-canvas:has(.production-resource-cards) {
+  padding: 20px 28px 24px !important;
+}
+
+/* ---------- B. 左侧树容器：卡片化（demo .tree-card 1px #e8e8e8 / 8px） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] {
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .container-business-content,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .canvas-tree-content {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+/* ---------- C. 树头：46px 浅灰底 + 下边框（demo .card-header） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .factory-model-title {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #fcfcfd !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  box-sizing: border-box !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .fm-title-text {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1f1f1f !important;
+  line-height: 20px !important;
+}
+
+/* ---------- D. 树区：padding 8 8 12（demo .tree） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .tree-directory {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 8px 8px 12px !important;
+  background: #ffffff !important;
+}
+
+/* ---------- E. 树节点：32px 行高 / gap 7 / 圆角 6 / 13px（demo .tree-row） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-treenode {
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-node-content-wrapper {
+  height: 32px !important;
+  min-height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  line-height: 32px !important;
+  color: #1f1f1f !important;
+  transition: background-color .16s, color .16s !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-node-selected,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-tree"] .ant-tree-node-content-wrapper.ant-tree-node-selected {
+  background: #fff4ea !important;
+  color: #ee6402 !important;
+}
+
+/* ---------- F. 内容头：标题左 + 切换右（demo .content-head） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-header > strong {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1f1f1f !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-header > small {
+  margin-left: 10px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #595959 !important;
+}
+
+/* ---------- G. 元信息条：11×14 / 圆角 6 / #f7f8fa（demo .meta-bar） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model {
+  padding: 11px 14px !important;
+  margin: 12px 0 14px !important;
+  border-radius: 6px !important;
+  background: #f7f8fa !important;
+  border: 1px solid #f0f0f0 !important;
+  box-sizing: border-box !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model-info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 28px !important;
+  margin: 0 !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model-info > div {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model dt {
+  font-size: 13px !important;
+  color: #8c8c8c !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model dd {
+  font-size: 13px !important;
+  color: #1f1f1f !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+
+/* ---------- H. 卡片网格：4列 / gap 14 / 行高 190（demo .card-grid） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: 190px !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  align-content: start !important;
+  overflow: auto !important;
+  padding-right: 4px !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body.is-empty {
+  display: block !important;
+  grid-auto-rows: auto !important;
+}
+/* 列表视图时隐藏卡片网格 */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body.pm-hidden {
+  display: none !important;
+}
+
+/* ---------- I. 卡片：三段 grid + demo 视觉 ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body > .production-resource-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 8px;
+  row-gap: 0;
+  padding: 14px 14px 10px !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  transition: border-color .18s, box-shadow .18s !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body > .production-resource-card:hover {
+  border-color: #ffd7b8 !important;
+  box-shadow: 0 2px 10px rgba(238, 100, 2, .09) !important;
+}
+/* 拆平 title / actions 包裹层 */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > .production-resource-card-title,
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-actions {
+  display: contents !important;
+}
+/* 卡头：名称（覆盖原页面「标题两行化」：flex 1 1 100% + wrap，改回单行省略） */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > .production-resource-card-title > strong {
+  flex: 0 1 auto !important;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: #1f1f1f !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  height: 20px;
+}
+/* 卡头：类型标签（蓝胶囊+圆点） */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-type {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  height: 22px !important;
+  padding: 0 9px !important;
+  border-radius: 11px !important;
+  border: 0 !important;
+  background: #e8f3ff !important;
+  color: #1677ff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-type::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* 内容区：编码/备注 + 保留卡头下方那一行分隔线 */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: 9px;
+  column-gap: 12px;
+  margin: 10px 0 0 !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid #f0f0f0 !important;
+  border-bottom: 0 !important;
+  overflow: hidden;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl > div {
+  display: contents !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl dt {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  color: #8c8c8c !important;
+  white-space: nowrap;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl dd {
+  min-width: 0;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  color: #595959 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 操作区：底部下划线文字链接 */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action {
+  grid-row: 3;
+  align-self: end;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 2px 5px !important;
+  margin: 8px 0 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ee6402 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 22px !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action:nth-of-type(1) {
+  grid-column: 1;
+  justify-self: end;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action:nth-of-type(2) {
+  grid-column: 2;
+  justify-self: end;
+  color: #ff4d4f !important;
+}
+
+/* ---------- J. 新增：卡片/列表切换器（demo .view-switch） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-view-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px !important;
+  border-radius: 6px !important;
+  background: #fafafa !important;
+  border: 1px solid #f0f0f0 !important;
+  flex: none !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-view-switch button {
+  width: 32px !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: #8c8c8c !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  transition: all .2s !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-view-switch button.active {
+  background: #ffffff !important;
+  color: #ee6402 !important;
+  box-shadow: 0 1px 3px rgba(31, 35, 41, .08) !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-view-switch button svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* ---------- K. 新增：列表(表格)视图（demo .table-card/.data-table） ---------- */
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view {
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  display: none;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view.pm-show {
+  display: block !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view .pm-table-scroll {
+  overflow: auto;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view th {
+  padding: 11px 14px !important;
+  text-align: left !important;
+  background: #f7f8fa !important;
+  color: #595959 !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  white-space: nowrap !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view td {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  text-align: left !important;
+  color: #1f1f1f !important;
+  font-size: 13px !important;
+}
+body .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .pm-table-view tbody tr:last-child td {
+  border-bottom: 0 !important;
+}

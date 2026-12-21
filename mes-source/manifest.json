@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "htmlSha256": "4cf8bc38bf1658914a2d92c561fb6bd8923422d1f8d237997b8c49f7f0ff1146",
+  "blocks": [
+    {
+      "tag": "style",
+      "id": "route-resizable-panels",
+      "file": "styles/route-resizable-panels.css",
+      "sha256": "a2fc889a85d373b1bf05994debd744238ed2f9719582f21c53358323729cae6e"
+    },
+    {
+      "tag": "script",
+      "id": "dj-gantt-repaint-20261216",
+      "file": "patches/dj-gantt-repaint-20261216.js",
+      "sha256": "b2cdf3de1de3c65157543ca89b1c5fa5d9e36f10f0038ab6ee366122023319ce"
+    },
+    {
+      "tag": "script",
+      "id": "dj-dom-guard-20261216",
+      "file": "patches/dj-dom-guard-20261216.js",
+      "sha256": "1fd1e32bca84eb2970c1c2643a34372364b39c24c63e7bec5cd16eb082798081"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-01.css",
+      "sha256": "9e1702ea4424871a7edbb342e5f94264516000e212e6fa74f41a65dca3ca4aa5"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-orange-v2-overrides",
+      "file": "styles/dajie-orange-v2-overrides.css",
+      "sha256": "3fd0f701d960b75c34b591147bfc3e1151a7003c17972d64e48763ed6661f029"
+    },
+    {
+      "tag": "style",
+      "id": "model-info-card-style",
+      "file": "styles/model-info-card-style.css",
+      "sha256": "d08ecbd2dfd0c001440ea24ce0ca1649cfa1fcdbf07fbd227d31a745ddb1c5e8"
+    },
+    {
+      "tag": "style",
+      "id": "nesting-part-count-ui",
+      "file": "styles/nesting-part-count-ui.css",
+      "sha256": "0f4a55aedc375a686c2d2f12889a2099ecd94580217895b3bb077e163091bd49"
+    },
+    {
+      "tag": "style",
+      "id": "work-order-management-preview-styles",
+      "file": "styles/work-order-management-preview-styles.css",
+      "sha256": "0f9f0ec239b5ca51087ea398088d5b495e75b6caa61695807c43b91456b13df9"
+    },
+    {
+      "tag": "style",
+      "id": "work-order-operation-table-styles",
+      "file": "styles/work-order-operation-table-styles.css",
+      "sha256": "9135fbe7dc864f7206fcb7768683c1f2939e9a763b2a951203e704ace8e86e93"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-02.css",
+      "sha256": "f63fae32fe36a92f9dd19cde8e1d0e52eae5771a179765439addcc558f7f372f"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-03.css",
+      "sha256": "6a3cf5192354f71615ac51034b3e97c20eda99643fcaf5bbe6d41ad59bd12167"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-04.css",
+      "sha256": "dd4756fe706926689ee42fbba1ffda45e815e74ea58dd5ac3d324e76fda3fbc3"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-05.css",
+      "sha256": "f559bfb325c4655ca59e51b888a0aaa558e74f8389fcd2386d65385c215901cd"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-06.css",
+      "sha256": "0afae2fb91e61f424f0e54ac5b77b4dac9bed74b38c7a256052e172b3f8d7c1b"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-07.css",
+      "sha256": "e585f63fc543ef806b9a1f8595d049a422925dfe6a10c76eb8fe9ab28de29626"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-08.css",
+      "sha256": "4e2667c7fee84a01079fbb3a7d85e8722f74df4640969bc26f935ca62c22dfd9"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-09.css",
+      "sha256": "b5d0e17dc43822dc9519c0c94201e156092161fc5fbcae3e7ba7a39db59feb95"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-10.css",
+      "sha256": "6cef552466281ba0d8486a5783a6499fd4e88e76810bdc58c061213c1f187945"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-11.css",
+      "sha256": "377217691fbec619d523f7c8472a221f3ec2d1f65bf3af111f7ea651bd505ac6"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-12.css",
+      "sha256": "ca78f4301db8ce3cee9fafc453e2cdabf1e3a564a999932a092913f8a893a6bf"
+    },
+    {
+      "tag": "style",
+      "id": null,
+      "file": "styles/inline-style-13.css",
+      "sha256": "99bd6dab832c505dcd96cbd57f75ea76d6b6c1392d2d444332a9dfb4df394551"
+    },
+    {
+      "tag": "style",
+      "id": "station-order-card-style",
+      "file": "styles/station-order-card-style.css",
+      "sha256": "378c70ca2255de637eccb169fc6ef06982b45de1fe213e821561269175f1f8a0"
+    },
+    {
+      "tag": "style",
+      "id": "dj-gantt-layout-restore-20261217",
+      "file": "styles/dj-gantt-layout-restore-20261217.css",
+      "sha256": "3ae030b3c1ac4487e572c8da1c1463ca58acbc131bda58b446fb5296f25a08e8"
+    },
+    {
+      "tag": "style",
+      "id": "cut-report-table-style",
+      "file": "styles/cut-report-table-style.css",
+      "sha256": "77e5310004bbbfd77f956e592b82a55391ec97abeb668b0e2a4f7b98ca7311ff"
+    },
+    {
+      "tag": "style",
+      "id": "component-report-table-style",
+      "file": "styles/component-report-table-style.css",
+      "sha256": "067b49047c966120a21288483d3373c531e104e780d1d33e6c49a279ab671bf3"
+    },
+    {
+      "tag": "style",
+      "id": "cut-report-layout-fix",
+      "file": "styles/cut-report-layout-fix.css",
+      "sha256": "e083a5350d694119c62c07cfee2ea764e086332eeba05145bb2cb893a57f05aa"
+    },
+    {
+      "tag": "script",
+      "id": "dj-wo-pm-viewswitch-icons-20261217",
+      "file": "patches/dj-wo-pm-viewswitch-icons-20261217.js",
+      "sha256": "32e30ba7dd82709abf8d932ebaa44bbbbc8cd0be63b194d27af51b98b21ef1f9"
+    },
+    {
+      "tag": "style",
+      "id": "dj-wo-pm-viewswitch-20261217",
+      "file": "styles/dj-wo-pm-viewswitch-20261217.css",
+      "sha256": "25cd06afd1cf56059021d1f751b80a79b44aaff145dbf9ae319ef0b010eafe0c"
+    },
+    {
+      "tag": "style",
+      "id": "dj-op-tags-20261217",
+      "file": "styles/dj-op-tags-20261217.css",
+      "sha256": "ef226b031f9503236f8e84f95c16071d1b5fc35a8513bd10bb1cfd281e2e8a16"
+    },
+    {
+      "tag": "style",
+      "id": "page-zoom",
+      "file": "styles/page-zoom.css",
+      "sha256": "34495d8a4c1a9939e0f8ca3295982f5188feb4f92ebe2040534f025189a23f95"
+    },
+    {
+      "tag": "style",
+      "id": "nesting-report-style",
+      "file": "styles/nesting-report-style.css",
+      "sha256": "4208e86e012e561aad678d68961974a7f23b942d0b41cddbe69c247b45fd261d"
+    },
+    {
+      "tag": "script",
+      "id": "nesting-report-panel",
+      "file": "patches/nesting-report-panel.js",
+      "sha256": "32ea057fadd7702646e897c3e4b288985009558829ed26c8d72ae4ccd7c9448b"
+    },
+    {
+      "tag": "style",
+      "id": "mohe-style",
+      "file": "styles/mohe-style.css",
+      "sha256": "e4867efb1a9c2ed447732ed02112ceff280b0111e296f7444fe63d57552de4ab"
+    },
+    {
+      "tag": "script",
+      "id": "mohe-task-panel",
+      "file": "patches/mohe-task-panel.js",
+      "sha256": "d3ceec9cbd489d0291af7ad032bb529bfcc4a688fdfe54a40d78e13c05964e10"
+    },
+    {
+      "tag": "style",
+      "id": "nesting-check-style",
+      "file": "styles/nesting-check-style.css",
+      "sha256": "1751e91ab35d66f3acb8e1f8fe8fdfc4ff9dbfb291db44901dbefec8e0d5b00d"
+    },
+    {
+      "tag": "script",
+      "id": "nesting-check-panel",
+      "file": "patches/nesting-check-panel.js",
+      "sha256": "cac69674a24f18311b12f70e56162e182605a91dadaa8afed3ab509e2dfb2c41"
+    },
+    {
+      "tag": "style",
+      "id": "nesting-detail-style",
+      "file": "styles/nesting-detail-style.css",
+      "sha256": "5fbe0122c53e6f20f9a58625d3b8b9cd0a100094320e33e4d55682a78e427357"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-orange-design-spec-v2",
+      "file": "styles/dajie-orange-design-spec-v2.css",
+      "sha256": "648789fe4fd567acf2be51a8aca1f26dc6407f3f9100347b8a74d8a986f9f389"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-global-polish",
+      "file": "styles/dajie-global-polish.css",
+      "sha256": "50fadba8c5115bca0b70354bbe35849bb0660c7b962aba8da8ec83cdc8c63e09"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-orders-summary-polish",
+      "file": "styles/dajie-orders-summary-polish.css",
+      "sha256": "ecc17b2b3fc1e387f47c022efd6c6fee6591d709aecf6c1e856a53d81da128fa"
+    },
+    {
+      "tag": "style",
+      "id": "work-order-inline-page-styles",
+      "file": "styles/work-order-inline-page-styles.css",
+      "sha256": "e7adaa627d335e62062b2a428c938b4fd0933e00a5ebd974037bfc9ffd57a776"
+    },
+    {
+      "tag": "style",
+      "id": "route-updates-1203",
+      "file": "styles/route-updates-1203.css",
+      "sha256": "68fa1e32e531d24f9c4d2e5471d002daa56cde8392bb2eb2261a0f5d6e70c2b5"
+    },
+    {
+      "tag": "style",
+      "id": "layout-fix-20261211",
+      "file": "styles/layout-fix-20261211.css",
+      "sha256": "2ba0b701377bf59c269b240efab77ba912e9af93ed11f52533d0b04f929f4761"
+    },
+    {
+      "tag": "style",
+      "id": "dj-sidenav-unify-20261213",
+      "file": "styles/dj-sidenav-unify-20261213.css",
+      "sha256": "b5ad2cca8b87d9d5bdf4f9a7f1162bc15934d21abe53423c989e6c8d66a87c47"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-pm-align-v3-20261213",
+      "file": "styles/dajie-pm-align-v3-20261213.css",
+      "sha256": "42923b2a86f4ebce1869dfc434c9d1b5117647929cd865b14998cc809f333e80"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-pm-tree-v4-20261213",
+      "file": "styles/dajie-pm-tree-v4-20261213.css",
+      "sha256": "8f660c46d6a772c9bf946dc1d93c8104b87666021badcba257cbe15e9a46eca2"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-demo-align-style-20261214",
+      "file": "styles/dajie-demo-align-style-20261214.css",
+      "sha256": "1605f8ff6326b0b7391f227d9579362d6aed05a7b6fe614cd7f0a95f154b5eca"
+    },
+    {
+      "tag": "style",
+      "id": "dj-nesting-antd-20261217",
+      "file": "styles/dj-nesting-antd-20261217.css",
+      "sha256": "644bde7cd92b485b85b6413f02b0f009d93752b50bc267371c9d0d000e48cde6"
+    },
+    {
+      "tag": "script",
+      "id": null,
+      "file": "patches/inline-script-01.js",
+      "sha256": "e0bf097dbef275b943902e057f3c36c61844e7dbdac2d589199b8010a50a956b"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-v2-orders-split-adapter",
+      "file": "patches/dajie-v2-orders-split-adapter.js",
+      "sha256": "e3ebe07dcaf7655e743bd728db95a853fef6ccc54375a1b3e36e5f2eb6fd193e"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-v2-navigation-adapter",
+      "file": "patches/dajie-v2-navigation-adapter.js",
+      "sha256": "b9712ffac2c727f13245b6e2d8951e6b9f7948f514758d6e19399ffa5642a1d7"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-v2-global-adapter",
+      "file": "patches/dajie-v2-global-adapter.js",
+      "sha256": "281f249e3a6093849dd7d0282ca6041e96f0d8738752a91002d2bf8ebbd4c88b"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-v2-gantt-toolbar-adapter",
+      "file": "patches/dajie-v2-gantt-toolbar-adapter.js",
+      "sha256": "f7d92bcf80e3fbb269fcf0a5cc3861921d2f127ff93ecc071318cdbf92c5b0d4"
+    },
+    {
+      "tag": "script",
+      "id": "dj-route-plk-1203",
+      "file": "patches/dj-route-plk-1203.js",
+      "sha256": "4770cfe4e072df5b203b29bf5644ddad7dce70f2d2d62277fad81f9146703f88"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-delete-refs-guard",
+      "file": "patches/dajie-delete-refs-guard.js",
+      "sha256": "1465986e0490a4f567e260da846be2b76463c8049481ac9dc21d6c258174c1e6"
+    },
+    {
+      "tag": "script",
+      "id": "dj-wo-tip",
+      "file": "patches/dj-wo-tip.js",
+      "sha256": "ce9542fc6058e596763d362e36c4d709f30f2eb560a4c7aa8fa2c8a7128141bd"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-global-title-nav-fix",
+      "file": "patches/dajie-global-title-nav-fix.js",
+      "sha256": "ac0732ca40c35ee50e39c1fd3d2613a8a3ca7d8efdfb4468d23008a1bd1f4e9d"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-layout-v6",
+      "file": "patches/dajie-layout-v6.js",
+      "sha256": "b0e32b6c4599bf2a879344afa53f7825d6c4201d4ffcbc11c00f3469973a581e"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-demo-align-20261214",
+      "file": "patches/dajie-demo-align-20261214.js",
+      "sha256": "435747d645724ec712ab214476432e1b0777a3fa4e56a4ce59397cd1590bfed3"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-unsaved-guard",
+      "file": "patches/dajie-unsaved-guard.js",
+      "sha256": "bd0e44d2fb230433890b408b90578eb4c93034570d347b59b207fd72daa7adf7"
+    },
+    {
+      "tag": "style",
+      "id": "dj-route-split-20261217",
+      "file": "styles/dj-route-split-20261217.css",
+      "sha256": "7890fc7340beb1fa677c2504e593996b3a3bf443b1ccef44f7ea5ed5e83bb105"
+    },
+    {
+      "tag": "style",
+      "id": "dj-route-merge-seq-20261218",
+      "file": "styles/dj-route-merge-seq-20261218.css",
+      "sha256": "b20f264d738d26b885e2ccad3664bd2423e504deafed0986ee3e0217dcf48e8c"
+    },
+    {
+      "tag": "style",
+      "id": "dj-table-unify-20261218",
+      "file": "styles/dj-table-unify-20261218.css",
+      "sha256": "b76414f5f1ded39fe7d3ff5e97f024d3567a7fea740713f45785792ec94cc980"
+    },
+    {
+      "tag": "style",
+      "id": "dj-op-form-radio-20261217",
+      "file": "styles/dj-op-form-radio-20261217.css",
+      "sha256": "3b4c59e7b560d0d7670a8965af1418710177e68d3ddcbcd675e1afa3d7f82e64"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-model-tree-unify-20261218",
+      "file": "styles/dajie-model-tree-unify-20261218.css",
+      "sha256": "9b97dea122674bff9ac56dadffb146cb746f373a903a47d67fa9066af943ed2c"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-pm-card-icon-color-20261218",
+      "file": "styles/dajie-pm-card-icon-color-20261218.css",
+      "sha256": "1328095854158b70dc5e3d7db5c5e80c7eb4f0518f488b4876089ba9e988da8b"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-pm-card-icon-20261218",
+      "file": "patches/dajie-pm-card-icon-20261218.js",
+      "sha256": "9492e1ec73ae59fc29eb6f72f13bba4ffe4b6091c5b75f1074e26e355e29025b"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-status-tooltip-spec-20261218",
+      "file": "styles/dajie-status-tooltip-spec-20261218.css",
+      "sha256": "24bb1ddd61288ea2db33abfe0d6cc753eab5ef30b7d69c80e194fae46c633334"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-table-scrollbar-fix-20261218",
+      "file": "patches/dajie-table-scrollbar-fix-20261218.js",
+      "sha256": "d78cb2657fc8ed55c3bf5ea0bd8c44198764680ef473e2a50f5e1c2416fd5de2"
+    },
+    {
+      "tag": "style",
+      "id": "dj-ifc-panel-scroll-20261218",
+      "file": "styles/dj-ifc-panel-scroll-20261218.css",
+      "sha256": "587ff690cdf314c4955ea8821ef0cea7a10e7ce81ec6bdf84c852c169420724f"
+    },
+    {
+      "tag": "style",
+      "id": "dj-ifctree-l2-20261218",
+      "file": "styles/dj-ifctree-l2-20261218.css",
+      "sha256": "fa74a58cef0421a0814db497ea3115e71a13adc20f6f0620323b0411616b0bf4"
+    },
+    {
+      "tag": "style",
+      "id": "dajie-ifc-assignment-v403",
+      "file": "styles/dajie-ifc-assignment-v403.css",
+      "sha256": "2ec03d798dd842a2fab3432131e73f70cf841adbbd0a88604de7f92307e10e8f"
+    },
+    {
+      "tag": "style",
+      "id": "dj-list-interaction-20261218",
+      "file": "styles/dj-list-interaction-20261218.css",
+      "sha256": "08dfb5714354c49d08aa65921bda160a35d0d58219702ff6fcd4c53ed84438b3"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-pm-viewswitch-20261213",
+      "file": "patches/dajie-pm-viewswitch-20261213.js",
+      "sha256": "4f38968f977428d4d4b896819db96e969ca6413edaa559457f428dce57598756"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-pm-tree-all-20261213",
+      "file": "patches/dajie-pm-tree-all-20261213.js",
+      "sha256": "b7b746ccfe9dfbc8226a3c2673740978cc0d26c8f6a1a2a38bc9649493facd7a"
+    },
+    {
+      "tag": "style",
+      "id": "dj-nest-unify-20261217",
+      "file": "styles/dj-nest-unify-20261217.css",
+      "sha256": "413ccb9d10a682c38be1b4aaa89183a707cb818853c5f2b688328624d7dfb3cc"
+    },
+    {
+      "tag": "style",
+      "id": "mes-surfaces-v410",
+      "file": "styles/mes-surfaces-v410.css",
+      "sha256": "6e03abe20c5ca482b394201e0843812eeef8f77ae5555e2daa31c783e7423d5f"
+    },
+    {
+      "tag": "style",
+      "id": "mes-header-nesting-v411",
+      "file": "styles/mes-header-nesting-v411.css",
+      "sha256": "3f010c29311aa7a914cc9d3805157e920e0479127fd8e1872222c8643ce0a937"
+    },
+    {
+      "tag": "script",
+      "id": "dajie-nesting-dialog-v411",
+      "file": "patches/dajie-nesting-dialog-v411.js",
+      "sha256": "9ec10b28fe045ea1eb32bf1c7099ac2eccfb3350c99e5d1844e27e2a795d0086"
+    },
+    {
+      "tag": "style",
+      "id": "mes-drawer-nesting-v413",
+      "file": "styles/mes-drawer-nesting-v413.css",
+      "sha256": "ec4eec7b9e6c30e27f3eaf3d2fb2f8ca663d72d6c037793b71a4eed605283cfc"
+    },
+    {
+      "tag": "style",
+      "id": "mes-forms-cards-v414",
+      "file": "styles/mes-forms-cards-v414.css",
+      "sha256": "a28f58f08bde9383db7f93f76c32fd9963da6d528bf4170f420cc113c5861d96"
+    },
+    {
+      "tag": "style",
+      "id": "mes-gantt-v415",
+      "file": "styles/mes-gantt-v415.css",
+      "sha256": "035ec7a6f96ed3631ece0369c809aeeff8c01d094d627b4d0bc4964cf5b5cab0"
+    },
+    {
+      "tag": "style",
+      "id": "mes-list-ifc-nav-v416",
+      "file": "styles/mes-list-ifc-nav-v416.css",
+      "sha256": "0a8578572ea1f717dc92df2c57e43e7938f4a0588d950f500c9a43ba82f9faa2"
+    },
+    {
+      "tag": "script",
+      "id": "mes-list-scroll-v416",
+      "file": "patches/mes-list-scroll-v416.js",
+      "sha256": "04c7545f28ecdab1a82a932e54e82b2ebe6ddfb545103d3433b40d92adb615c5"
+    },
+    {
+      "tag": "style",
+      "id": "mes-list-route-stats-v417",
+      "file": "styles/mes-list-route-stats-v417.css",
+      "sha256": "38a1619e1fcefd495aa79e92baaf44c405ed9461e4ad38529a1995851b702e0b"
+    },
+    {
+      "tag": "style",
+      "id": "mes-project-filter-v418",
+      "file": "styles/mes-project-filter-v418.css",
+      "sha256": "385f7309130637885c4a16b07c729b48a452b96c22efffc12154f42d7d92a624"
+    },
+    {
+      "tag": "style",
+      "id": "mes-nav-model-v419",
+      "file": "styles/mes-nav-model-v419.css",
+      "sha256": "ee2dc60abb1acccdfa76fe4fe7bd63286ddab2de3c766c69b38003f2a8b65541"
+    },
+    {
+      "tag": "style",
+      "id": "mes-feedback-tree-v420",
+      "file": "styles/mes-feedback-tree-v420.css",
+      "sha256": "cff909cfbd75e6e1b2e4aeb0b2dfbbe6e1fc4ab4a19c019266099479909c7a90"
+    }
+  ]
+}

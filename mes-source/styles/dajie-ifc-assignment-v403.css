@@ -1,0 +1,5 @@
+
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-objects.ifc-category-level-2,
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-objects.ifc-category-level-3 { margin-left:22px !important; padding-left:0 !important; }
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-objects.ifc-category-level-2 .ifc-category-object { padding-left:66px !important; }
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-objects.ifc-category-level-3 .ifc-category-object { padding-left:44px !important; }

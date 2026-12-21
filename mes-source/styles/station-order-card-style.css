@@ -1,0 +1,30 @@
+
+.work-order-view-switches{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.work-order-view-switches .ant-segmented{margin:0!important}
+.station-order-board{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start;padding:2px 2px 14px}
+.station-order-board-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 2px 0;font-size:12px;color:#7a8597}
+.station-order-select-all{display:inline-flex;align-items:center;gap:6px;color:#435066;cursor:pointer;user-select:none}
+.station-order-select-all input,.station-order-card-check input{width:15px;height:15px;margin:0;accent-color:#EE6402;cursor:pointer}
+.station-order-group{min-width:0;background:#f6f8fb;border:1px solid #e6ebf2;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.station-order-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.station-order-group-title{display:flex;align-items:center;gap:7px;min-width:0;color:#1f2a3d;font-size:14px}
+.station-order-group-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.station-order-station-dot{width:8px;height:8px;border-radius:50%;background:#EE6402;box-shadow:0 0 0 3px rgba(238,100,2,.12);flex-shrink:0}
+.station-order-group-count{flex-shrink:0;font-size:12px;color:#7a8597;background:#fff;border:1px solid #e6ebf2;border-radius:999px;padding:1px 8px;line-height:20px}
+.station-order-group-cards{display:flex;flex-direction:column;gap:10px}
+.station-order-card{background:#fff;border:1px solid #e2e8f1;border-radius:8px;padding:11px 12px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(31,42,61,.03);transition:border-color .15s,box-shadow .15s;text-align:left}
+.station-order-card:hover{border-color:#f0b27a;box-shadow:0 4px 12px rgba(238,100,2,.08)}
+.station-order-card.is-selected{border-color:#EE6402;background:#fffaf5;box-shadow:0 0 0 1px rgba(238,100,2,.18)}
+.station-order-card-top{display:flex;align-items:center;gap:7px;min-width:0}
+.station-order-card-code{flex:1;min-width:0;font-size:13px;font-weight:700;color:#1f2a3d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.station-order-card-project{font-size:12px;color:#667085;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.station-order-card-operation{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:5px;background:#fff7ef;border:1px solid #ffe0c2;color:#c75200;font-size:13px;min-width:0}
+.station-order-card-operation strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.station-order-op-dot{width:5px;height:5px;border-radius:50%;background:#EE6402;flex-shrink:0}
+.station-order-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-top:2px}
+.station-order-card-grid>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.station-order-card-grid span{font-size:11px;color:#98a2b3;line-height:16px}
+.station-order-card-grid strong{font-size:12px;font-weight:500;color:#344054;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.station-order-card-grid .station-order-kit{color:#c75200;font-weight:600}
+.station-order-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:7px;border-top:1px dashed #e6ebf2}
+.station-order-card-actions .ant-btn{height:24px!important;min-height:24px!important;padding:0 8px!important;font-size:12px!important;margin:0!important}

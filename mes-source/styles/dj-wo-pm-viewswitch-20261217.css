@@ -1,0 +1,9 @@
+
+/* 工单列表布局视图切换（列表视图/按工位卡片）：DOM 结构、图标、样式与生产建模页 pm-view-switch
+   一比一（原生 button + currentColor SVG），定位到状态页签行右端（图二红框位置）。
+   不再使用 antd Segmented，页签行的 segmented 覆盖样式（下划线/滑块/胶囊底）对其完全无效。 */
+body .preview-mode .work-order-view-switches{position:relative}
+body .preview-mode .work-order-view-switches .wo-pm-view-switch{position:absolute!important;top:8px!important;right:0!important;z-index:6;display:inline-flex!important;align-items:center!important;padding:2px!important;border-radius:6px!important;background:#fafafa!important;border:1px solid #f0f0f0!important;flex:none!important;box-shadow:none!important;margin:0!important}
+body .preview-mode .work-order-view-switches .wo-pm-view-switch button{width:32px!important;height:26px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#8c8c8c!important;font-size:15px!important;cursor:pointer!important;padding:0!important;margin:0!important;box-shadow:none!important;transition:all .2s!important}
+body .preview-mode .work-order-view-switches .wo-pm-view-switch button.active{background:#ffffff!important;color:#ee6402!important;box-shadow:0 1px 3px rgba(31,35,41,.08)!important}
+body .preview-mode .work-order-view-switches .wo-pm-view-switch button svg{width:14px!important;height:14px!important;display:block!important}

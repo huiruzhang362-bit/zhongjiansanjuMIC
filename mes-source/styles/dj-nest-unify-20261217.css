@@ -1,0 +1,85 @@
+
+/* ==============================================================================
+ * 模型管理 × 管材套料 双页布局统一（20261217）
+ * 1) 两页「返回列表」按钮卡整体删除（后置覆盖 align 块 display:inline-flex!important）
+ * 2) 套料页 tabs nav 同模型页 -22px 校准，切页横跳消除
+ * 3) 套料工具栏去卡片化：透明/无投影，48px 行高与模型页工具栏同轨对齐
+ * 作用域：仅 body.dajie-page-model / body.dajie-page-nest，其他页面零影响
+ * ============================================================================== */
+/* 1) 返回列表卡：整卡隐藏（按钮功能按需求移除） */
+body.dajie-page-model .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#djx-back),
+body.dajie-page-nest .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#djx-back){
+  display:none!important
+}
+/* 2) tabs nav：套料页与模型页同款 -22px 校准（nav 视觉 y 对齐） */
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs{
+  position:relative!important;top:-22px!important
+}
+/* 3) 套料工具栏去卡片化 + 48px 行高（特异性压过 align 块 :not(#dajie-x13f) 白底规则） */
+body.dajie-page-nest .content-grid-canvas > section.grid-container[data-container-id="project-detail-nesting-filter"]:not(#djx-filter){
+  background:transparent!important;background-color:transparent!important;
+  border:none!important;box-shadow:none!important;border-radius:0!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  margin-top:-42px!important
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-content{
+  height:48px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;
+  display:flex!important;align-items:center!important
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout{
+  height:48px!important;display:flex!important;align-items:center!important
+}
+/* 4) 套料页页签区块收窄 100→75px：该区块为 z=2 相对定位卡，原高度下沿(226)盖住工具栏行上半段
+   (201-226)，新建套料/查询/批量组的点击被其 container-business-content 吞掉；内容(nav+空body)由
+   内部自然撑高不受影响，nav 视觉位置不变，仅盒模型不再遮挡工具栏 */
+body.dajie-page-nest .content-grid-canvas > section.grid-container[data-container-id="project-section-tabs-project-nesting-page"]:not(#djx-tabs){
+  height:75px!important
+}
+
+/* 两个详情页共享项目列表的内边距与主按钮/搜索组间距。 */
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar > .ant-input-affix-wrapper { margin-left:27px !important; height:32px !important; min-height:32px !important; max-height:32px !important; }
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list:not(#djx-table) { padding:16px !important; }
+
+/* 项目详情工具栏与项目列表共用主动作/检索分组尺寸。分隔线不参与布局或点击。 */
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar > button.ant-btn-primary,
+body.dajie-page-nest .content-grid-canvas [data-container-id="project-detail-nesting-filter"] .dajie-nest-new {
+  position:relative !important; overflow:visible !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar > button.ant-btn-primary::after,
+body.dajie-page-nest .content-grid-canvas [data-container-id="project-detail-nesting-filter"] .dajie-nest-new::after {
+  content:"" !important; position:absolute !important; display:block !important;
+  left:auto !important; right:-21px !important; top:50% !important; bottom:auto !important;
+  width:1px !important; height:16px !important; background:#e8e8e8 !important;
+  transform:translateY(-50%) !important; pointer-events:none !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar,
+body.dajie-page-nest .content-grid-canvas [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout {
+  box-shadow:inset 0 -1px #f0f0f0 !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar > .ant-input-affix-wrapper {
+  margin-left:30px !important; flex:0 1 318px !important; width:318px !important; min-width:120px !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-actions {gap:10px !important;}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-query:not(#djx-toolbar),
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-reset:not(#djx-toolbar) {
+  padding:0 24px !important; font-size:14px !important; min-width:0 !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-query:not(#djx-toolbar) {width:98px !important;}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-reset:not(#djx-toolbar) {width:95px !important;}
+body.dajie-page-model .content-grid-canvas .project-section-tabs .ant-tabs-tab-btn,
+body.dajie-page-nest .content-grid-canvas .project-section-tabs .ant-tabs-tab-btn {
+  font-weight:400 !important; color:#595959 !important; font-size:14px !important;
+}
+body.dajie-page-model .content-grid-canvas .project-section-tabs .ant-tabs-tab:is(:hover,.ant-tabs-tab-active) .ant-tabs-tab-btn,
+body.dajie-page-nest .content-grid-canvas .project-section-tabs .ant-tabs-tab:is(:hover,.ant-tabs-tab-active) .ant-tabs-tab-btn {color:#EE6402 !important;}
+/* 套料筛选区的查询按钮保持项目列表的32×98规格；保留批量窄屏换行策略。 */
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout > button.dajie-existing-query {
+  width:98px !important; flex-shrink:0 !important;
+}
+/* 套料表格容器覆盖工具栏底线，改在表卡顶部绘制同一条装饰线。 */
+body.dajie-page-nest [data-container-id="project-detail-nesting-table"] .nesting-task-list {
+  background-image:linear-gradient(#f0f0f0,#f0f0f0) !important;
+  background-repeat:no-repeat !important;
+  background-size:calc(100% - 32px) 1px !important;
+  background-position:center 10px !important;
+}

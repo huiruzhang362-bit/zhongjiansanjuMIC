@@ -1,0 +1,196 @@
+
+/* ============================================================
+ * 生产建模卡片：各层级共用标题、信息及操作区（V421）
+ * 图标 / 名称 / 类型标签同一行，垂直居中；标签最右；名称省略。
+ * 卡片为 flex column：标题栏 / 信息区 / 操作区，尺寸统一。
+ * ============================================================ */
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body {
+  flex: 1 1 0 !important;
+  pointer-events: auto !important;
+  min-height: 0 !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(264px, 30%)), 1fr)) !important;
+  grid-auto-rows: minmax(148px, auto) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body > .production-resource-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 148px !important;
+  height: auto !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-cards-body > .production-resource-card:hover {
+  border-color: #ffd7b8 !important;
+  box-shadow: 0 2px 10px rgba(238, 100, 2, .09) !important;
+}
+/* 标题栏：统一 Flex 水平布局，固定高度，不漂移 */
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > .production-resource-card-title {
+  display: flex !important;
+  flex: none !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 38px !important;
+  padding: 16px 16px 0 !important;
+  border-bottom: 0 !important;
+  min-width: 0 !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .pmc-title-icon {
+  flex: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #f5f5f5 !important;
+  border-radius: 4px !important;
+  color: rgba(0, 0, 0, .85) !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .pmc-title-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+  display: block !important;
+  fill: currentColor !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > .production-resource-card-title > strong {
+  flex: 1 1 0 !important;
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 22px !important;
+  color: #1f1f1f !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-type {
+  flex: none !important;
+  margin-left: auto !important;
+  height: 20px !important;
+  min-height: 0 !important;
+  padding: 0 7px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #e8f3ff !important;
+  color: #1677ff !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-type::before { display: none !important; }
+/* 信息区：编码/备注两行，统一行高 */
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl {
+  flex: 1 1 auto !important;
+  display: grid !important;
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  column-gap: 8px !important;
+  row-gap: 4px !important;
+  align-content: start !important;
+  margin: 0 !important;
+  padding: 8px 16px !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl > div { display: contents !important; }
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl dt {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  color: #8c8c8c !important;
+  white-space: nowrap !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl dd {
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 20px !important;
+  color: #333 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > dl dd.pmc-empty-remark { color: #999 !important; }
+/* 操作区：底部右对齐轻量按钮 */
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card > .production-resource-card-actions {
+  display: flex !important;
+  flex: none !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 4px 16px 8px !important;
+  border-top: 1px solid #f0f0f0 !important;
+  box-sizing: border-box !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action,
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action > span { text-decoration: none !important; }
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ee6402 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action.ant-btn-dangerous,
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action.ant-btn-color-dangerous { color: #ee6402 !important; }
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action:hover { background: #fff4ea !important; }
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action > span::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin-right: 3px !important;
+  vertical-align: -1px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action:nth-of-type(1) > span::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EE6402' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z'/%3E%3C/svg%3E") !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card .production-resource-card-action:nth-of-type(2) > span::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EE6402' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M8 6V4h8v2'/%3E%3Cpath d='M19 6l-1 14H6L5 6'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3C/svg%3E") !important;
+}
+
+/* 生产建模：树与车间共用顶部基线，产线卡片随可用宽度换列 */
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"]:has(.production-parent-model) {
+  padding-top: 0 !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-parent-model {
+  margin-top: 0 !important;
+}
+/* 所有层级沿用相同的滚动网格；空状态及列表模式保持原有显示逻辑。 */
+.preview-mode [data-container-id="production-resource-table"] .production-resource-cards:has(> .production-resource-cards-body:not(.pm-hidden):not(.is-empty)) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body:not(#__dajie_card_v3__):not(#__dajie_card_v3b__) .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] .production-resource-card-action > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 20px !important;
+}

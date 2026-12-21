@@ -1,0 +1,53 @@
+@layer mesSurfaces {
+  .preview-mode .layout-side-navigation:has(.navigation-collapse[aria-label="展开导航栏"]) {
+    --nav-parent-icon-size:16px;
+  }
+  .preview-mode .layout-side-navigation:has(.navigation-collapse[aria-label="展开导航栏"]) .navigation-page-row > button:first-of-type > .anticon {
+    width:16px!important;height:16px!important;min-width:16px!important;flex:0 0 16px!important;font-size:16px!important;
+  }
+  .preview-mode .layout-side-navigation:has(.navigation-collapse[aria-label="展开导航栏"]) .navigation-collapse > .anticon {
+    width:16px!important;height:16px!important;font-size:16px!important;
+  }
+  .preview-mode .layout-side-navigation:has(.navigation-collapse[aria-label="展开导航栏"]) .navigation-collapse > .anticon svg {
+    width:16px!important;height:16px!important;
+  }
+  body.dajie-page-model .content-grid-canvas > [data-container-id="project-detail-tree"] {
+    margin-top:0!important;
+    padding-top:16px!important;
+    height:auto!important;
+  }
+  body.dajie-page-model [data-container-id="project-detail-tree"] > .container-business-content,
+  body.dajie-page-model [data-container-id="project-detail-tree"] .canvas-tree-content {
+    height:auto!important;min-height:0!important;
+  }
+  body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar {
+    min-height:48px!important;
+  }
+  body.dajie-page-model .dajie-model-crumb button.dajie-crumb-mod {
+    border:0!important;background:transparent!important;padding:0!important;
+    cursor:pointer;font:inherit;line-height:1.4!important;
+  }
+  body.dajie-page-model .dajie-model-crumb button.dajie-crumb-mod:is(:hover,:focus-visible) {
+    color:#ee6402!important;text-decoration:underline!important;
+  }
+  @media (max-width:1200px) {
+    body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-list-title {
+      width:100%!important;
+    }
+    body.dajie-page-model [data-container-id="project-detail-tree"] .directory-body {
+      flex:0 0 auto!important;height:auto!important;min-height:0!important;
+      flex-direction:column!important;align-items:stretch!important;gap:16px!important;overflow:visible!important;
+    }
+    body.dajie-page-model [data-container-id="project-detail-tree"] .directory-list {
+      width:100%!important;flex:0 0 280px!important;height:280px!important;
+      border-right:1px solid #e8e8e8!important;padding-bottom:40px!important;
+    }
+    body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-tree-footer {
+      top:292px!important;bottom:auto!important;width:100%!important;pointer-events:none!important;
+    }
+    body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+      margin:0!important;width:100%!important;flex:0 0 360px!important;
+      min-height:360px!important;height:360px!important;
+    }
+  }
+}

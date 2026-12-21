@@ -1,0 +1,2814 @@
+
+/* ============================================================================
+ * demo 对齐补丁 · dajie-demo-align-20261214
+ * 基准：主程序/demo参考.html 设计令牌与组件样式
+ * 范围：侧边栏（全站）+ 项目详情-模型管理 / 管材套料 / 导入IFC 三个页面
+ * 页面作用域：body.dajie-page-model / dajie-page-nest / dajie-page-import
+ * 不改树结构、不改三维数据、不改业务功能；仅视觉/布局/交互观感对齐。
+ * ========================================================================== */
+
+/* ---------- 令牌 ---------- */
+body {
+  --dj-brand: #ee6402;
+  --dj-brand-hover: #ff7a1a;
+  --dj-brand-active: #cf5400;
+  --dj-brand-soft: #fff4ea;
+  --dj-brand-border: #ffd7b8;
+  --dj-success: #52c41a;
+  --dj-success-soft: #f0f9eb;
+  --dj-text: #1f1f1f;
+  --dj-text-2: #595959;
+  --dj-text-3: #8c8c8c;
+  --dj-text-4: #bfbfbf;
+  --dj-card: #ffffff;
+  --dj-hover: #fafafa;
+  --dj-surface-alt: #fcfcfd;
+  --dj-surface-sub: #f7f8fa;
+  --dj-border: #e8e8e8;
+  --dj-border-hover: #c9cdd4;
+  --dj-border-soft: #f0f0f0;
+  --dj-shadow-1: 0 1px 2px rgba(31,35,41,.04), 0 1px 8px rgba(31,35,41,.03);
+  --dj-shadow-2: 0 6px 24px rgba(31,35,41,.10);
+}
+
+/* ============================================================================
+ * B. 侧边栏导航（对齐 demo .sidebar / .nav）
+ * ========================================================================== */
+body .layout-side-navigation {
+  background: #ffffff !important;
+  border-right: 1px solid var(--dj-border-soft) !important;
+}
+body .layout-side-navigation .layout-navigation-list {
+  padding: 8px !important;
+}
+/* 一级行：36px 高、6px 圆角、14px 灰字 */
+body .layout-side-navigation .navigation-page-row {
+  margin-bottom: 2px !important;
+}
+body .layout-side-navigation .navigation-page-row > button:first-child {
+  position: relative !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--dj-text-2) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  box-shadow: none !important;
+  transition: background .16s, color .16s !important;
+}
+body .layout-side-navigation .navigation-page-row > button:first-child:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-text) !important;
+}
+/* 选中 / 父级选中：橙浅底 + 橙字 + 左竖条 */
+body .layout-side-navigation .navigation-page-row > button.active,
+body .layout-side-navigation .navigation-page-row > button.parent-active,
+body .layout-side-navigation .navigation-page-row > button.dajie-parent-active {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+body .layout-side-navigation .navigation-page-row > button.active::before,
+body .layout-side-navigation .navigation-page-row > button.parent-active::before,
+body .layout-side-navigation .navigation-page-row > button.dajie-parent-active::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 7px !important;
+  bottom: 7px !important;
+  width: 3px !important;
+  border-radius: 0 3px 3px 0 !important;
+  background: var(--dj-brand) !important;
+  z-index: 2 !important;
+}
+/* 一级图标 16px */
+body .layout-side-navigation .navigation-page-row > button:first-child .anticon {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 16px !important;
+  flex: none !important;
+  color: currentColor !important;
+}
+/* 展开箭头：14px、旋转 */
+body .layout-side-navigation .page-view-toggle {
+  width: 20px !important;
+  height: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--dj-text-4) !important;
+  box-shadow: none !important;
+}
+body .layout-side-navigation .page-view-toggle .anticon {
+  font-size: 12px !important;
+  transition: transform .2s !important;
+}
+body .layout-side-navigation .page-view-toggle.dajie-nav-open .anticon {
+  transform: rotate(90deg) !important;
+}
+/* 子菜单：竖线 + 横线 + 37px 缩进 */
+body .layout-side-navigation .sidebar-view-list {
+  position: relative !important;
+  padding: 2px 0 4px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body .layout-side-navigation .sidebar-view-list::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 21px !important;
+  top: 2px !important;
+  bottom: 10px !important;
+  border-left: 1px solid var(--dj-border) !important;
+  pointer-events: none !important;
+}
+body .layout-side-navigation .sidebar-view-list > button {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px 0 37px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--dj-text-2) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transition: background .16s, color .16s !important;
+}
+body .layout-side-navigation .sidebar-view-list > button::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 21px !important;
+  top: 50% !important;
+  width: 14px !important;
+  border-top: 1px solid var(--dj-border) !important;
+  pointer-events: none !important;
+}
+body .layout-side-navigation .sidebar-view-list > button:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-text) !important;
+}
+body .layout-side-navigation .sidebar-view-list > button.active {
+  background: transparent !important;
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+/* 底部收起导航：demo 无边框文字按钮 */
+body .layout-side-navigation .navigation-collapse {
+  width: calc(100% - 16px) !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--dj-text-3) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  box-shadow: none !important;
+  transition: background .2s, color .2s !important;
+}
+body .layout-side-navigation .navigation-collapse:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-brand) !important;
+}
+
+/* ============================================================================
+ * C. 项目详情公共：页面底色 / 白卡 / 面包屑 / Tabs / 工具栏
+ * ========================================================================== */
+body.dajie-page-model .page-content,
+body.dajie-page-nest .page-content,
+body.dajie-page-import .page-content {
+  background: #f5f5f5 !important;
+}
+/* 面包屑：demo 13px 灰 + current 600 */
+body.dajie-page-model .dajie-breadcrumb-bar,
+body.dajie-page-nest .dajie-breadcrumb-bar,
+body.dajie-page-import .dajie-breadcrumb-bar {
+  margin-bottom: 12px !important;
+}
+body.dajie-page-model .dajie-breadcrumb,
+body.dajie-page-nest .dajie-breadcrumb,
+body.dajie-page-import .dajie-breadcrumb {
+  font-size: 13px !important;
+  color: var(--dj-text-3) !important;
+}
+body.dajie-page-model .dajie-breadcrumb-current,
+body.dajie-page-nest .dajie-breadcrumb-current,
+body.dajie-page-import .dajie-breadcrumb-current {
+  color: var(--dj-text) !important;
+  font-weight: 600 !important;
+}
+/* 白卡面板：demo .panel 圆角 12 + 浅阴影 */
+body.dajie-page-model .content-grid-canvas,
+body.dajie-page-nest .content-grid-canvas {
+  background: #ffffff !important;
+  border: 1px solid var(--dj-border-soft) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--dj-shadow-1) !important;
+  padding: 0 0 20px !important;
+  overflow: hidden !important;
+}
+body.dajie-page-model .content-grid-canvas > section.grid-container,
+body.dajie-page-nest .content-grid-canvas > section.grid-container {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* Tabs：52px 高、active 橙色 + 3px 指示条 */
+body.dajie-page-model .project-section-tabs .ant-tabs-nav,
+body.dajie-page-nest .project-section-tabs .ant-tabs-nav {
+  height: 45px !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  background: var(--dj-surface-alt) !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+}
+body.dajie-page-model .project-section-tabs .ant-tabs-nav::before,
+body.dajie-page-nest .project-section-tabs .ant-tabs-nav::before {
+  border-bottom: 0 !important;
+}
+body.dajie-page-model .project-section-tabs .ant-tabs-tab,
+body.dajie-page-nest .project-section-tabs .ant-tabs-tab {
+  padding: 0 16px !important;
+  margin: 0 4px 0 0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--dj-text-2) !important;
+}
+body.dajie-page-model .project-section-tabs .ant-tabs-tab-active .ant-tabs-tab-btn,
+body.dajie-page-nest .project-section-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+body.dajie-page-model .project-section-tabs .ant-tabs-tab:hover,
+body.dajie-page-nest .project-section-tabs .ant-tabs-tab:hover {
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-model .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .project-section-tabs .ant-tabs-ink-bar {
+  height: 3px !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: var(--dj-brand) !important;
+}
+
+/* 工具栏按钮（demo .btn 34px / .btn-sm 30px） */
+body.dajie-page-model .dj-v6-proj-bar,
+body.dajie-page-nest .canvas-filter-layout {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+/* 主按钮：导入模型 */
+body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary {
+  height: 34px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dj-brand) !important;
+  border-radius: 6px !important;
+  background: var(--dj-brand) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 2px 6px rgba(238,100,2,.18) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+body.dajie-page-model .dj-v6-proj-bar > button.ant-btn-primary:hover {
+  background: var(--dj-brand-hover) !important;
+  border-color: var(--dj-brand-hover) !important;
+}
+/* 搜索框：220px / 34px / 左图标 */
+body.dajie-page-model .dj-v6-proj-bar > .ant-input-affix-wrapper {
+  width: 220px !important;
+  flex: 0 1 220px !important;
+  height: 34px !important;
+  padding: 0 10px 0 32px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='7.2' cy='7.2' r='4.2' stroke='%238c8c8c' stroke-width='1.5'/%3E%3Cpath d='M10.4 10.4L13.5 13.5' stroke='%238c8c8c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 10px center !important;
+  box-shadow: none !important;
+  transition: border-color .2s, box-shadow .2s !important;
+}
+body.dajie-page-model .dj-v6-proj-bar > .ant-input-affix-wrapper:hover {
+  border-color: var(--dj-border-hover) !important;
+}
+body.dajie-page-model .dj-v6-proj-bar > .ant-input-affix-wrapper:focus-within {
+  border-color: var(--dj-brand) !important;
+  box-shadow: 0 0 0 3px var(--dj-brand-soft) !important;
+}
+body.dajie-page-model .dj-v6-proj-bar > .ant-input-affix-wrapper > input.ant-input {
+  height: 32px !important;
+  font-size: 13px !important;
+  color: var(--dj-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+/* 查询：白底默认按钮 */
+body.dajie-page-model .dj-v6-proj-bar .dajie-filter-query,
+body.dajie-page-nest .canvas-filter-layout > button.ant-btn,
+body.dajie-page-nest .canvas-filter-layout .dajie-filter-query {
+  height: 34px !important;
+  min-width: 0 !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+body.dajie-page-model .dj-v6-proj-bar .dajie-filter-query:hover,
+body.dajie-page-nest .canvas-filter-layout > button.ant-btn:hover {
+  border-color: var(--dj-border-hover) !important;
+  color: var(--dj-text) !important;
+  background: var(--dj-hover) !important;
+}
+body.dajie-page-model .dj-v6-proj-bar .dajie-filter-query svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+/* 重置：文字按钮 */
+body.dajie-page-model .dj-v6-proj-bar .dajie-filter-reset,
+body.dajie-page-nest .canvas-filter-layout .dajie-filter-reset {
+  height: 34px !important;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  opacity: 1 !important;
+}
+body.dajie-page-model .dj-v6-proj-bar .dajie-filter-reset:hover,
+body.dajie-page-nest .canvas-filter-layout .dajie-filter-reset:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-text) !important;
+}
+/* 工具栏右侧计数 */
+body.dajie-page-model .dj-v6-proj-bar .dajie-result-hint {
+  margin-left: auto !important;
+  font-size: 12px !important;
+  color: var(--dj-text-3) !important;
+  white-space: nowrap !important;
+}
+body.dajie-page-model .dj-v6-proj-bar .dajie-result-hint b {
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================================
+ * D. 模型管理：树卡片 + 详情卡片
+ * ========================================================================== */
+body.dajie-page-model [data-container-id="project-detail-tree"] {
+  margin-top: 16px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .canvas-tree-content,
+body.dajie-page-model [data-container-id="project-detail-tree"] .container-business-content {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+/* 工作区：左 318px 右自适应，gap 16（demo .workspace） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory {
+  position: relative !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+/* 树头：46px 浅灰 + 下边框 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-list-title {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 14px 0 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--dj-surface-alt) !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--dj-text) !important;
+  line-height: 1 !important;
+}
+/* 计数徽标（demo .count） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-count-badge {
+  min-width: 22px !important;
+  height: 18px !important;
+  padding: 0 6px !important;
+  border-radius: 9px !important;
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+}
+/* 原「全部展开/全部折叠」文字按钮隐藏（功能由新按钮复用） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-toolbar {
+  position: absolute !important;
+  top: 9px !important;
+  right: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  z-index: 3 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-toolbar > button.ant-btn-text {
+  display: none !important;
+}
+/* 新一键展开/折叠按钮（demo .tree-action-btn） */
+body.dajie-page-model .dajie-tree-toggle-all {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--dj-border-soft) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background .2s, color .2s, border-color .2s !important;
+}
+body.dajie-page-model .dajie-tree-toggle-all:hover {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  border-color: var(--dj-brand-border) !important;
+}
+body.dajie-page-model .dajie-tree-toggle-all svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex: none !important;
+  display: block !important;
+}
+/* 树区：8/8/12 padding、内部滚动 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-list {
+  padding: 8px 8px 12px !important;
+  background: #ffffff !important;
+}
+/* 树节点：32px 行高 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode {
+  height: 32px !important;
+  min-height: 32px !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: var(--dj-text-2) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-content-wrapper {
+  height: 32px !important;
+  line-height: 32px !important;
+  border-radius: 6px !important;
+  padding: 0 8px 0 0 !important;
+  transition: background .16s, color .16s !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-content-wrapper:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-text) !important;
+}
+/* 选中：橙浅底——与 hover 同宽（作用在同一个 .ant-tree-node-content-wrapper 上），不覆盖左侧展开/收起图标 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode-selected {
+  background: transparent !important;
+  position: relative !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode-selected > .ant-tree-node-content-wrapper,
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected {
+  background: var(--dj-brand-soft) !important;
+  border-radius: 6px !important;
+  color: var(--dj-text) !important;
+  font-weight: 500 !important;
+}
+/* 节点图标 16px */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 13px !important;
+}
+/* 树节点图标与展开箭头保持原生尺寸与样式（用户明确要求不替换） */
+/* 连接线：虚线 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-indent-unit {
+  border-inline-start: 1px dashed #e5e6eb !important;
+}
+/* 树底部状态条（demo .tree-footer） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-tree-footer {
+  height: 34px !important;
+  min-height: 34px !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  padding: 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  color: var(--dj-text-3) !important;
+  background: var(--dj-surface-alt) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-tree-footer .dajie-status-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--dj-success) !important;
+  box-shadow: 0 0 0 3px var(--dj-success-soft) !important;
+}
+/* 右侧详情卡片（demo .detail-card） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  position: relative !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  padding: 18px !important;
+}
+/* 详情头：模型路径样式 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading {
+  margin-bottom: 14px !important;
+  min-height: 28px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-title > small {
+  display: none !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-title > h3 {
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 26px !important;
+  color: var(--dj-text) !important;
+}
+/* 绑定标签：demo .bound-tag 胶囊，移至 viewer 右上 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary {
+  position: absolute !important;
+  top: 76px !important;
+  right: 32px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary > span {
+  height: 28px !important;
+  padding: 0 10px 0 9px !important;
+  border: 1px solid var(--dj-brand-border) !important;
+  border-radius: 6px !important;
+  background: rgba(255,255,255,.94) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 2px 8px rgba(238,100,2,.12) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary > span::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  flex: none !important;
+  border-radius: 50% !important;
+  background: var(--dj-brand) !important;
+  box-shadow: 0 0 0 3px var(--dj-brand-soft) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary > span > small {
+  color: var(--dj-text-3) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary > span > strong {
+  color: var(--dj-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+/* 三维视口：demo .viewer 渐变 + 圆角 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .structure-model {
+  position: relative !important;
+  border: 1px solid #e6edf5 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #fbfdff 0%, #f2f7fc 100%) !important;
+  overflow: hidden !important;
+  min-height: 370px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .structure-model .ifc-three-preview {
+  background: transparent !important;
+}
+/* 视口装饰：标题胶囊 / 拖拽提示 / 图例 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-title {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 14px !important;
+  top: 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--dj-text-2) !important;
+  background: rgba(255,255,255,.82) !important;
+  backdrop-filter: blur(6px) !important;
+  padding: 5px 10px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(229,233,238,.9) !important;
+  pointer-events: none !important;
+  line-height: 1.4 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-tip {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 14px !important;
+  bottom: 12px !important;
+  font-size: 11px !important;
+  color: var(--dj-text-3) !important;
+  background: rgba(255,255,255,.78) !important;
+  padding: 4px 8px !important;
+  border-radius: 12px !important;
+  pointer-events: none !important;
+  line-height: 1.4 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-legend {
+  position: absolute !important;
+  z-index: 3 !important;
+  right: 14px !important;
+  bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 11px !important;
+  color: var(--dj-text-3) !important;
+  background: rgba(255,255,255,.78) !important;
+  padding: 5px 9px !important;
+  border-radius: 12px !important;
+  pointer-events: none !important;
+  line-height: 1.4 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-legend i {
+  display: inline-block !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 2px !important;
+  margin-right: 4px !important;
+  vertical-align: -1px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-legend i.sw-muted { background: #aeb9c7 !important; }
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-viewer-legend i.sw-active { background: var(--dj-brand) !important; }
+
+/* ============================================================================
+ * F. 导入 IFC 模型
+ * ========================================================================== */
+body.dajie-page-import .ifc-import-page {
+  background: #ffffff !important;
+  border: 1px solid var(--dj-border-soft) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--dj-shadow-1) !important;
+  overflow: hidden !important;
+}
+/* 页头（demo .imp-head） */
+body.dajie-page-import .ifc-import-page-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 18px 24px !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  background: #ffffff !important;
+}
+body.dajie-page-import .ifc-import-page-title {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+body.dajie-page-import .ifc-import-page-title > h2 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  color: var(--dj-text) !important;
+  letter-spacing: -.2px !important;
+}
+body.dajie-page-import .ifc-import-page-title > span {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--dj-text-3) !important;
+}
+body.dajie-page-import .ifc-import-page-header > button.ant-btn {
+  height: 34px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+/* 文件条（demo .imp-filebar） */
+body.dajie-page-import .ifc-review-summary {
+  min-height: 56px !important;
+  margin: 16px 24px 0 !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: var(--dj-shadow-1) !important;
+}
+body.dajie-page-import .ifc-review-summary > b {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-import .ifc-review-summary .dajie-file-ico {
+  width: 36px !important;
+  height: 36px !important;
+  flex: none !important;
+  border-radius: 6px !important;
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+body.dajie-page-import .ifc-review-summary .dajie-file-meta {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--dj-text-3) !important;
+}
+body.dajie-page-import .ifc-review-summary .dajie-file-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+/* 三栏（demo .imp-workspace） */
+body.dajie-page-import .ifc-review-grid {
+  gap: 16px !important;
+  padding: 16px 24px 24px !important;
+}
+body.dajie-page-import .ifc-tree-preview,
+body.dajie-page-import .ifc-model-preview,
+body.dajie-page-import .ifc-classification-panel {
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+/* 左栏头（demo .imp-card-head 46px） */
+body.dajie-page-import .ifc-preview-head {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 14px 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  background: var(--dj-surface-alt) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-import .ifc-preview-head > small {
+  min-width: 22px !important;
+  height: 18px !important;
+  padding: 0 6px !important;
+  border-radius: 9px !important;
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+/* 左栏工具行 */
+body.dajie-page-import .ifc-tree-controls {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  gap: 8px !important;
+}
+body.dajie-page-import .ifc-tree-controls .ant-input-affix-wrapper,
+body.dajie-page-import .ifc-tree-controls .ant-select {
+  height: 34px !important;
+  font-size: 13px !important;
+}
+body.dajie-page-import .ifc-tree-controls .ant-input-affix-wrapper {
+  border-radius: 6px !important;
+  border-color: var(--dj-border) !important;
+}
+/* 左栏树节点：30px 行高 */
+body.dajie-page-import .ifc-tree-preview .ant-tree .ant-tree-treenode {
+  min-height: 30px !important;
+  font-size: 13px !important;
+  color: var(--dj-text-2) !important;
+}
+body.dajie-page-import .ifc-tree-preview .ant-tree .ant-tree-node-content-wrapper {
+  border-radius: 6px !important;
+  line-height: 30px !important;
+  min-height: 30px !important;
+}
+body.dajie-page-import .ifc-tree-preview .ant-tree .ant-tree-node-content-wrapper:hover {
+  background: var(--dj-hover) !important;
+}
+body.dajie-page-import .ifc-tree-preview .ant-tree .ant-tree-node-content-wrapper.ant-tree-node-selected {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+/* 左栏底部属性条（demo .imp-card-foot 40px） */
+body.dajie-page-import .ifc-property-panel {
+  border-top: 1px solid var(--dj-border-soft) !important;
+  background: var(--dj-surface-alt) !important;
+}
+body.dajie-page-import .ifc-property-panel .ifc-property-head {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+  color: var(--dj-text-3) !important;
+}
+body.dajie-page-import .ifc-property-panel .ifc-property-head > span {
+  color: var(--dj-text-2) !important;
+  font-weight: 600 !important;
+}
+/* 中栏三维（demo .imp-viewer 渐变） */
+body.dajie-page-import .ifc-model-preview {
+  background: linear-gradient(180deg, #fbfcfe 0%, #f3f6fa 100%) !important;
+}
+body.dajie-page-import .ifc-selected-element {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  background: var(--dj-surface-alt) !important;
+  font-size: 12px !important;
+  color: var(--dj-text-3) !important;
+}
+body.dajie-page-import .ifc-selected-element b {
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+  padding: 0 2px !important;
+}
+/* 右栏配置区 */
+body.dajie-page-import .ifc-classification-panel {
+  font-size: 13px !important;
+}
+body.dajie-page-import .ifc-product-select {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--dj-text-2) !important;
+}
+body.dajie-page-import .ifc-product-select .ant-select {
+  height: 34px !important;
+  font-size: 13px !important;
+}
+/* 模型列表头 + 添加模型文字链 */
+body.dajie-page-import .ifc-module-drafts-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 8px !important;
+  min-height: 20px !important;
+}
+body.dajie-page-import .ifc-module-drafts-head > span {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-import .ifc-module-drafts-head > button.ant-btn {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--dj-brand) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  padding: 4px 2px !important;
+  height: auto !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+body.dajie-page-import .ifc-module-drafts-head > button.ant-btn:hover {
+  color: var(--dj-brand-hover) !important;
+  background: var(--dj-brand-soft) !important;
+}
+/* 模型 chip（demo .imp-chip） */
+body.dajie-page-import .ifc-module-draft {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 38px !important;
+  padding: 6px 10px !important;
+  border: 1px solid var(--dj-brand-border) !important;
+  border-radius: 6px !important;
+  background: var(--dj-brand-soft) !important;
+  font-size: 13px !important;
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-import .ifc-module-draft + .ifc-module-draft {
+  margin-top: 8px !important;
+}
+body.dajie-page-import .ifc-module-draft .ifc-module-draft-main > b {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-import .ifc-module-draft-rename {
+  margin-left: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--dj-text-2) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+  cursor: pointer !important;
+  padding: 2px !important;
+  border-radius: 6px !important;
+}
+body.dajie-page-import .ifc-module-draft-rename:hover {
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-import .ifc-module-draft-remove {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--dj-text-3) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  padding: 2px 4px !important;
+  border-radius: 6px !important;
+}
+body.dajie-page-import .ifc-module-draft-remove:hover {
+  color: #ff4d4f !important;
+  background: #fff1f0 !important;
+}
+/* 产品构件列表头 */
+body.dajie-page-import .ifc-product-tree-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 8px !important;
+}
+body.dajie-page-import .ifc-product-tree-head > span {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-import .ifc-product-tree-head > small {
+  font-size: 12px !important;
+  color: var(--dj-text-3) !important;
+}
+/* 构件行（demo .imp-row 36px） */
+body.dajie-page-import .ifc-product-tree {
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+body.dajie-page-import .ifc-category-line {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  font-size: 13px !important;
+  color: var(--dj-text-2) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+body.dajie-page-import .ifc-category-group:last-child .ifc-category-line {
+  border-bottom: 0 !important;
+}
+body.dajie-page-import .ifc-category-line:hover {
+  background: var(--dj-hover) !important;
+}
+/* 选中态：React 把 is-active 挂在 button.ifc-category-node 上（不在 entry / line），
+   所以必须用 :has() 命中整行并保持旧选择器兜底；否则会被下方 button 的
+   transparent / inherit 规则盖掉，表现为「点选后毫无反馈、像禁用」。 */
+body.dajie-page-import .ifc-category-entry.is-active > .ifc-category-line,
+body.dajie-page-import .ifc-category-line.is-active,
+body.dajie-page-import .ifc-category-line:has(> button.ifc-category-node.is-active),
+body.dajie-page-import .ifc-category-line:has(> button.ifc-category-node.is-active):hover {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+body.dajie-page-import .ifc-category-line > button.ant-btn {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: 1 !important;
+  font-size: 13px !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+}
+/* 选中态按钮：压过全局 .ant-btn-default:hover（白底橙框）保底规则，继承整行选中配色 */
+body.dajie-page-import .ifc-category-line > button.ifc-category-node.is-active,
+body.dajie-page-import .ifc-category-line > button.ifc-category-node.is-active:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: inherit !important;
+  font-weight: 600 !important;
+}
+body.dajie-page-import .ifc-category-line > button.ant-btn i {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 3px !important;
+  background: var(--dj-brand) !important;
+  flex: none !important;
+  position: relative !important;
+}
+body.dajie-page-import .ifc-category-line > button.ant-btn i::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 3px !important;
+  border-radius: 1px !important;
+  background: rgba(255,255,255,.75) !important;
+}
+body.dajie-page-import .ifc-category-line > button.ant-btn em {
+  min-width: 24px !important;
+  height: 20px !important;
+  padding: 0 5px !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  background: var(--dj-hover) !important;
+  color: var(--dj-text-3) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 20px !important;
+  flex: none !important;
+  margin-left: auto !important;
+}
+/* 选中行计数徽标：白底品牌色（demo .imp-row.active .qty） */
+body.dajie-page-import .ifc-category-line > button.ifc-category-node.is-active > em {
+  background: #ffffff !important;
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-import .ifc-category-expand {
+  width: 14px !important;
+  height: 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--dj-text-4) !important;
+  font-size: 12px !important;
+  flex: none !important;
+}
+/* 操作按钮组：竖排全宽（demo .imp-actions） */
+body.dajie-page-import .ifc-assignment-action {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+body.dajie-page-import .ifc-assignment-action > button.ant-btn {
+  width: 100% !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+body.dajie-page-import .ifc-assignment-action > button.ant-btn:first-child {
+  background: var(--dj-brand) !important;
+  border-color: var(--dj-brand) !important;
+  color: #ffffff !important;
+  letter-spacing: 2px !important;
+  box-shadow: 0 2px 6px rgba(238,100,2,.18) !important;
+}
+body.dajie-page-import .ifc-assignment-action > button.ant-btn:first-child:hover {
+  background: var(--dj-brand-hover) !important;
+  border-color: var(--dj-brand-hover) !important;
+}
+/* 底部操作栏（demo .imp-foot） */
+body.dajie-page-import .ifc-review-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  padding: 14px 16px !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  background: var(--dj-surface-alt) !important;
+}
+body.dajie-page-import .ifc-review-footer > div {
+  display: flex !important;
+  gap: 8px !important;
+}
+body.dajie-page-import .ifc-review-footer button.ant-btn {
+  height: 34px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+body.dajie-page-import .ifc-review-footer button.ant-btn:last-child {
+  background: var(--dj-brand) !important;
+  border-color: var(--dj-brand) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(238,100,2,.18) !important;
+}
+body.dajie-page-import .ifc-review-footer button.ant-btn:last-child:hover {
+  background: var(--dj-brand-hover) !important;
+}
+
+/* ============================================================================
+ * G. 覆盖修正段（对抗历史补丁更高特异性/内联样式）
+ * ========================================================================== */
+/* G1. 模型页查询/重置：白底默认按钮（压过 :has() 橙色规则） */
+body.dajie-page-model .preview-mode .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query,
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query {
+  height: 34px !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--dj-border) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+body.dajie-page-model .preview-mode .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query:hover,
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query:hover {
+  border-color: var(--dj-border-hover) !important;
+  color: var(--dj-text) !important;
+  background: var(--dj-hover) !important;
+}
+body.dajie-page-model .preview-mode .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query svg,
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-query svg {
+  width: 15px !important;
+  height: 15px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
+body.dajie-page-model .preview-mode .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-reset,
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-reset {
+  height: 34px !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--dj-text-2) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+body.dajie-page-model .preview-mode .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-reset:hover,
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar .dajie-filter-button.dajie-filter-reset:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-text) !important;
+}
+
+/* G2. 绑定标签胶囊：压过旧 model-info-card 的纵向大卡片 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading.is-model-heading .directory-model-summary > span,
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary > span {
+  flex-direction: row !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 28px !important;
+  min-height: 0 !important;
+  padding: 0 10px 0 9px !important;
+  border: 1px solid var(--dj-brand-border) !important;
+  border-radius: 6px !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 2px 8px rgba(238,100,2,.12) !important;
+  gap: 8px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading.is-model-heading .directory-model-summary small,
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary small {
+  display: inline !important;
+  margin: 0 !important;
+  color: var(--dj-text-3) !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading.is-model-heading .directory-model-summary strong,
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-summary strong {
+  display: inline !important;
+  margin: 0 !important;
+  color: var(--dj-text) !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+/* G3. 树节点：字重/选中色/连接线 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title {
+  font-weight: 400 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode-selected .directory-node-title,
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-selected .directory-node-title {
+  color: var(--dj-brand) !important;
+  font-weight: 600 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-indent-unit::before {
+  border-inline-start: 1px dashed #e5e6eb !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-indent-unit {
+  border-inline-start: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-switcher-leaf-line {
+  display: none !important;
+}
+/* 模块行右侧计数（demo） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .dajie-node-count {
+  margin-left: auto !important;
+  padding-right: 8px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--dj-text-4) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* G4. 收起导航：无边框左对齐文字按钮 */
+body .preview-mode .layout-side-navigation .navigation-collapse,
+body .layout-side-navigation .navigation-collapse {
+  border: 0 !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  justify-content: flex-start !important;
+  padding: 0 0 0 20px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  height: 44px !important;
+  color: var(--dj-text-3) !important;
+}
+body .preview-mode .layout-side-navigation .navigation-collapse:hover,
+body .layout-side-navigation .navigation-collapse:hover {
+  background: var(--dj-hover) !important;
+  color: var(--dj-brand) !important;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout .dajie-filter-reset {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-layout .dajie-filter-reset:hover {
+  background: var(--dj-hover) !important;
+}
+
+/* ============================================================================
+ * H. 第二轮像素修正
+ * ========================================================================== */
+/* H1. Tabs 指示条：旧补丁 display:none，恢复 */
+body.dajie-page-model .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .project-section-tabs .ant-tabs-ink-bar {
+  display: block !important;
+  height: 3px !important;
+  border-radius: 3px 3px 0 0 !important;
+  background: var(--dj-brand) !important;
+}
+/* H2. 树选中左竖条：已移除，与生产建模「工厂模型」树统一（无左竖条） */
+/* H3. 树节点名称 span：常规 400，选中橙 600 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title > span:not(.dajie-node-count) {
+  font-weight: 400 !important;
+  color: var(--dj-text) !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode-selected .directory-node-title > span:not(.dajie-node-count),
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-selected .directory-node-title > span:not(.dajie-node-count) {
+  color: var(--dj-text) !important;
+  font-weight: 500 !important;
+}
+/* H4. 模块行：计数在操作按钮左侧 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title > .dajie-node-count {
+  order: 2 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .directory-node-title > button.directory-node-more {
+  order: 3 !important;
+  flex: none !important;
+}
+/* H5. 详情头：去分隔线，标题 15px 600（demo） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 14px !important;
+  min-height: 26px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-title > h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 26px !important;
+}
+
+/* ============================================================================
+ * I. 第三轮：ink-bar 特异性 / 套料层级与占位 / 表格贴边
+ * ========================================================================== */
+body.dajie-page-model .preview-mode .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .preview-mode .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-model .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar {
+  display: block !important;
+  height: 3px !important;
+  background: var(--dj-brand) !important;
+  border-radius: 3px 3px 0 0 !important;
+}
+/* 套料：隐藏空标题占位与不可见触发器占位（demo 无此区域） */
+body.dajie-page-nest [data-container-id="project-nesting-title"],
+body.dajie-page-nest [data-container-id="project-detail-nesting-modal-trigger"] {
+  display: none !important;
+}
+
+/* L. 模型树行高 32px、节点计数靠右（demo） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-treenode {
+  min-height: 32px !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-node-content-wrapper {
+  min-height: 32px !important;
+  line-height: 32px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .ant-tree .ant-tree-switcher {
+  height: 32px !important;
+  line-height: 32px !important;
+}
+body.dajie-page-model .dajie-node-count {
+  margin-left: auto !important;
+  flex: none !important;
+}
+
+/* L1b. 一键折叠（纯视觉）：仅保留根节点行，展开图标用原生样式 */
+body.dajie-page-model [data-container-id="project-detail-tree"].dajie-tree-collapsed .ant-tree-treenode:has(.ant-tree-indent-unit) {
+  display: none !important;
+}
+
+/* L2. 导入页文件条：图标 + 文件名/元信息上下排列（demo .imp-filebar） */
+body.dajie-page-import .ifc-review-summary {
+  display: grid !important;
+  grid-template-columns: 38px 1fr !important;
+  column-gap: 12px !important;
+  row-gap: 2px !important;
+  align-items: center !important;
+}
+body.dajie-page-import .ifc-review-summary .dajie-file-ico {
+  grid-row: 1 / span 2 !important;
+  grid-column: 1 !important;
+}
+body.dajie-page-import .ifc-review-summary > b {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  text-align: left !important;
+  margin: 0 !important;
+}
+body.dajie-page-import .ifc-review-summary .dajie-file-meta {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+/* L3. 导入页产品名称必填星号、添加模型 hover（demo） */
+body.dajie-page-import .ifc-product-select {
+  display: block !important;
+}
+body.dajie-page-import .ifc-product-select::before {
+  content: '*';
+  color: #ff4d4f;
+  margin-right: 4px;
+  font-size: 14px;
+  display: inline;
+  position: static;
+}
+body.dajie-page-import .ifc-module-drafts-head > button:hover {
+  background: #fff4ea !important;
+  color: #ff7a1a !important;
+}
+
+/* ============================================================================
+ * N. 侧边栏对齐 demo：竖线锚定（箭头保持原生语义：展开 ∧、收起 ∨）
+ * ========================================================================== */
+body .layout-side-navigation .sidebar-view-list::before {
+  left: 0 !important;
+}
+body .layout-side-navigation .sidebar-view-list > button::after {
+  left: 0 !important;
+}
+
+/* ===== O. 侧栏 hover 与选中态（对齐 demo：背景覆盖整行到箭头右缘、橙竖线叠灰竖线） ===== */
+/* hover：整行浅灰（demo #FAFAFA） */
+.layout-side-navigation .navigation-page-row:hover { background: #FAFAFA !important; }
+body .layout-side-navigation.layout-side-navigation .sidebar-view-list button:hover { background: #FAFAFA !important; }
+/* 父级高亮：不加背景色（用户指示），保持按钮原生样式 */
+/* 二级选中：恢复原浅黄 #FFF7E6（用户指示不改色）；橙竖线叠在灰色引导线上 */
+body .layout-side-navigation.layout-side-navigation .sidebar-view-list.dajie-initial-nav-list button.active-view { background: #FFF7E6 !important; }
+.layout-side-navigation .sidebar-view-list.dajie-initial-nav-list button.active-view::before { left: 0 !important; width: 3px !important; z-index: 2 !important; }
+
+/* ===== P. 树区统一：一键按钮入标题行、导入页树容器对齐生产建模页、hover 规范色 ===== */
+/* 一键按钮：标题行内右侧（两页同布局） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-list-title .dajie-tree-toggle-all,
+body.dajie-page-import [data-container-id="project-detail-tree"] .directory-model-list-title .dajie-tree-toggle-all {
+  position: static !important;
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: auto !important;
+}
+/* 导入页一键按钮：与生产建模页同款样式 */
+body.dajie-page-import [data-container-id="project-detail-tree"] .dajie-tree-toggle-all {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--dj-border-soft) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+body.dajie-page-import [data-container-id="project-detail-tree"] .dajie-tree-toggle-all:hover {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  border-color: var(--dj-brand-border) !important;
+}
+body.dajie-page-import [data-container-id="project-detail-tree"] .dajie-tree-toggle-all svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex: none !important;
+  display: block !important;
+}
+/* 导入页树容器：对齐生产建模页 .tree-directory（白底/1px #E8E8E8/8px 圆角） */
+body.dajie-page-import [data-container-id="project-detail-tree"] .tree-directory {
+  background: #ffffff !important;
+  border: 1px solid #E8E8E8 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+/* 导入页标题行/树列表：对齐生产建模页 */
+body.dajie-page-import [data-container-id="project-detail-tree"] .directory-model-list-title {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 14px 0 16px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--dj-surface-alt) !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--dj-text) !important;
+  line-height: 1 !important;
+}
+body.dajie-page-import [data-container-id="project-detail-tree"] .directory-list {
+  padding: 8px 8px 12px !important;
+  background: #ffffff !important;
+}
+/* 导入页树节点 hover：大界规范 rgba(0,0,0,0.04) */
+body.dajie-page-import [data-container-id="project-detail-tree"] .ant-tree-node-content-wrapper:hover {
+  background: rgba(0,0,0,0.04) !important;
+}
+
+/* ===== Q. 导入页 IFC 树：一键按钮入标题行、折叠规则、hover 大界规范色 ===== */
+/* IFC 标题行：文本左、徽标随后、按钮贴右 */
+body.dajie-page-import .ifc-preview-head { justify-content: flex-start !important; }
+body.dajie-page-import .ifc-preview-head .dajie-tree-toggle-all {
+  position: static !important;
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  border: 1px solid var(--dj-border-soft) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: var(--dj-text-2) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+body.dajie-page-import .ifc-preview-head .dajie-tree-toggle-all:hover {
+  background: var(--dj-brand-soft) !important;
+  color: var(--dj-brand) !important;
+  border-color: var(--dj-brand-border) !important;
+}
+body.dajie-page-import .ifc-preview-head .dajie-tree-toggle-all svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex: none !important;
+  display: block !important;
+}
+/* IFC 树纯视觉折叠：仅保留首层节点（对齐建模页折叠规则） */
+body.dajie-page-import .ifc-tree-preview.dajie-tree-collapsed-ifc .ant-tree-treenode:has(.ant-tree-indent-unit) {
+  display: none !important;
+}
+/* IFC 树节点 hover：大界规范 rgba(0,0,0,0.04)（双类压过 var(--dj-hover) 旧规则） */
+body.dajie-page-import .ifc-tree-preview.ifc-tree-preview .ant-tree .ant-tree-node-content-wrapper:hover {
+  background: rgba(0,0,0,0.04) !important;
+}
+
+/* ===== R. 父级选中：完全无背景色（用户明确要求；含清除原生 inset 黄条） ===== */
+body .layout-side-navigation.layout-side-navigation .navigation-page-row > button.active,
+body .layout-side-navigation.layout-side-navigation .navigation-page-row > button.parent-active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ===== S. 模型管理页布局对齐 demo：树窄卡 318 + 右侧详情区独立 + 3D 树状面包屑 ===== */
+/* 外层大卡透明化（demo：树卡与详情区为两个独立区域） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+/* 树头标题行：宽 318，作为树卡顶部（上圆角、无下边距） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-list-title {
+  width: 318px !important;
+  flex: 0 0 auto !important;
+  margin-bottom: 0 !important;
+  border: 1px solid #E8E8E8 !important;
+  border-bottom: 1px solid var(--dj-border-soft) !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+/* 树列表：318 窄卡下半段 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-list {
+  width: 318px !important;
+  flex: 0 0 318px !important;
+  border: 1px solid #E8E8E8 !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px !important;
+}
+/* 左右两栏间距 35px（demo 实测），详情区占余宽 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-body {
+  gap: 35px !important;
+  margin-top: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+/* 详情标题行（面包屑行）：demo detail-head 高 32 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading {
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 0 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading .directory-detail-title {
+  display: none !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-mod {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: rgba(0, 0, 0, 0.85) !important;
+  line-height: 1 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-sep {
+  font-style: normal !important;
+  font-size: 13px !important;
+  color: #EE6402 !important;
+  line-height: 1 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-cur {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #1f1f1f !important;
+  line-height: 1.2 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb span,
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb i {
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+/* 3D 预览卡占满详情区 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .structure-model {
+  width: 100% !important;
+}
+
+/* ===== T. 模型管理页垂直对齐：右列顶部与树卡对齐 + 状态条入树卡内底部 ===== */
+/* footer 定位上下文 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory {
+  position: relative !important;
+}
+/* 状态条：绝对定位到树卡（title+list 拼接卡）底部内部 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-tree-footer {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 318px !important;
+  border-radius: 0 0 8px 8px !important;
+  border: 1px solid #E8E8E8 !important;
+  border-top: 1px solid var(--dj-border-soft) !important;
+  box-sizing: border-box !important;
+}
+/* 树列表底部让出状态条高度，避免遮挡最后一行 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-list {
+  padding-bottom: 40px !important;
+}
+/* 右列：flex 纵向布局，heading 上移与树卡标题行同排，viewer 弹性填满 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  margin-top: -46px !important;
+  height: calc(100% + 46px) !important;
+  overflow: visible !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-body {
+  overflow: visible !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .structure-model {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* ===== U. 右列去外框（demo：标题行与 3D 卡裸露，无外层包裹卡） ===== */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading {
+  margin-top: 19px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .structure-model {
+  margin-top: 0 !important;
+}
+
+/* ===== V. 套料页对齐 demo：tabs/搜索/卡片/表格逐项定位 ===== */
+/* bar 定位：上移 22、左移 16、高度 52；nav 内边距清零 */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs {
+  position: relative !important;
+  top: -22px !important;
+  margin-top: 0 !important;
+  height: 52px !important;
+}
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav {
+  padding: 0 !important;
+}
+/* tabs 行：重复类 (0,16,0) 压过 :has 级联对抗 (0,10,1)；两页统一 */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab {
+  padding: 0 !important;
+  height: 44px !important;
+  line-height: 44px !important;
+}
+
+/* ===== W. 用户三图反馈（1280 视口）：tabs 间距、检索行、主体上移、3D 面包屑 demo 样式 ===== */
+/* W1. tabs 间距对齐 demo gap 4px（第二 tab 自带 margin-left 32 + nav-list gap 24 = 56px → 清零收 4px） */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav-list,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav-list {
+  column-gap: 28px !important;
+}
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab.ant-tabs-tab {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+/* W2. 模型页检索行：顶 181（tabs 底距 21px）、左缘与 tab 对齐 */
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar {
+  position: relative !important;
+  top: -2px !important;
+  left: -16px !important;
+  width: 961px !important;
+}
+/* W3. 模型页树卡+3D 区整块上移 52px（demo workspace 顶 231；title 是 tree-directory 直接子元素，容器级上移） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory {
+  position: relative !important;
+  top: -52px !important;
+}
+/* td 上移后溢出 sec（grid-container）顶部，sec 自身 overflow:hidden 也在裁 → 放开 */
+body.dajie-page-model [data-container-id="project-detail-tree"] {
+  overflow: visible !important;
+}
+/* 上移后的 title 落在 ctc/cbc 的 overflow:hidden 裁剪区（rect 在、paint 被裁）→ 放开两层裁剪 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .canvas-tree-content,
+body.dajie-page-model [data-container-id="project-detail-tree"] .container-business-content {
+  overflow: visible !important;
+}
+/* W4. 3D 面包屑样式对齐 demo .model-path：13px、分隔符浅灰 chevron、中间项灰、末级黑 fw500 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  min-height: 26px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-mod {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #595959 !important;
+  line-height: 1.4 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-sep {
+  display: inline-flex !important;
+  color: #BFBFBF !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-model-crumb .dajie-crumb-cur {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #1F1F1F !important;
+  line-height: 1.4 !important;
+}
+/* W5. 导入页面包屑可点项（demo A：灰、pointer、hover 加深） */
+nav.dajie-breadcrumb .dajie-breadcrumb-parent {
+  cursor: pointer !important;
+}
+nav.dajie-breadcrumb .dajie-breadcrumb-parent:hover {
+  color: #1F1F1F !important;
+}
+
+/* ===== X 段：两页容器对齐 + tabs 裁字修复（对齐 demo x262/宽975，消除切换横跳） ===== */
+/* X1: tab 高 51px 但 antd nav-wrap 只有 40px overflow hidden → 文字上半截被裁；放开至 52px */
+body.dajie-page-model .content-grid-canvas .ant-tabs-nav-wrap,
+body.dajie-page-nest .content-grid-canvas .ant-tabs-nav-wrap {
+  height: 52px !important;
+}
+/* X2: 模型页 tabs 区右移 31、宽收 975（原 x231/1008 → x262/975，与套料页/demo 一致） */
+body.dajie-page-model .content-grid-canvas .view-navigation {
+  margin-left: -16px !important;
+  width: 961px !important;
+}
+/* X3: 模型页树卡+3D 区同宽同位（x262/宽975；y 保持 W3 的 top:-52 不变） */
+body.dajie-page-model .content-grid-canvas [data-container-id="project-detail-tree"] .tree-directory {
+  margin-left: -16px !important;
+  width: 961px !important;
+  height: 542px !important;
+}
+
+/* X4: tabs 区 grid-container 自身 overflow hidden 才是裁字真凶（view-nav 上移 22px，tab 文字顶被 section 顶裁 6px）→ 放开 */
+body.dajie-page-model .content-grid-canvas > .grid-container,
+body.dajie-page-nest .content-grid-canvas > .grid-container {
+  overflow: visible !important;
+}
+
+/* X5: 裁字真凶=tabs 区 container-business-content ovf hidden（view-nav 上移 22px，tab 文字顶被裁 6px）；统一放开 detail 页全部裁剪层 */
+body.dajie-page-model .content-grid-canvas .container-business-content,
+body.dajie-page-nest .content-grid-canvas .container-business-content,
+body.dajie-page-model .content-grid-canvas .canvas-tree-content,
+body.dajie-page-nest .content-grid-canvas .canvas-tree-content {
+  overflow: visible !important;
+}
+
+/* X1b: nav-list 40→51，antd ink bar（bottom:0）从 y146 错位贴回 tab 底 y157 */
+body.dajie-page-model .content-grid-canvas .ant-tabs-nav-list,
+body.dajie-page-nest .content-grid-canvas .ant-tabs-nav-list {
+  height: 44px !important;
+}
+/* X6: tab 自带 border-bottom 2px 橙线与 ink bar 构成双线 → 去 border 保 ink bar（padding 补高防跳动） */
+body.dajie-page-model .content-grid-canvas .project-section-tabs .ant-tabs-tab,
+body.dajie-page-nest .content-grid-canvas .project-section-tabs .ant-tabs-tab {
+  border-bottom: 0 !important;
+  padding-bottom: 2px !important;
+}
+
+/* ===== X7 段：整体卡片化对齐 demo（panel 大卡 + 树卡/detail-card 整卡 + gap16 + underline 文字宽） ===== */
+/* X7.1 content 区模拟 demo .panel：1px #F0F0F0 r12 白底大卡 [236,108,1016] */
+body.dajie-page-model .content-grid-canvas,
+body.dajie-page-nest .content-grid-canvas {
+  margin: -14px 0 0 22px !important;
+  width: 1016px !important;
+  border: 1px solid #F0F0F0 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+}
+/* X7.2 三个 section 收进 panel：x262 起、内容宽 961（demo workspace 966 对齐） */
+body.dajie-page-model .content-grid-canvas > .grid-container,
+body.dajie-page-nest .content-grid-canvas > .grid-container {
+  margin-top: 14px !important;
+  margin-left: 25px !important;
+  margin-right: 23px !important;
+}
+body.dajie-page-model .content-grid-canvas > .grid-container:has([data-container-id="project-detail-tree"]) {
+  margin-top: 16px !important;
+}
+/* X7.3 树区两卡间距 35→16（demo gap 16） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-body {
+  gap: 16px !important;
+}
+/* X7.4 3D 区 detail-card 化：1px #E8E8E8 r8 白底 pad18，标题"MIC模块01"包进描边卡 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail {
+  border: 1px solid #E8E8E8 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  padding: 18px !important;
+}
+/* X7.5 树卡三段（标题/列表/底部状态）拼成 demo tree-card 整卡：上下圆角+左右补边框 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-model-list-title {
+  border-radius: 8px 8px 0 0 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-list {
+  border-left: 1px solid #E8E8E8 !important;
+  border-right: 1px solid #E8E8E8 !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .dajie-tree-footer {
+  border-radius: 0 0 8px 8px !important;
+}
+/* X7.6 ink bar 与 demo underline 同宽：文字宽 61（tab 88 - 两侧 14） */
+body.dajie-page-model .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .project-section-tabs .ant-tabs-ink-bar {
+  margin: 0 !important;
+}
+
+/* X7.7 3D 卡内标题回到 detail pad 顶（heading 自带 margin-top 17 与 pad 18 叠加 → 归零） */
+body.dajie-page-model [data-container-id="project-detail-tree"] .directory-detail-heading {
+  margin-top: 0 !important;
+}
+
+/* ============ X8b: X8覆盖段(body前缀同特异性,末尾覆盖旧规则) ============ */
+/* X8b.1 大卡对齐项目管理页 [214,122,1042] */
+body.dajie-page-model .content-grid-canvas,
+body.dajie-page-nest .content-grid-canvas {
+  margin-top: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+/* X8b.2 tabs根铺满大卡(真实类名 view-navigation-tabs) */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+/* X8b.3 tab文字缩进26对齐内容列 */
+body.dajie-page-model .ant-tabs-nav-list,
+body.dajie-page-nest .ant-tabs-nav-list {
+  padding-left: 30px !important;
+}
+/* X8b.4 ink恢复antd大界规范: 全tab宽2px直角 */
+body.dajie-page-model .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-model .preview-mode .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar,
+body.dajie-page-nest .preview-mode .content-grid-canvas .project-section-tabs .ant-tabs-ink-bar {
+  height: 2px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+/* X8b.5 内容列 sec: x240(相对canvas x214+26) 宽990(mr26) */
+body.dajie-page-model .content-grid-canvas > section.grid-container,
+body.dajie-page-nest .content-grid-canvas > section.grid-container {
+  margin-left: 26px !important;
+  margin-right: 26px !important;
+  margin-top: 0 !important;
+}
+/* X8b.6 树区根加宽990 */
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory {
+  width: 990px !important;
+}
+
+/* ============ X8c: tabs行定位/树宽修正 ============ */
+/* X8c.1 tabs行: 视觉对齐大卡(x214 y123), transform不破坏内容y链 */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav {
+  margin-left: -43px !important;
+  transform: translateY(14px) !important;
+}
+/* X8c.2 树区根加宽990(补齐content-grid-canvas前缀,压X3的961) */
+body.dajie-page-model .content-grid-canvas [data-container-id="project-detail-tree"] .tree-directory {
+  width: 990px !important;
+}
+/* X8c.3 tabs行明确宽度1042(ml-43后antd自动加宽43的修正) */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav {
+  width: 100% !important;
+}
+
+/* ============ X9: 模型页灰背景清除 + 面包屑层级加固 ============ */
+/* X9.1 树卡/3D卡后面container-business-content的灰底(250,250,250)改透明, 缝隙透出大卡白色 */
+body.dajie-page-model .container-business-content {
+  background: transparent !important;
+}
+/* X9.2 面包屑: 非当前项灰色(全站统一), 当前页黑粗 */
+.dajie-breadcrumb-bar .dajie-breadcrumb-parent {
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+.dajie-breadcrumb-bar .dajie-breadcrumb-current {
+  color: rgb(31, 31, 31) !important;
+  font-weight: 600 !important;
+}
+
+/* ============ X10: 新建工单页 antd 规范化(仅此页, work-order/wo-类限定) ============ */
+/* X10.1 表单壳灰底改白 + pad 对齐 x241 列体系 */
+.content-grid-canvas .grouped-selection-form.is-inline-page {
+  background: #ffffff !important;
+  padding: 14px 10px 10px !important;
+}
+/* X10.2 检索行去独立小卡: 透明无边框平铺 */
+.content-grid-canvas .wo-external-toolbar {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+/* X10.2b 2026-12-15 工具条控件统一: 整行垂直居中, 控件统一高32/圆角4
+   注意本构建 antd 下拉外层即 .ant-select（内容区 .ant-select-content），无 .ant-select-selector
+   根因: 原生 label 是 flex-direction:column + align-items:center, 宽度仅约 105px;
+   下拉被规范到 264px 后在窄列内水平居中, 左侧溢出 80px 被内容区裁切(占位文字不可见)。
+   修正: label 改单列横排(row)并铺满 264px, 下拉左对齐铺满; 高度只由 height 控制, 不用 flex-basis。 */
+.content-grid-canvas .wo-external-toolbar {
+  align-items: center !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-project {
+  display: flex !important;
+  flex: 0 0 264px !important;
+  width: 264px !important;
+  height: 32px !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  gap: 0 !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-project label {
+  display: flex !important;
+  flex-direction: row !important;
+  flex: 1 1 auto !important;
+  width: 264px !important;
+  height: 32px !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-project .ant-select {
+  flex: 0 0 264px !important;
+  width: 264px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  left: 0 !important;
+  height: 32px !important;
+  border-radius: 4px !important;
+  border-color: #D9D9D9 !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-project .ant-select .ant-select-content {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  min-width: 0 !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-tree-toolbar {
+  display: flex !important;
+  align-items: center !important;
+}
+.content-grid-canvas .wo-external-toolbar .work-order-tree-filter {
+  height: 32px !important;
+  border-color: #D9D9D9 !important;
+  border-radius: 4px !important;
+  box-sizing: border-box !important;
+  font-size: 14px !important;
+}
+/* X10.3 控件间距 antd 规范 16 */
+.content-grid-canvas .grouped-selection-controls.work-order-project-select-group {
+  gap: 16px !important;
+}
+/* X10.4 树卡整卡化对齐生产建模: 1px #E8E8E8 r8 pad0 */
+.content-grid-canvas .work-order-scope {
+  padding: 0 !important;
+  border-color: #E8E8E8 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  gap: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+/* X10.5 树标题行: #FCFCFD 高46 分隔线 */
+.content-grid-canvas .work-order-scope .wo-tree-header {
+  background: #FCFCFD !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+  border-bottom: 1px solid #E8E8E8 !important;
+}
+/* X10.6 一键展开按钮对齐生产建模一键折叠: 白底1px #F0F0F0 r6 h26 灰字 */
+.content-grid-canvas .work-order-scope .wo-tree-toggle {
+  background: #ffffff !important;
+  border: 1px solid #F0F0F0 !important;
+  border-radius: 6px !important;
+  color: #595959 !important;
+  font-size: 12px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+}
+/* X10.7 空态去虚线框, flex 填满 */
+.content-grid-canvas .work-order-scope .work-order-tree-empty {
+  border: none !important;
+  background: transparent !important;
+  flex: 1 !important;
+}
+/* X10.8 分栏等高 */
+.content-grid-canvas .work-order-preview-split {
+  align-items: stretch !important;
+}
+/* X10.9 工序表描边圆角(antd 卡内表) + 2026-12-15 恢复列表底部横向滚动条:
+   overflow 由 hidden 改回 auto（hidden 曾把横向滚动条整体裁掉），
+   并给内层 table 设 min-width，让列保持自然宽度、底部出现横向滚动条 */
+.content-grid-canvas .work-order-operation-table {
+  border: 1px solid #F0F0F0 !important;
+  border-radius: 8px !important;
+  overflow: auto !important;
+}
+.content-grid-canvas .is-inline-page .work-order-operation-table .ant-table table {
+  min-width: 1560px !important;
+}
+/* macOS 覆盖式滚动条默认不显示: 自绘常显横向滚动条(列表底部 8px 灰条)
+   注意: 全局 * {scrollbar-width:thin} 会禁用 ::-webkit-scrollbar 自绘, 此处必须改回 auto */
+.content-grid-canvas .is-inline-page .work-order-operation-table .ant-table-body {
+  scrollbar-width: auto !important;
+}
+.content-grid-canvas .is-inline-page .work-order-operation-table .ant-table-body::-webkit-scrollbar {
+  height: 8px;
+  background: #F5F5F5;
+}
+.content-grid-canvas .is-inline-page .work-order-operation-table .ant-table-body::-webkit-scrollbar-thumb {
+  background: #D9D9D9;
+  border-radius: 4px;
+  border: 2px solid #F5F5F5;
+}
+.content-grid-canvas .is-inline-page .work-order-operation-table .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: #BFBFBF;
+}
+/* X10.10 左侧树区去内层描边盒: 删除 work-order-scope-tree 内框, 内容直接在外卡内展示(与标题 14px 对齐) */
+.content-grid-canvas .work-order-scope .grouped-selection-wide.work-order-scope-tree {
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 8px 14px 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ============ X11: 工单列表表头断层 + 新建工单footer置底 + 工艺路线布局 ============ */
+/* X11.1 表头高度自适应(修th被header硬高40.7px裁切的断层) */
+.content-grid-canvas .ant-table-header {
+  height: auto !important;
+}
+/* X11.2 新建工单页: form flex column, footer 自然置底 */
+.content-grid-canvas .grouped-selection-form.is-inline-page {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100dvh - 155px) !important;
+}
+.content-grid-canvas .grouped-selection-form.is-inline-page .work-order-preview-split {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+.content-grid-canvas .grouped-selection-form.is-inline-page .grouped-selection-footer {
+  position: static !important;
+  flex: 0 0 auto !important;
+  margin: 12px 0 0 !important;
+  width: auto !important;
+}
+/* X11.3 树卡高度吃满分栏(去544固定高, 树列表在卡内滚动) */
+.content-grid-canvas .work-order-scope {
+  height: auto !important;
+  min-height: 0 !important;
+}
+/* X11.4 工艺路线页: 左右列白底独立圆角等高 */
+.content-grid-canvas > .grid-container:has(> .dj-plk-inner),
+.content-grid-canvas .dj-plk-inner {
+  background: #ffffff !important;
+}
+.content-grid-canvas > .grid-container:has(> .dj-plk-inner) {
+  border-radius: 12px !important;
+  align-self: stretch !important;
+}
+.content-grid-canvas > .grid-container:has(.route-set-toolbar) {
+  border-radius: 12px !important;
+  align-self: stretch !important;
+  overflow: hidden auto !important;
+}
+/* X11.5 左列路线卡底部间距收紧 */
+.content-grid-canvas .plk-foot {
+  padding: 4px 14px 10px !important;
+}
+/* X11.6 工艺路线表头行高统一 antd */
+.content-grid-canvas .route-set-table .ant-table-thead th {
+  padding: 12px 8px !important;
+}
+
+/* ============ X11b: 特异性修正(对抗原站 :has / :not(#id) / important 链) ============ */
+
+body .content-grid-canvas .work-order-scope:has(.work-order-scope-tree) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+body .content-grid-canvas .dj-plk-inner:not(#dj-plk-w3):not(#dj-plk-w4) {
+  background: #ffffff !important;
+}
+body .content-grid-canvas > .grid-container:has(> .dj-plk-inner) {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  align-self: stretch !important;
+}
+body .content-grid-canvas > .grid-container:has(.route-set-toolbar) {
+  border-radius: 12px !important;
+  align-self: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 736px !important;
+  overflow: hidden auto !important;
+}
+
+/* X11c: 路线卡底部按钮行收紧(原站锁高50px) */
+body .content-grid-canvas .plk-foot {
+  height: 38px !important;
+  padding: 4px 14px 10px !important;
+}
+
+/* ============ X12: 视口自适应 + 工艺路线标题行对齐 ============ */
+/* 分栏行高锁定, 树卡与详情卡吃满分栏高度(任意视口不压footer不溢出) */
+body .content-grid-canvas .work-order-preview-split {
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+body .content-grid-canvas .work-order-preview-split > * {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+/* 工艺路线页: 右侧标题行与左列"路线列表"标题行垂直对齐 */
+body .content-grid-canvas .route-set-toolbar {
+  margin-top: -6px !important;
+  height: 45px !important;
+  box-sizing: border-box !important;
+}
+
+/* X12c: 左列路线列表标题行下移对齐右侧标题行 */
+body .content-grid-canvas .plk-tools {
+  margin-top: 6px !important;
+}
+
+/* ============ X13: 模型/套料页宽度自适应 + 切换稳定 ============ */
+/* X13.1 canvas 尺寸变化不带过渡(消除tab切换抖动动效) */
+body.dajie-page-model .content-grid-canvas,
+body.dajie-page-nest .content-grid-canvas,
+body.dajie-page-import .content-grid-canvas {
+  transition: none !important;
+}
+/* X13.5 IFC导入页: 删标题区文字, out.ifc卡上移顶替, 返回按钮原位, 内容高度自适应 */
+body.dajie-page-import .ifc-import-page-header > *:not(button) {
+  display: none !important;
+}
+body.dajie-page-import .ifc-import-page-header {
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  position: relative !important;
+}
+body.dajie-page-import .ifc-import-page-header button {
+  position: absolute !important;
+  top: 27px !important;
+  right: 25px !important;
+  margin: 0 !important;
+}
+body.dajie-page-import .ifc-import-page {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: calc(100dvh - 146px) !important;
+}
+body.dajie-page-import .ifc-import-page-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+body.dajie-page-import .ifc-import-page-body .ifc-importer {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* ==========================================================================
+ * X13b. 铺满自适应修复（v313）：
+ * 1) 解除 M 段 demo 时代 max-width:1286px 定宽 —— tabs/filter/table 随 canvas 铺满；
+ * 2) model/nest 页右上按钮组从 absolute 定位回归 grid 流（area 1/9 span4），
+ *    消除 shrink-to-fit 塌缩成 34px 导致的按钮飘出；
+ * 3) 仅作用于 model/nest 两页（body.dajie-page-model / dajie-page-nest 前缀），
+ *    工单列表等其他页面的 absolute 基准不受影响。
+ * ========================================================================== */
+body.dajie-page-nest .content-grid-canvas > [data-container-id="project-section-tabs-project-nesting-page"]:not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > [data-container-id="project-detail-nesting-filter"]:not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > [data-container-id="project-detail-nesting-table"]:not(#dajie-x13b) {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+body.dajie-page-model .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b) {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  height: auto !important;
+}
+
+/* --- X13b.2 追加（v314）：按钮组浮层修正 + 模型页树区宽度自适应 --- */
+/* 1) model/nest 按钮组：static 无叠层上下文会被 tabs 条盖住 → relative + z-index 3 浮出 */
+body.dajie-page-model .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b) {
+  position: relative !important;
+  z-index: 3 !important;
+}
+/* 2) 模型页树区根：解除 X8b/X8c 的 990px 定宽 → 随内容区铺满 */
+body.dajie-page-model .content-grid-canvas [data-container-id="project-detail-tree"] .tree-directory:not(#dajie-x13b) {
+  width: 100% !important;
+}
+/* 3) 树区详情体：解除 990px 显式宽，flex:1 吃满剩余（树卡 318 固定不变） */
+body.dajie-page-model .content-grid-canvas [data-container-id="project-detail-tree"] .tree-directory > .directory-body:not(#dajie-x13b) {
+  width: auto !important;
+  flex: 1 1 auto !important;
+}
+/* 5) 按钮组内按钮恢复显示：铺满改流后命中历史隐藏规则导致 display:none，
+      仅作用于 model/nest 两页按钮组直属按钮（1042 时代本就可见） */
+body.dajie-page-model .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group) .canvas-button-group > button:not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > .grid-container:has(> .container-business-content > .canvas-button-group) .canvas-button-group > button:not(#dajie-x13b) {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* ==========================================================================
+ * X13c. 三图反馈六项（v316）：
+ * A. 右侧灰带：layout-content 自带 padding-right 24px + 页面滚动条 11px，
+ *    导致 canvas 右缘距窗口 35px —— 两页删右 padding，canvas 铺满至滚动条前
+ * B. 模型页"共 37 个构件"统计删除
+ * C. tabs 行垂直节奏统一 16px：nav 下移至 tab 顶=canvas 顶+16；
+ *    操作栏下移至 tab 底+16；树卡同步下移且高度锚定视口底，不溢出
+ * D. tab 按钮左缘与树卡对齐（nav margin -43 → -42）
+ * ========================================================================== */
+body.dajie-page-model .layout-content,
+body.dajie-page-nest .layout-content {
+  padding-right: 24px !important;
+}
+body.dajie-page-model .dajie-result-hint {
+  display: none !important;
+}
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav,
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav {
+  transform: translateY(29px) !important;
+  margin-left: -42px !important;
+}
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar {
+  top: 23px !important;
+}
+body.dajie-page-model [data-container-id="project-detail-tree"] .tree-directory:not(#dajie-x13b) {
+  /* X13g: 对齐内容区边界（biz 顶 285 / 底 = 卡底-16）：
+     100vh-320 使 1080 视口高 760、758 视口高 438，均恰好填满 biz 区 */
+  top: -12px !important;
+  height: calc(100vh - 320px) !important;
+}
+
+/* ==========================================================================
+ * X13d. 跨页一致性修复（v322）：消除模型/套料切换抖动 + 模型页真正铺满
+ * 根因：模型页 grid-container 带 margin-left:26px + padding-left:16px，
+ *   内容左缘停在 x241；套料页 grid 容器无缩进，起点 x215 →
+ *   切换 tab 时内容区与 tab 行整体横跳 26px（nav 还带 transition:all，跳=动画）
+ * 方案：模型页缩进清零、宽度铺满（与套料页同起点 215 / 右缘 1265），
+ *   nav 拆页校准（tab 左缘两页统一 x215），禁 nav 过渡消除切换动效
+ * ========================================================================== */
+/* 1) 模型页 grid 容器：取消 X8b.5 锁定的 26px 左右缩进与 16px 内边距，宽度铺满
+      （X8b.5 特异性 (0,3,2) 带 !important，此处加 :not(#dajie-x13e) 提到 (1,3,2) 稳压） */
+body.dajie-page-model .content-grid-canvas > section.grid-container:not(#dajie-x13e) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+}
+/* 2) 内部容器宽度铺满；树卡清除用于抵消 pl16 的 -16px margin */
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-wrap:not(#dajie-x13e),
+body.dajie-page-model .content-grid-canvas .canvas-tree-content:not(#dajie-x13e),
+body.dajie-page-model .content-grid-canvas .container-business-content:not(#dajie-x13e) {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+body.dajie-page-model .content-grid-canvas .tree-directory:not(#dajie-x13e) {
+  margin-left: 0 !important;
+}
+/* 3) projbar 内边距清零：操作栏按钮左缘与树卡左缘对齐（x215）；
+      清除旧 975 体系残留的 left:-16px（配合新 left 基准即 x215） */
+body.dajie-page-model .content-grid-canvas .dj-v6-proj-bar:not(#dajie-x13e) {
+  padding-left: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+}
+/* 4) nav 拆页校准：两页（缩进清零后 tabsWrap x215）+ nav-list pl26 →
+      tab 左缘 = nav x - 26 + 26 = nav x + 0，ml -26 使 tab x = 231（卡 pl16 + tabs x231） */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav:not(#dajie-x13e),
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav:not(#dajie-x13e) {
+  margin-left: -26px !important;
+}
+/* 5) nav 禁过渡：切换页面时 tab 行不再做动画横移 */
+.content-grid-canvas .view-navigation-tabs .ant-tabs-nav {
+  transition: none !important;
+}
+
+/* ==========================================================================
+ * X13e. 套料页操作栏遮挡修复（v327，最终方案）：
+ * 表卡 HEADER（含批量按钮组，历史 top:-22px 露出容器顶缘）横跨整行的白底
+ * 在表卡 z7 > filter 卡 z6 的层叠下盖住 filter 控件 y227-238 下沿。
+ * 提 filter 卡 z 的方案会让 filter 卡白底反过来盖住 HEADER 内批量按钮 → 弃用。
+ * 最终：HEADER 背景透明（patch-script.js 内联），控件透出、标题/批量按钮正常，
+ * 透出区域为白上白，视觉无变化。
+ * ========================================================================== */
+
+/* ==========================================================================
+ * X13f. 卡片白底铺满 + 内容左右 16px padding（v330）：
+ * grid-container 背景透明导致 gap 区/边缘区透出 #fafafa 灰（用户红框①②）；
+ * X13d 清零内边距后内容紧贴卡缘。修复：卡背景纯白 + 左右 16px 内边距，
+ * tabs/操作栏/树卡/3D 卡/表格内容整体内缩 16px，tab 对齐关系自动保持
+ * （nav ml-26 基于 padding 后起点，tab 左缘 = 内容左缘）。
+ * ========================================================================== */
+body.dajie-page-model .content-grid-canvas > section.grid-container:not(#dajie-x13f),
+body.dajie-page-nest .content-grid-canvas > section.grid-container:not(#dajie-x13f) {
+  background: #fff !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+/* nav 容器补偿 ml-26 的左移，右缘对齐卡内容右缘（返回列表贴右由 X13g-b 卡 pr0 实现） */
+body.dajie-page-model .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav:not(#dajie-x13f),
+body.dajie-page-nest .content-grid-canvas .view-navigation-tabs.project-section-tabs .ant-tabs-nav:not(#dajie-x13f) {
+  width: calc(100% + 26px) !important;
+}
+/* 模型页按钮组：解除旧布局 translateX(-80px) 对齐 hack（套料 filter-layout 仍依赖它，不动），
+   按钮组右缘回归内容右缘（返回列表贴右不留空带） */
+body.dajie-page-model .content-grid-canvas .canvas-button-group:not(#dajie-x13f) {
+  transform: none !important;
+}
+
+/* ==========================================================================
+ * X13g（v335）：顶部留白 / 树区灰底 / 套料表卡间距对齐
+ * ① 树区两卡缝隙的"灰 div" = business-content 的 250 灰底透出 → 改纯白，
+ *    树卡与 3D 卡之间的 16px 缝隙与卡底色融为一体
+ * ② 面包屑 bar 的 margin-bottom 12px 造成面包屑与 tabs 卡之间的灰带 → 清零
+ * ③ 套料页表卡顶 276 vs 模型页大卡顶 269 → margin-top 28→21 对齐节奏
+ * ========================================================================== */
+body.dajie-page-model .content-grid-canvas .container-business-content,
+body.dajie-page-nest .content-grid-canvas .container-business-content {
+  background: #fff !important;
+}
+body.dajie-page-model .dajie-breadcrumb-bar,
+body.dajie-page-nest .dajie-breadcrumb-bar {
+  margin-bottom: 0 !important;
+}
+
+/* --- X13g-b：返回列表贴卡右缘 + tabs 卡顶贴面包屑 ---
+ * ① 返回列表按钮组在 tabs 卡（model）/modal-trigger 卡（nest）的内容区内，
+ *    X13f 的 pr16 使其右缘停在卡缘-16px → 这两类卡单独清 padding-right
+ * ② grid 行内 tabs 卡底部对齐留 9px 顶缝 → align-self:start 贴行顶（=面包屑底） */
+body.dajie-page-model .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > section.grid-container[data-container-id="project-detail-nesting-modal-trigger"]:not(#dajie-x13f) {
+  padding-right: 0 !important;
+}
+body.dajie-page-model .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x13b) {
+  align-self: start !important;
+}
+
+/* --- X13g-c：biz 白底提特异性 + tabs 卡贴面包屑 + 套料表卡对齐模型大卡 ---
+ * 主文件 body.preview-mode 六类选择器给树区 biz 设 250 灰底（特异性 (0,6,3)），
+ * 用同款选择器加 :not(#dajie-x13g) 提到 (1,6,3) 稳压为纯白 */
+body .preview-mode .content-grid-canvas:has(.canvas-tree-content) > .grid-container:has(.canvas-tree-content) > .container-business-content:not(#dajie-x13g),
+body.dajie-page-model .content-grid-canvas .container-business-content:not(#dajie-x13g),
+body.dajie-page-nest .content-grid-canvas .container-business-content:not(#dajie-x13g) {
+  background: #fff !important;
+}
+/* grid 行内 tabs 卡底部对齐残留 9px 顶缝 → 整卡上移贴面包屑底（nav/inkbar/工具栏随卡同步）；
+   注意 model 页 tabs 行+工具栏同卡（dj-v6-proj-wrap 卡），返回列表在另一个浮动卡不受影响 */
+body.dajie-page-model .content-grid-canvas > section.grid-container:has(> .dj-v6-proj-wrap):not(#dajie-x13b),
+body.dajie-page-nest .content-grid-canvas > section.grid-container[data-container-id="project-section-tabs-project-nesting-page"]:not(#dajie-x13b) {
+  transform: translateY(-9px) !important;
+}
+
+/* --- X14：tabs nav 底色统一纯白 ---
+ * ant-tabs-nav 自带 rgb(252,252,253) 底色，而右侧"返回列表"浮动卡 biz 为纯白 #fff，
+ * 两段白相差 3 个灰阶，在 x≈1349 处形成肉眼可见的竖向色差线（用户红框的"断开"实为色差）。
+ * 将两页 tabs nav 底色统一为 #fff，与右侧浮动卡完全一致，色差线消失。
+ * 作用域限定 .view-navigation-tabs（仅模型/套料页 tabs 卡），不影响工单等其他页面 tabs */
+body.dajie-page-model .view-navigation-tabs .ant-tabs-nav,
+body.dajie-page-nest .view-navigation-tabs .ant-tabs-nav {
+  background: #fff !important;
+}
+
+/* --- X15：消除两页叠层浮卡的拼接痕迹 ---
+ * 1) 返回列表卡 biz 透明化：biz(255) 叠在 tabs 卡(255)上，但 biz 矩形边缘在 nav 上
+ *    压出拼接痕迹，使 tabs 卡描边看起来"断开"。透明后完全融入 tabs 卡纯白，按钮不动。
+ * 2) 套料页批量按钮组 disabled 态视觉弱化：未勾选时两个 disabled 白底描边按钮
+ *    浮在工具栏右侧形成"奇怪的白色浮条"。改为透明底+无边框（antd 禁用文字色），
+ *    按钮仍存在可点击性不变（勾选后恢复常规样式）。
+ * 3) 套料页"套料任务列表"标题行底色 252→#fff：与工具栏行(255)之间 3 灰阶色差横线消除 */
+body.dajie-page-model .content-grid-canvas .container-business-content:has(> .canvas-button-group):not(#dajie-x13f),
+body.dajie-page-nest .content-grid-canvas .container-business-content:has(> .canvas-button-group):not(#dajie-x13f) {
+  background: transparent !important;
+}
+
+/* --- X16：模型页 tabs 底缘分隔线被返回列表卡盖断 ---
+ * 模型页返回列表卡的 grid-container 自带不透明白底 [1339-1893]x[111-177]，
+ * 盖住 tabs 卡底缘分隔线(y=168)的右段，线断于 x1339（套料页该卡更矮未盖到）。
+ * 将两页返回列表卡的 grid-container 底色透明化，线恢复全长，按钮位置不变 */
+body.dajie-page-model .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x16),
+body.dajie-page-nest .content-grid-canvas > section.grid-container:has(> .container-business-content > .canvas-button-group):not(#dajie-x16) {
+  background: transparent !important;
+}
+
+/* --- X17-a：删除 tab 切换动效（ink bar 滑动过渡 + tab 过渡） --- */
+body.dajie-page-model .ant-tabs-ink-bar,
+body.dajie-page-nest .ant-tabs-ink-bar,
+body.dajie-page-model .ant-tabs .ant-tabs-tab,
+body.dajie-page-nest .ant-tabs .ant-tabs-tab {
+  transition: none !important;
+  animation: none !important;
+}
+/* --- X17-b：两页工具栏按钮圆角统一 4px（大界规范，antd 默认 6px） --- */
+body.dajie-page-model .dj-v6-proj-bar .ant-btn,
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-btn {
+  border-radius: 4px !important;
+}
+/* tabs 切换动效删除：tab 颜色/背景过渡、内容切换动画全部禁掉（ink-bar 已 none） */
+body.dajie-page-model .ant-tabs-tab:not(#dajie-x19),
+body.dajie-page-nest .ant-tabs-tab:not(#dajie-x19),
+body.dajie-page-model .ant-tabs-content-holder:not(#dajie-x19),
+body.dajie-page-nest .ant-tabs-content-holder:not(#dajie-x19),
+body.dajie-page-model .ant-tabs-content:not(#dajie-x19),
+body.dajie-page-nest .ant-tabs-content:not(#dajie-x19),
+body.dajie-page-model .ant-tabs-tabpane:not(#dajie-x19),
+body.dajie-page-nest .ant-tabs-tabpane:not(#dajie-x19) {
+  transition: none !important;
+  animation: none !important;
+}
+/* 3) 返回列表按钮样式固化（tabs 卡内按钮组，丢帧时 CSS 立即接管） */
+body.dajie-page-model [data-container-id^="project-section-tabs"] .canvas-button-group .ant-btn:not(#dajie-x22),
+body.dajie-page-nest [data-container-id^="project-section-tabs"] .canvas-button-group .ant-btn:not(#dajie-x22) {
+  border-radius: 4px !important;
+  padding: 0 15px !important;
+  line-height: 14px !important;
+  gap: 6px !important;
+  height: 32px !important;
+  box-shadow: none !important;
+}
+/* 4) filter 行三按钮定宽（挂载即定宽，消除搬移/补丁期间的行内漂移） */
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-btn:not(#dajie-x22) {
+  height: 32px !important;
+  border-radius: 4px !important;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .ant-btn:not(#dajie-x22):not(.dajie-keep-w) { min-width: 0 !important; }
+
+/* ==========================================================================
+ * X23 (v351)：JS 补丁全面 CSS 化 + 删 1.2s 轮询 —— 根治"来回抖动"
+ * 抖动机制：React 每次重渲染剥掉 JS 内联补丁 → 1.2s 轮询再补回 → 样式在
+ *   两态间反复横跳。本段将全部可固化样式转 CSS（新 DOM 挂载即命中，永不闪变），
+ *   仅保留两处 React 内联 !important 的必要内联覆盖。
+ * ========================================================================== */
+/* 1) 查询按钮主橙（模型页 + 套料页统一，大界规范：查询主 + hover #FF7A45，纯 CSS hover） */
+button.dajie-filter-query:not(#dajie-x23) {
+  background: rgb(238, 100, 2) !important;
+  border-color: rgb(238, 100, 2) !important;
+  color: rgb(255, 255, 255) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  height: 32px !important;
+}
+button.dajie-filter-query:not(#dajie-x23):hover {
+  background: rgb(255, 122, 69) !important;
+  border-color: rgb(255, 122, 69) !important;
+}
+/* 2) 重置按钮描边态（规范：1px #d9d9d9、85% 黑、hover 描边与文字变主橙） */
+button.dajie-filter-reset:not(#dajie-x23) {
+  background: rgb(255, 255, 255) !important;
+  border: 1px solid #d9d9d9 !important;
+  color: rgba(0, 0, 0, 0.85) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  height: 32px !important;
+}
+button.dajie-filter-reset:not(#dajie-x23):hover {
+  border-color: rgb(238, 100, 2) !important;
+  color: rgb(238, 100, 2) !important;
+}
+/* 3) 新建套料主橙（filter 行第 1 个按钮，原 X18 JS 转 CSS） */
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] .canvas-filter-content > button.ant-btn:nth-of-type(1):not(#dajie-x23) {
+  background: rgb(238, 100, 2) !important;
+  border-color: rgb(238, 100, 2) !important;
+  color: rgb(255, 255, 255) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  height: 32px !important;
+}
+/* 4) 全站按钮圆角 4px、字号 14px（原 x17Tune JS 转 CSS） */
+.ant-btn:not(#dajie-x23) { border-radius: 4px !important; font-size: 14px !important; }
+/* 5) ink-bar 样式固化（原 fixInkBar JS 转 CSS） */
+.project-section-tabs .ant-tabs-ink-bar:not(#dajie-x23) {
+  display: block !important;
+  height: 2px !important;
+  background: #ee6402 !important;
+  background-color: #ee6402 !important;
+  border-radius: 3px 3px 0 0 !important;
+}
+/* 6) 筛选行/批量按钮组间距 10px（原 nestFilterGap JS 转 CSS） */
+.canvas-filter-layout:not(#dajie-x23), .nesting-task-batch:not(#dajie-x23) {
+  gap: 10px !important; row-gap: 10px !important; column-gap: 10px !important;
+}
+/* 7) 保存数据按钮隐藏（模型页按钮组第 1 个，原 X13c JS 转 CSS） */
+body.dajie-page-model .canvas-button-group > button.ant-btn:nth-of-type(1):not(#dajie-x23) { display: none !important; }
+/* 10) 模型页：查询行与内容区间距收至 16px（原 24px）——两卡上移 8px，底部对齐保持 */
+body.dajie-page-model .grid-container:not(:has(.grid-container)):has([data-container-id="project-detail-tree"]):not(#dajie-x23),
+body.dajie-page-model .grid-container:not(:has(.grid-container)):has(canvas):not(#dajie-x23) {
+  margin-top: -8px !important;
+}
+
+/* ==========================================================================
+ * X24 (v352)：删除两页全部过渡/动画 —— 实测表格卡 transform 呈 -18.8→-32→-49→-60
+ * 渐变（约 200ms transition），即"切换抖动"的真身（位移过渡）。
+ * 按需求全子树禁 transition / animation，切换即时到位；hover 变化同样即时。
+ * ========================================================================== */
+body.dajie-page-model .content-grid-canvas:not(#dajie-x24),
+body.dajie-page-model .content-grid-canvas *:not(#dajie-x24),
+body.dajie-page-nest .content-grid-canvas:not(#dajie-x24),
+body.dajie-page-nest .content-grid-canvas *:not(#dajie-x24) {
+  transition: none !important;
+  animation: none !important;
+  transition-property: none !important;
+}
+
+
+/* ==========================================================================
+ * X25 (v352): 套料页查询/重置按钮对齐大界规范（查询主橙实心 + 重置描边）
+ * 按钮带 React 内联 !important（bg 白/圆角 6/13px），CSS 无法直接覆盖，
+ * 由 patch-script 内联引用变量 var(--dj-nq-*)，此处定义变量实现常规态/hover 态切换
+ * ========================================================================== */
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-query {
+  --dj-nq-bg: #EE6402;
+  --dj-nq-border: #EE6402;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-query:hover {
+  --dj-nq-bg: #FF7A45;
+  --dj-nq-border: #FF7A45;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-query svg {
+  color: #fff !important;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-reset {
+  --dj-nr-border: #d9d9d9;
+  --dj-nr-color: rgba(0, 0, 0, 0.85);
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-reset:hover {
+  --dj-nr-border: #EE6402;
+  --dj-nr-color: #EE6402;
+}
+
+
+/* ==========================================================================
+ * X26 (v353): 红框三处对齐项目列表页规范
+ * ①面包屑栏与下方卡片间距 16（项目列表页标题条与卡片节奏）；②内容卡底缘=vh-24（容器 padding-bottom 24，JS 动态高度）；
+ * ③新建套料按钮：主橙实心+白"+"icon+圆角4+字号14（按钮带 React 内联 !important，内联引用变量穿透）
+ * ========================================================================== */
+body.dajie-page-model .dajie-breadcrumb-bar,
+body.dajie-page-nest .dajie-breadcrumb-bar {
+  margin-bottom: 16px !important;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-new {
+  --dj-nn-bg: #EE6402;
+  --dj-nn-border: #EE6402;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-new:hover {
+  --dj-nn-bg: #FF7A45;
+  --dj-nn-border: #FF7A45;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-new::before {
+  content: "+";
+  font-size: 14px;
+  font-weight: 400;
+  margin-right: 4px;
+  color: #fff;
+  line-height: 1;
+}
+body.dajie-page-nest [data-container-id="project-detail-nesting-filter"] button.dajie-nest-new svg {
+  color: #fff !important;
+}
+
+
+/* ===== 2026-12-15 工单排期（甘特图）底部堆叠卡片背景修复 =====
+   根因：.weekly-schedule 高度 560 超出 .content-grid-canvas（535）41px，被 canvas 圆角底边裁切，
+   甘特图底部露出外层卡片底边+白底带，像卡片叠在卡片上；任务行少时网格卡片也不贴底。
+   修法：高度链严格收敛到 canvas 内（容器/排期 100% + 不越界），网格卡片至少撑满可视区，
+   横向滚动条贴在卡片内底部，不再在下方露出第二层白色卡片背景。仅工单排期页作用域。 */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-padfix-never):not(#dajie-padfix-never2):has([data-container-id="orders-schedule-gantt"]) {
+  padding-bottom: 0 !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) > .grid-container.grid-container {
+  grid-row: 1 / -1 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .container-business-content {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-main {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-content {
+  min-height: 0 !important;
+  overflow: auto !important;
+  scrollbar-width: none !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule-content .weekly-schedule-grid {
+  min-height: 100% !important;
+  height: auto !important;
+}
+html body .preview-mode .content-grid-canvas:has([data-container-id="orders-schedule-gantt"]) .weekly-schedule > .dajie-gantt-hscroll {
+  height: 14px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  background: transparent !important;
+}
+
+/* ============ X11: 2026-12-15 三项走查修复 ============ */
+/* X11.1 生产建模/项目列表：合并条带里的 actions section 被压成 2px 宽（width:0 + 左右各 1px
+   边框）。React 挂载瞬间引擎给 .grid-container 的 border:1px solid currentcolor 还带近黑色，
+   约 1s 后 route patch 才把边框改透明——这 1s 内按钮左侧可见一条黑色竖线。
+   这里是被压扁的空壳（按钮/查询分别 absolute 定位到别处），直接让边框恒为 0。 */
+body .preview-mode .content-grid-canvas > section.grid-container[data-container-id="production-model-actions"],
+body .preview-mode .content-grid-canvas > section.grid-container[data-container-id="project-model-actions"] {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* X11.2 Switch 圆点边界：antd v6 用 inset-inline-start + --ant-switch-track-padding 定位，
+   特指度高于旧的 .preview-mode .ant-switch-checked .ant-switch-handle{left:calc(100% - 20px)}，
+   结果 enabled 态 handle 压在 rightGap=-4 处、白点溢出橙色轨道右侧。按设计规范「滑块 12×12、
+   内边距 2」的同一间距语义，用同等特指度同时覆盖 left 与 inset-inline-start。 */
+.preview-mode .ant-switch.ant-switch-checked .ant-switch-handle {
+  left: calc(100% - 20px) !important;
+  inset-inline-start: calc(100% - 20px) !important;
+}
+
+/* X11.3 工艺路线：layout-fix-20261211 的 24px 底部内边距与页面自身 24px 视口留白叠加成
+   48px；用同等 :not(#id) 特指度 + 本页 :has() 限定覆盖为 0，使底部卡片距视口 24px，
+   同时 1fr 的「工艺路线图」行自动获得这 24px（内容不再被压窄）。 */
+html body .preview-mode .content-grid-canvas.content-grid-canvas:not(#dajie-padfix-never):not(#dajie-padfix-never2):has(> [data-container-id="routes-structure-tree"]):has(> [data-container-id="route-operation-steps-table"]) {
+  padding-bottom: 0 !important;
+}
+
+/* ============ X12: 2026-12-16 四图走查修复 ============ */
+/* X12.1 导航子项 hover/选中态宽度统一：底层规则 calc(100% - 36px) 命中普通/hover 子项
+   （宽 100px），而选中态宽 136px，导致 hover 底部色比选中态窄。统一铺满到选中态宽度。 */
+body .preview-mode .layout-side-navigation .sidebar-view-list button {
+  width: 100% !important;
+}
+
+/* X12.2a 新建工单工序表空状态：表格 min-width 1560px 把 .ant-empty 拉满整行（1528px），
+   横滚后空状态随表格漂移。用 sticky + max-content 让空状态始终视觉居中于可视区。 */
+.work-order-operation-table .ant-table-placeholder .ant-empty {
+  position: sticky !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  margin: 0 !important;
+}
+/* X12.2b 操作列固定：.ant-table-header(sticky-holder) 的 overflow:hidden 使 fix-end 表头
+   sticky 失效，横滚到最右时操作列表头漂移造成断层。放开 header 溢出恢复固定列。 */
+.work-order-operation-table .ant-table-header {
+  overflow: visible !important;
+}
+
+/* ============ X13: 2026-12-16 两图三项修复 ============ */
+/* X13.1 导入IFC模型页「产品构件列表」：React 容器 .ifc-product-tree 是 flex:1 + min-height:90
+   的定高盒，但被上层规则锁成 overflow:hidden（sh=1218/ch=292），展开分类后子级被截断、无
+   法滚动查看。改为 overflow-y:auto 恢复竖向滚动滑块，overflow-x 保持 hidden 不影响横向。 */
+body.dajie-page-import .ifc-product-tree {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+/* X14 构件添加分类三按钮禁用态：现有 :first-child / .ant-btn-primary 的 !important 规则
+   未排除 :disabled，导致置灰时「添加」仍显示橙色。用更高特指度的 :disabled 覆盖为灰底灰字。 */
+body.dajie-page-import .ifc-assignment-action > button.ant-btn:disabled,
+body.dajie-page-import .ifc-assignment-action > button.ant-btn:first-child:disabled {
+  background: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+  color: #bfbfbf !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}

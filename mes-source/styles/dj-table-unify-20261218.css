@@ -1,0 +1,44 @@
+
+/* 表格公共样式统一移至 dj-list-interaction-20261218；此处仅保留页面工具栏布局。 */
+/* 页面主工具栏：与项目管理共用 16px 内容边距、32px 控件和 40px 主按钮/检索分组间距。 */
+body .preview-mode .content-grid-canvas > :is([data-container-id="operations-actions"],[data-container-id="products-actions"],[data-container-id="orders-actions"],[data-container-id="production-model-actions"],[data-container-id="cscec-widget-1-trigger"],[data-container-id="cscec-widget-115-trigger"],[data-container-id="cscec-widget-104-trigger"],[data-container-id="settings-add-role-button"]) .canvas-button-group > .ant-btn {
+  transform:translateX(-7px) !important;
+}
+body .preview-mode .content-grid-canvas > :is([data-container-id="cscec-widget-125"],[data-container-id="cscec-widget-128"]) .canvas-filter-layout:not(#__dj_toolbar__) {
+  transform:translateX(-99px) !important;
+}
+/* 15) 工艺路线页三卡描边色统一 #D9D9D9（高特异性覆盖） */
+body .preview-mode .content-grid-canvas:not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu2__):not(#__dj_tu2__):not(#__dj_tu2__) [data-container-id="routes-structure-tree"] { border-color:#D9D9D9 !important; }
+body .preview-mode .content-grid-canvas:not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu2__):not(#__dj_tu2__):not(#__dj_tu2__) [data-container-id="route-operation-steps-table"] { border-color:#D9D9D9 !important; }
+body .preview-mode .content-grid-canvas:not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu__):not(#__dj_tu2__):not(#__dj_tu2__):not(#__dj_tu2__) [data-container-id="production-routes-table"] { border-color:#D9D9D9 !important; }
+
+/* 一级列表卡片：画布已提供16px内缩，不重复 section 的水平 padding。保留纵向空间与独立滚动。 */
+body .preview-mode .content-grid-canvas > .grid-container.grid-container:is(
+  [data-container-id="production-operations-table"],[data-container-id="production-products-table"],
+  [data-container-id="cscec-widget-105"],[data-container-id="cscec-widget-112"],
+  [data-container-id="cscec-widget-116"],[data-container-id="cscec-widget-123"],
+  [data-container-id="cscec-widget-126"],[data-container-id="orders-work-table"]
+):not(#dj-list-inset):not(#dj-list-inset) {
+  padding-left:0 !important; padding-right:0 !important;
+}
+/* 生产线导航为文字页签；日期粒度与卡片/列表切换保持独立分段控件。 */
+body .preview-mode .production-line-tabs {
+  display:flex !important; gap:28px !important; padding:0 4px !important;
+  border:0 !important; border-bottom:1px solid #f0f0f0 !important;
+  border-radius:0 !important; background:transparent !important; box-shadow:none !important;
+  overflow-x:auto; max-width:100%; min-width:0;
+}
+body .preview-mode .production-line-tabs .production-line-tab {
+  flex:none !important; height:44px !important; padding:10px 0 11px !important;
+  margin:0 !important; border:0 !important; border-bottom:2px solid transparent !important;
+  border-radius:0 !important; background:transparent !important; box-shadow:none !important;
+  color:#595959 !important; font-size:14px !important; font-weight:400 !important;
+  white-space:nowrap; transform:none !important; transition:color .12s !important;
+}
+body .preview-mode .production-line-tabs .production-line-tab:hover,
+body .preview-mode .production-line-tabs .production-line-tab.active {color:#EE6402 !important;}
+body .preview-mode .production-line-tabs .production-line-tab.active {border-bottom-color:#EE6402 !important;}
+/* 数据统计面板自身有1px描边，内缩15px后其表格与一级列表保持同一16px边界。 */
+body .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-panel {
+  padding-inline:15px !important;
+}

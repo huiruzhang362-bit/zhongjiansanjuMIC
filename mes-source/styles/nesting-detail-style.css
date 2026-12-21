@@ -1,0 +1,26 @@
+
+  .nd-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}
+  .nd-tabs button{height:30px;padding:0 14px;border:1px solid #e5e7eb;background:#fff;border-radius:5px;font-size:13px;color:#595959;cursor:pointer}
+  .nd-tabs button.on{background:#e8862e;border-color:#e8862e;color:#fff}
+  .nd-sheet{width:100%;border-collapse:collapse;font-size:12px;color:#262626;table-layout:auto}
+  .nd-sheet td{border:1px solid #f0f0f0;padding:7px 9px;line-height:1.6;word-break:break-word;min-width:60px}
+  .nd-sheet tr.nd-head td{background:#faf7f2;font-weight:600;color:#1f2329}
+  .nd-sheet tr:hover td{background:#fffaf0}
+  .nd-sheet.nd-allocation{table-layout:fixed}
+  .nd-sheet.nd-allocation td{min-width:0;padding:6px 5px;font-size:11px;vertical-align:middle;text-align:center}
+  .nd-sheet.nd-allocation tr:first-child td{font-size:15px;text-align:center}
+  .nd-sheet.nd-allocation tr:nth-child(2) td{text-align:left;background:#f7f8fa}
+.nd-nesting-meta{display:flex;flex-wrap:wrap;gap:8px 28px;padding:10px 14px;margin-bottom:10px;background:#fafafa;border:1px solid #f0f0f0;border-radius:4px;font-size:12px;color:#595959}
+.nd-nesting-tree .ant-table-container table{table-layout:fixed!important;width:100%!important}
+.nd-nesting-tree .ant-table-thead>tr>th{padding:9px 5px;background:#faf7f0;font-size:12px;white-space:normal;line-height:1.35}
+.nd-nesting-tree .ant-table-tbody>tr>td{padding:8px 5px;font-size:12px;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.nd-nesting-tree .ant-table-row{cursor:pointer}
+.nd-nesting-tree .ant-table-expanded-row>td{background:#fcfcfc!important;padding:0 0 0 32px!important}
+.nd-nesting-tree .ant-table-expanded-row .ant-table{margin:0!important;background:#fff}
+.nd-nesting-tree .ant-table-expanded-row .ant-table-thead>tr>th{background:#fafafa}
+.nd-nesting-tree .ant-table-expanded-row .ant-table-tbody>tr>td{padding:7px 5px}
+.nd-nesting-tree .ant-table-expanded-row .ant-table-tbody>tr:hover>td{background:#fff!important}
+.nd-nesting-tree .nd-qr{display:block;width:58px;height:58px;margin:0 auto}
+.nd-nesting-tree .nd-thumb{display:block;width:86px;height:48px;margin:0 auto;object-fit:contain}
+  .nesting-task-list .ant-drawer .ant-table-cell{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+  .nesting-task-list .nd-note{margin:0 0 12px;padding:9px 12px;background:#faf7f2;border:1px solid #f0e6d8;border-radius:5px;color:#8c8c8c;font-size:12px;line-height:1.6}

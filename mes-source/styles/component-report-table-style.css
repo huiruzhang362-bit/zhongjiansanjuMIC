@@ -1,0 +1,5 @@
+
+.component-report-name{display:flex;align-items:center;gap:8px;min-width:0}
+.component-report-name input[type="checkbox"]{width:15px;height:15px;margin:0;accent-color:#EE6402;cursor:pointer;flex-shrink:0}
+.component-report-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.component-report-table .ant-table-cell{white-space:nowrap}

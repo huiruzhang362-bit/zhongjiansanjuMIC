@@ -1,0 +1,4 @@
+
+/* 工序状态锁定 hover tooltip — 大界规范 v2：#404040 实色/白字14px/22、r2、6 8、投影 */
+.dj-status-tip .ant-tooltip-inner{background:#404040!important;color:#fff!important;font-size:14px!important;line-height:22px!important;padding:6px 8px!important;border-radius:2px!important;box-shadow:0 2px 4px rgba(0,0,0,.15)!important;max-width:320px!important}
+.dj-status-tip .ant-tooltip-arrow::before,.dj-status-tip .ant-tooltip-arrow > span::before{background:#404040!important}

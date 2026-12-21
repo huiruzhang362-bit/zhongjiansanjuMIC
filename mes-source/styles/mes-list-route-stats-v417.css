@@ -1,0 +1,87 @@
+/* Align list frames with the existing Factory Model tree border. */
+@layer mesSurfaces {
+  :root { --mes-list-border: #e8e8e8; }
+  :is(.preview-mode,.ant-drawer,.ant-modal) :is(
+    .ant-table-wrapper,.ant-table-container,.ant-table-content,
+    .pm-table-scroll,.production-order-data-wrap,.wop-table-wrap,
+    [data-dj-plain-list-port],.weekly-schedule-main,.nesting-task-list,
+    [data-dj-plain-list-host] > .dj-list-xbar
+  ) { border-color:var(--mes-list-border) !important; }
+  body.dajie-page-nest .nesting-task-list .ant-table-wrapper,
+  .preview-mode [data-container-id="production-statistics-dashboard"] .wop-table-wrap,
+  .nc-table-wrap {border-color:var(--mes-list-border) !important;}
+  /* A single seamless right-hand card, with one divider between diagram and table.
+     Preserve the grid items and business handlers, including the independent body scroll. */
+  .preview-mode .content-grid-canvas:has(> [data-container-id="routes-structure-tree"]):has(> [data-container-id="route-operation-steps-table"]):has(> [data-container-id="production-routes-table"]) {
+    row-gap:0 !important;
+  }
+  .preview-mode .content-grid-canvas > :is(
+    [data-container-id="routes-structure-tree"],
+    [data-container-id="route-operation-steps-table"],
+    [data-container-id="production-routes-table"]
+  ) { border-color:var(--mes-list-border) !important; box-shadow:none !important; }
+  .preview-mode .content-grid-canvas > [data-container-id="route-operation-steps-table"] {
+    border-radius:8px 8px 0 0 !important;
+    border-bottom:0 !important;
+    margin:0 !important;
+  }
+  .preview-mode .content-grid-canvas > [data-container-id="production-routes-table"] {
+    border-radius:0 0 8px 8px !important;
+    border-top:1px solid var(--mes-list-border) !important;
+    margin:0 !important;
+  }
+  .preview-mode .content-grid-canvas > [data-container-id="route-operation-steps-table"] :is(.container-business-content,.route-set-table) {
+    border-radius:7px 7px 0 0 !important;
+    box-shadow:none !important;
+  }
+  .preview-mode .content-grid-canvas > [data-container-id="production-routes-table"] :is(.container-business-content,.route-set-table,.ant-table-wrapper,.ant-table,.ant-table-container,.ant-table-content) {
+    border-radius:0 0 7px 7px !important;
+    box-shadow:none !important;
+  }
+  .preview-mode .content-grid-canvas > [data-container-id="production-routes-table"] .ant-table-wrapper {border:0 !important;}
+  .preview-mode .content-grid-canvas > [data-container-id="production-routes-table"] .ant-table-thead th {border-top-left-radius:0 !important;border-top-right-radius:0 !important;}
+  .preview-mode .content-grid-canvas > [data-container-id="routes-structure-tree"] :is(.dj-plk-inner,.plk-cards) {border-color:var(--mes-list-border) !important;}
+  /* Statistics period selector: equal segments, consistent 32px toolbar height.
+     The selected segment is orange; date controls remain independent. */
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented {
+    display:inline-flex !important;
+    align-items:center !important;
+    flex:0 0 auto !important;
+    width:auto !important;min-width:0 !important;max-width:none !important;
+    height:32px !important;min-height:32px !important;
+    padding:2px !important;gap:0 !important;
+    background:#f5f5f5 !important;border:1px solid #f0f0f0 !important;
+    border-radius:6px !important;box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-group {
+    display:grid !important;grid-template-columns:repeat(4,52px) !important;
+    width:auto !important;min-width:0 !important;height:26px !important;min-height:26px !important;
+    align-items:center !important;gap:0 !important;
+    margin:0 !important;padding:0 !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-item {
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    flex:0 0 auto !important;width:52px !important;min-width:52px !important;max-width:52px !important;
+    height:26px !important;min-height:26px !important;margin:0 !important;padding:0 !important;
+    border:0 !important;border-radius:4px !important;box-shadow:none !important;
+    background:transparent !important;color:#595959 !important;line-height:26px !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-item-label {
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    width:100% !important;height:26px !important;min-height:26px !important;
+    line-height:26px !important;padding:0 4px !important;margin:0 !important;
+    color:inherit !important;font-size:14px !important;white-space:nowrap !important;
+    border:0 !important;box-shadow:none !important;background:transparent !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-item:not(:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text,:has(input:checked))):hover {
+    color:#ee6402 !important;background:#fff !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-item:is(.ant-segmented-item-selected,.ant-segmented-item-selected-text,:has(input:checked)) {
+    color:#fff !important;background:#ee6402 !important;box-shadow:none !important;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-item:focus-within {
+    outline:1px solid #ee6402;outline-offset:-1px;
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] .production-demo-filters > .ant-segmented .ant-segmented-thumb {display:none !important;}
+}

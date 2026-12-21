@@ -1,0 +1,66 @@
+
+/* ===== 侧栏导航统一规范 2026-12-13：仅作用于预览态侧栏，不改内容/配色/交互/其他页面 ===== */
+/* 1) 集中变量：字号/图标/圆角/间距遵循现有变量体系 */
+.preview-mode .layout-side-navigation{
+  --nav-parent-icon-size:13px;   /* 图标略小于文字(14px) */
+  --nav-arrow-size:11px;
+  --nav-item-h:44px;             /* 点击区域足够大 */
+  --nav-child-h:40px;
+  --nav-parent-px:16px;          /* 侧栏两侧留白统一基准 */
+  --nav-child-px:32px;           /* 二级左缩进表层级，右侧仍16px */
+  --nav-group-size:12px;
+  --radius-nav:6px;              /* 同级面板圆角统一 */
+  --space-grid:8px;              /* 图文间距统一 */
+  padding:16px 0px 0px 4px !important;  /* 侧栏容器：右侧 padding 12→0，占用宽度减12px，内容区宽度不变、菜单零位移 */
+}
+/* 2) 组标签：组间更松 */
+.preview-mode .layout-side-navigation .layout-nav-group-label{
+  padding:14px 16px 6px !important;
+  font-size:var(--nav-group-size) !important;
+  line-height:18px;
+  letter-spacing:.2px;
+}
+.preview-mode .layout-side-navigation .layout-nav-group-label:first-child{padding-top:6px !important}
+/* 3) 列表：组内紧凑(2px)，组间由组标签 padding 拉开，遵循统一规则 */
+.preview-mode .layout-side-navigation .layout-navigation-list{gap:2px;padding:0 4px 8px !important}
+/* 4) 父级项：左右留白基准一致、圆角统一、图文间距统一、字号统一、点击区足够大（不改配色） */
+.preview-mode .layout-side-navigation .navigation-page-row>button:first-of-type,
+.preview-mode .layout-side-navigation .navigation-page-row>button:first-of-type:hover,
+.preview-mode .layout-side-navigation .navigation-page-row>button:first-of-type.active{
+  width:100% !important;
+  height:var(--nav-item-h) !important;
+  min-height:var(--nav-item-h);
+  padding:0 44px 0 var(--nav-parent-px) !important; /* 右44px：箭头与文字间距放大到约12px，不压文字 */
+  gap:var(--space-grid) !important;
+  border-radius:var(--radius-nav) !important;
+  font-size:14px !important;
+  line-height:20px;
+}
+/* 5) 子级项：与父级同圆角/字号/间距，右侧留白与父级一致，左侧缩进表层级 */
+.preview-mode .layout-side-navigation .sidebar-view-list button,
+.preview-mode .layout-side-navigation .sidebar-view-list button.active-view,
+.preview-mode .layout-side-navigation .sidebar-view-list button.active-view:hover{
+  width:100% !important;
+  height:var(--nav-child-h) !important;
+  min-height:var(--nav-child-h);
+  padding:0 16px 0 var(--nav-child-px) !important;
+  gap:var(--space-grid) !important;
+  border-radius:var(--radius-nav) !important;
+  font-size:14px !important;
+  line-height:20px;
+}
+/* 6) 父级图标：13px < 文字14px，图文间距统一 */
+.preview-mode .layout-side-navigation .navigation-page-row>button:first-of-type>.anticon{
+  flex:0 0 var(--nav-parent-icon-size) !important;
+  width:var(--nav-parent-icon-size) !important;
+  min-width:var(--nav-parent-icon-size) !important;
+  height:var(--nav-parent-icon-size) !important;
+  font-size:var(--nav-parent-icon-size) !important;
+}
+/* 7) 展开箭头：略小于文字，绝对定位不占正文流 */
+.preview-mode .layout-side-navigation .page-view-toggle>.anticon{
+  width:var(--nav-arrow-size) !important;
+  min-width:var(--nav-arrow-size) !important;
+  height:var(--nav-arrow-size) !important;
+  font-size:var(--nav-arrow-size) !important;
+}

@@ -1,0 +1,282 @@
+/* 弹窗容器保留 12px。独立面板参照工厂模型，嵌套内容逐级收小。
+   用命名层覆盖旧画布运行期注入的 important 样式，不改变布局与命中范围。 */
+@layer mesSurfaces {
+  :root {
+    --mes-panel: 8px;
+    --mes-inset: 6px;
+    --mes-detail: 4px;
+  }
+  .preview-mode :is(
+    [data-container-id="production-resource-tree"], [data-container-id="production-resource-table"],
+    [data-container-id="routes-structure-tree"], [data-container-id="route-operation-steps-table"],
+    [data-container-id="route-set-table"], [data-container-id="production-routes-table"],
+    [data-container-id="production-monitor-scene"], .dj-plk-inner, .wop-panel,
+    .wop-list-panel, .wop-detail-panel, .production-stats-panel, .production-demo-panel,
+    .production-demo-toolbar, .production-demo-stacked-panel, .production-demo-handoff-panel,
+    .nesting-cart-panel, .nesting-source-panel, .ifc-property-panel, .ifc-classification-panel
+  ) { border-radius: var(--mes-panel) !important; }
+  .preview-mode :is([data-container-id="route-operation-steps-table"],[data-container-id="route-set-table"])
+    > .container-business-content { border-radius: inherit !important; }
+  .preview-mode .dj-plk-inner .plk-tools { border-radius: 7px 7px 0 0 !important; }
+  :is(.preview-mode,.ant-modal,.ant-drawer) :is(
+    .production-parent-model, .production-resource-card, .plk-card, .route-operation-card,
+    .station-order-card, .orders-summary-card, .canvas-stat-card, .model-info-card,
+    .production-monitor-card, .production-monitor-mini-card, .production-demo-line-card,
+    .production-demo-line-chart-card, .production-report-line-card, .production-stats-line-panel,
+    .inline-operation-card, .imp-card, .production-demo-panel .wop-table-wrap
+  ) { border-radius: var(--mes-inset) !important; }
+  .preview-mode .route-operation-card::after { border-top-right-radius: var(--mes-inset) !important; }
+  .preview-mode .production-resource-card .pmc-title-icon,
+  .preview-mode .production-parent-model .pm-view-switch { border-radius: var(--mes-detail) !important; }
+
+  /* 共用新建项目的标题、正文和操作区。业务表格和复合表单保留各自宽度。 */
+  .ant-modal:not(.ant-modal-confirm) {
+    --form-edge: 24px;
+    max-width: calc(100vw - 32px) !important;
+  }
+  .ant-modal .ant-modal-container {
+    max-height: calc(100dvh - 64px) !important;
+    min-width: 0 !important;
+  }
+  .ant-modal .ant-modal-header {
+    padding: 20px 56px 16px var(--form-edge,24px) !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .ant-modal .ant-modal-title { white-space: normal !important; overflow-wrap: anywhere; }
+  .ant-modal:not(.ant-modal-confirm) .ant-modal-body {
+    padding: 20px var(--form-edge) !important;
+    overflow: auto !important;
+    scroll-padding-block: 12px 80px;
+  }
+  .ant-modal .ant-modal-body:has(.canvas-form-actions,.production-process-form-footer) {
+    padding-bottom: 0 !important;
+  }
+  .ant-modal .card-pixel-surface:has(.canvas-form-actions) { padding: 0 !important; }
+  .ant-modal :is(.canvas-form-actions,.production-process-form-footer,.ant-modal-footer) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    padding: 16px var(--form-edge) !important;
+    border-top: 1px solid #f0f0f0 !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+  }
+  .ant-modal :is(.canvas-form-actions,.production-process-form-footer) {
+    position: sticky !important;
+    bottom: 0 !important;
+    margin: 16px calc(-1 * var(--form-edge)) 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .ant-modal :is(.ant-modal-footer,.canvas-form-actions,.production-process-form-footer) > .ant-btn {
+    margin-inline: 0 !important;
+  }
+  .ant-modal .ant-form-item-has-error :is(input.ant-input,.ant-picker,.ant-select-outlined),
+  .ant-modal .ant-input-status-error { border-color: #ff4d4f !important; }
+  .ant-modal :is(input.ant-input,textarea.ant-input,.ant-btn):focus-visible {
+    outline: 2px solid rgba(238,100,2,.24) !important;
+    outline-offset: 1px;
+  }
+  @media (max-width: 640px) {
+    .ant-modal:not(.ant-modal-confirm) { --form-edge: 16px; max-width: calc(100vw - 24px) !important; }
+    .ant-modal .production-process-form-body, .ant-modal .canvas-form-content .ant-form-vertical {
+      grid-template-columns: minmax(0,1fr) !important;
+      row-gap: 16px !important;
+    }
+    .ant-modal .production-process-form-body > label, .ant-modal .ant-form-vertical > .ant-form-item {
+      grid-column: 1/-1 !important; min-width: 0 !important;
+    }
+    .ant-modal .canvas-form-item-matrix, .ant-modal .role-permission-form {
+      min-width: 0 !important; max-width: 100% !important;
+    }
+    .ant-modal .canvas-form-item-matrix { overflow-x: auto !important; }
+  }
+}
+.mes-confirm {
+  box-sizing: border-box; width: min(416px, calc(100vw - 32px)); max-height: calc(100dvh - 64px);
+  padding: 0; border: 0; border-radius: 12px; background: #fff; color: rgba(0,0,0,.85);
+  box-shadow: 0 6px 16px -8px rgba(0,0,0,.16),0 0 1px rgba(0,0,0,.10);
+  margin: auto; font: inherit;
+}
+.mes-confirm[open] { display: flex; flex-direction: column; }
+.mes-confirm::backdrop { background: rgba(0,0,0,.45); }
+.mes-confirm header { padding: 20px 56px 16px 24px; font-size:16px; font-weight:500; line-height:24px; border-bottom: 1px solid #f0f0f0; }
+.mes-confirm section { padding: 20px 24px; overflow: auto; font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+.mes-confirm footer { padding: 16px 24px; border-top: 1px solid #f0f0f0; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.mes-confirm button { cursor: pointer; font-size: 14px; background: white; color: inherit; }
+.mes-confirm > button { position:absolute; top:18px; right:18px; width:24px; height:24px; padding:0; border:0; font-size:20px; color:#8c8c8c; }
+.mes-confirm footer button { padding: 0 24px; height: 32px; border: 1px solid #d9d9d9; border-radius: 4px; }
+.mes-confirm button:hover { color:#ee6402; border-color:#ee6402; }
+.mes-confirm footer button:last-child { color: #fff; background:#ee6402; border-color:#ee6402; }
+@layer mesSurfaces {
+  .preview-mode .route-set-table { border-radius: var(--mes-inset) !important; }
+}
+/* 魔盒任务采用原有宽表和关联表单，标题与按钮沿用项目弹窗规格。 */
+.mohe-link-mask { background: rgba(0,0,0,.45); }
+.mohe-panel,.mohe-link-box { box-sizing:border-box; max-height:calc(100dvh - 64px); border-radius:12px; overflow:auto; }
+.mohe-link-box { padding:0 24px; max-width:calc(100vw - 24px); }
+.mohe-head,.mohe-link-box h4 { display:flex; align-items:center; justify-content:space-between; padding:20px 24px 16px; border-bottom:1px solid #f0f0f0; }
+.mohe-head strong,.mohe-link-box h4 { font-size:16px; line-height:24px; font-weight:500; }
+.mohe-link-box h4 { margin:0 -24px 20px; }
+.mohe-close { width:24px; height:24px; padding:0; flex:none; }
+.mohe-filters { flex-wrap:wrap; gap:12px; padding:16px 24px; }
+.mohe-filters label { min-width:0; font-size:14px; }
+.mohe-filters input,.mohe-filters select,.mohe-link-row select,.mohe-btn { min-width:0; height:32px; border-radius:2px; font-size:14px; }
+.mohe-btn.primary { background:#ee6402; border-color:#ee6402; }
+.mohe-body { min-height:120px; max-height:none; flex:1 1 auto; padding:0 24px; }
+.mohe-link-foot { border-top:1px solid #f0f0f0; gap:12px; margin:20px -24px 0; padding:16px 24px; flex-wrap:wrap; }
+.mohe-link-foot .mohe-btn { padding:0 24px; }
+@media(max-width:760px) {
+  .mohe-panel { width:calc(100vw - 24px); }
+  .mohe-sub { display:block; margin-left:0; }
+  .mohe-filters label { max-width:100%; }
+  .mohe-filters input { max-width:55vw; }
+}
+@layer mesSurfaces {
+  /* 一级白卡与工厂模型同级，表头只保留外侧两角，避免表格各层叠出白边。 */
+  .preview-mode :is(.content-grid-canvas, [data-container-id="orders-schedule-gantt"], .work-order-gantt) {
+    border-radius: var(--mes-panel) !important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) :is(
+    .ant-table-wrapper,.ant-spin-container:has(> .ant-table),.ant-table,.ant-table-container,
+    .ant-table-content,.pm-table-scroll,.wop-table-wrap,.weekly-schedule-grid,.weekly-schedule-day,
+    .weekly-schedule-places,.grouped-selection-line,.grouped-selection-preview,.work-order-preview-details,
+    .work-order-process-graph,.work-order-scope,.ifc-progress-file,.ifc-tree-preview,.production-route-sequence
+  ) { border-radius:var(--mes-inset) !important; }
+  :is(.preview-mode,.ant-modal,.ant-drawer) :is(.ant-table-header,.weekly-schedule-grid-head) {
+    border-radius:var(--mes-inset) var(--mes-inset) 0 0 !important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-table-thead > tr:first-child > th:first-child {
+    border-top-left-radius:var(--mes-inset) !important;
+  }
+  :is(.preview-mode,.ant-modal,.ant-drawer) .ant-table-thead > tr:first-child > th:last-child {
+    border-top-right-radius:var(--mes-inset) !important;
+  }
+  /* 仅矩形控件。胶囊状态、开关、圆形工具及组合按钮保留轮廓。 */
+  :is(.preview-mode,.ant-modal,.ant-drawer,.mohe-mask,.mohe-link-mask,.mes-confirm) :is(
+    .ant-btn:not(.ant-btn-circle,.ant-btn-round,.ant-btn-compact-item,.ant-btn-group *),
+    .dajie-filter-button,.dajie-op-tag,.dj-add,.mohe-btn,.ant-input-affix-wrapper,
+    .ant-select:not(.ant-select-compact-item),.ant-picker,.ant-input-number,.ant-pagination-item,
+    .ant-input:not(.ant-input-affix-wrapper *),.mohe-filters input,.mohe-link-row select,.mes-confirm footer button
+  ) { border-radius:var(--mes-detail) !important; }
+
+  /* 报工等嵌入表格的确认框保留原来的选项和回调，滚动范围限制在正文。 */
+  .ant-modal-confirm.work-order-report-modal {
+    max-width:calc(100vw - 32px) !important;
+    & .ant-modal-body { padding:0 !important; }
+    & .ant-modal-confirm-body, & .ant-modal-confirm-paragraph { display:block !important; max-width:100% !important; width:100% !important; }
+    & .ant-modal-confirm-body > .anticon { display:none !important; }
+    & .ant-modal-confirm-title {
+      display:block !important; position:sticky; top:0; z-index:4; background:#fff;
+      font-size:16px !important; font-weight:500 !important; line-height:24px !important;
+      padding:20px 24px 16px; border-bottom:1px solid #f0f0f0; overflow-wrap:anywhere;
+    }
+    & .ant-modal-confirm-content { padding:20px 24px; margin:0 !important; overflow:auto; }
+    & .ant-modal-confirm-btns {
+      display:flex; flex-wrap:wrap; justify-content:flex-end; gap:12px; margin:0 !important;
+      position:sticky; bottom:0; background:#fff; z-index:4; padding:16px 24px; border-top:1px solid #f0f0f0;
+    }
+    & .ant-modal-confirm-btns .ant-btn { margin:0 !important; }
+  }
+}
+@layer mesSurfaces {
+  /* 可视化：标题已在面包屑中，移除原设计画布留下的占位行。 */
+  .preview-mode .content-grid-canvas:has(> :is([data-container-id="production-monitor-scene"],[data-container-id="production-statistics-dashboard"])) {
+    display:block !important; padding:0 !important; height:auto !important; min-height:0 !important; container-type:inline-size;
+    background:transparent !important; box-shadow:none !important; border:0 !important;
+  }
+  .preview-mode .content-grid-canvas:has(> [data-container-id="production-monitor-scene"]) > [data-container-id="cscec-widget-78"],
+  .preview-mode .content-grid-canvas:has(> [data-container-id="production-statistics-dashboard"]) > .grid-container:not([data-container-id="production-statistics-dashboard"]) {
+    display:none !important;
+  }
+  .preview-mode [data-container-id="production-monitor-scene"] {
+    width:100% !important; height: clamp(512px,calc(100dvh - 146px),max(512px,63cqw)) !important;
+    padding:16px !important; background:white !important; box-sizing:border-box !important;
+  }
+  .preview-mode [data-container-id="production-monitor-scene"] > .container-business-content {
+    height:100% !important; overflow:auto !important; pointer-events:auto !important;
+  }
+  .preview-mode .production-monitor:not(:has(.is-editable)) {
+    container-type:inline-size;
+    display:grid !important; grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:clamp(8px,1vw,16px) !important; padding:16px !important; align-content:start !important;
+    min-width:700px !important; box-sizing:border-box !important; overflow:hidden !important;
+    border-radius:6px !important;
+    & > div:has(> .production-monitor-mini-card) {display:contents !important;}
+    & .production-monitor-scene {border-radius:6px !important; opacity:1 !important;}
+    & .production-monitor-scene > img {opacity:1 !important; object-fit:cover !important; object-position:center !important;}
+    & .production-monitor-lines {display:block !important;}
+    & .production-monitor-anchor {width:10px !important; height:10px !important;}
+    & .production-monitor-mini-card {
+      position:relative !important; inset:auto !important; min-width:0 !important;
+      width:auto !important; height:auto !important; display:flex !important; flex-direction:column !important;
+      padding:12px !important; background:white !important;
+    }
+    & .production-monitor-mini-head {align-items:start !important; gap:4px !important; min-height:40px !important;}
+    & .production-monitor-mini-head strong {font-size:14px !important; line-height:20px !important; white-space:normal !important;}
+    & .production-monitor-mini-head span {font-size:12px !important; line-height:20px !important;}
+    & .production-monitor-mini-line {margin:6px 0 !important;}
+    & :is(.production-monitor-mini-line,.production-monitor-mini-data,.production-monitor-mini-data span) {
+      font-size:12px !important; line-height:18px !important;
+    }
+  }
+  @container (min-width: 1470px) {
+    .preview-mode .production-monitor:not(:has(.is-editable)) .production-monitor-mini-head {min-height:20px !important;}
+  }
+  @container (max-width: 1080px) {
+    .preview-mode .production-monitor:not(:has(.is-editable)) .production-monitor-mini-card {padding:8px !important;}
+    .preview-mode .production-monitor-mini-head {display:flex !important; flex-direction:column !important; gap:0 !important;}
+    .preview-mode .production-monitor-mini-head strong {min-height:40px;}
+  }
+  @media (max-height:720px) {
+    .preview-mode .production-line-chart-scroll svg {zoom:.84;}
+  }
+  .preview-mode [data-container-id="production-statistics-dashboard"] {
+    margin:0 !important; padding:0 !important; width:100% !important; height:auto !important;
+    & .production-demo {display:flex !important; flex-direction:column !important; gap:12px !important;}
+    & :is(.production-demo-toolbar,.production-demo-panel) {
+      width:100% !important; min-width:0 !important; margin:0 !important; padding:15px !important; box-sizing:border-box !important;
+    }
+    & .production-demo-toolbar {justify-content:flex-start !important; height:auto !important; min-height:0 !important;}
+    & .production-demo-filters {
+      margin:0 !important; width:100% !important; max-width:none !important; flex-wrap:wrap !important;
+      align-items:center !important; justify-content:flex-start !important; gap:12px !important;
+    }
+    & .production-demo-filters :is(input,button,.ant-select,.ant-segmented,.ant-segmented-item) {
+      border-radius:4px !important; font-size:14px !important; box-sizing:border-box !important;
+    }
+    & .production-demo-filters :is(input,button,.ant-select) {height:32px !important; min-height:32px !important;}
+    & .production-demo-filters .ant-segmented {height:32px !important; min-height:32px !important; padding:2px !important;}
+    & .production-demo-filters :is(.ant-segmented-group,.ant-segmented-item,.ant-segmented-item-label) {
+      height:28px !important; min-height:28px !important; padding:0 !important; line-height:28px !important;
+    }
+    & .production-demo-filters .ant-select-content {height:30px !important;}
+    & .production-demo-filters .ant-select {flex:0 1 auto !important; min-width:148px !important;}
+    & .production-demo-filters > input {padding-block:0 !important;}
+    & .production-demo-filters .dajie-filter-actions {align-items:center !important;}
+    & .production-line-chart-head-no-title {height:22px !important; min-height:22px !important; margin:8px 0 !important;}
+
+    & .production-demo-filters .ant-select {width:clamp(156px,16vw,220px) !important;}
+    & .production-line-tabs {display:flex !important; flex-wrap:wrap !important; height:auto !important; gap:4px 20px !important;}
+    & .production-line-tab {flex:none !important; white-space:nowrap !important; padding:8px 0 !important;}
+    & .production-demo-chart-head:not(.production-line-chart-head-no-title) {margin:0 0 12px !important; min-height:32px !important; height:auto !important;}
+    & .wop-table-wrap {overflow:auto !important;}
+  }
+  @container (max-width:1080px) {
+    .preview-mode [data-container-id="production-statistics-dashboard"] .production-line-tabs {gap:4px 12px !important;}
+    .preview-mode .production-line-tab {font-size:13px !important;}
+  }
+  @container (max-width:785px) {
+    .preview-mode [data-container-id="production-statistics-dashboard"] .production-line-tabs {
+      display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:4px 12px !important;
+    }
+    .preview-mode .production-line-tab {text-align:center !important; font-size:13px !important;}
+  }
+  @container (max-width:580px) {
+    .preview-mode [data-container-id="production-statistics-dashboard"] .production-line-tabs {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+    .preview-mode [data-container-id="production-statistics-dashboard"] .production-line-tab {white-space:normal !important;}
+  }
+}

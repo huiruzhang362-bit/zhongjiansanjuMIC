@@ -1,0 +1,45 @@
+
+.work-order-type-tabs{display:flex;align-items:center;gap:4px;margin:0 0 14px;padding:0 2px;border-bottom:1px solid #ececec}
+.work-order-type-tab{position:relative;border:0;background:transparent;padding:11px 20px;margin-bottom:-1px;font-size:14px;font-weight:500;color:#666;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s ease}
+.work-order-type-tab:hover{color:#e8862e}
+.work-order-type-tab.is-active{color:#e8862e;border-bottom-color:#e8862e;font-weight:600}
+.work-order-nesting-picker{display:flex;flex-direction:column;min-height:360px;max-height:100%;border:1px solid #ececec;border-radius:8px;background:#fff;overflow:hidden}
+.work-order-nesting-picker-head{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-bottom:1px solid #f0f0f0;background:#fafafa}
+.work-order-nesting-picker-head strong{font-size:14px;color:#222}
+.work-order-nesting-picker-head span{font-size:12px;color:#999;line-height:1.4}
+.work-order-nesting-table{display:flex;flex-direction:column;overflow-y:auto;flex:1}
+.work-order-nesting-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name qty" "spec status";gap:4px 8px;align-items:center;width:100%;padding:10px 12px;border:0;border-bottom:1px solid #f2f2f2;background:#fff;text-align:left;font-size:12px;color:#333;cursor:pointer;transition:background .12s,border-color .12s}
+.work-order-nesting-row.is-head{display:flex;justify-content:space-between;background:#fafafa;color:#888;font-weight:500;cursor:default;position:sticky;top:0;z-index:1;font-size:11px}
+.work-order-nesting-row:not(.is-head):hover{background:#fff8f1}
+.work-order-nesting-row.is-active{background:#fff4e8;box-shadow:inset 3px 0 0 #e8862e}
+.work-order-nesting-row.is-used{background:#fafafa;color:#aaa;cursor:not-allowed}
+.work-order-nesting-name{grid-area:name;min-width:0}
+.work-order-nesting-name b{display:block;font-weight:600;line-height:1.45;word-break:break-all}
+.work-order-nesting-name em{display:inline-block;margin-top:2px;padding:0 5px;border-radius:3px;background:#f0f0f0;color:#999;font-style:normal;font-size:11px;line-height:18px}
+.work-order-nesting-spec{grid-area:spec;min-width:0}
+.work-order-nesting-spec b{display:block;color:#555;line-height:1.4;word-break:break-all}
+.work-order-nesting-spec small{display:block;margin-top:1px;color:#999;font-size:11px;line-height:1.35;word-break:break-all}
+.work-order-nesting-qty{grid-area:qty;justify-self:end;font-weight:600;color:#555}
+.work-order-nesting-status{grid-area:status;justify-self:end;display:inline-block;padding:1px 6px;border-radius:10px;background:#f3f5f8;color:#5f6b7a;text-align:center;font-size:11px;line-height:18px;white-space:nowrap}
+.work-order-nesting-row.is-active .work-order-nesting-status{background:#ffe6d1;color:#c46a19}
+.work-order-nesting-row.is-active .work-order-nesting-name b{color:#c46a19}
+.work-order-nesting-name b,.work-order-nesting-spec b{display:block;font-weight:500;line-height:1.45;word-break:break-all}
+.work-order-nesting-name em{display:inline-block;margin-top:3px;padding:0 5px;border-radius:3px;background:#f0f0f0;color:#999;font-style:normal;font-size:11px;line-height:18px}
+.work-order-nesting-spec small{display:block;margin-top:2px;color:#999;font-size:11px;line-height:1.35;word-break:break-all}
+.work-order-nesting-qty{text-align:center;color:#555}
+.work-order-nesting-status{display:inline-block;padding:1px 6px;border-radius:10px;background:#f3f5f8;color:#5f6b7a;text-align:center;font-size:11px;line-height:18px;white-space:nowrap}
+.work-order-nesting-row.is-active .work-order-nesting-status{background:#ffe6d1;color:#c46a19}
+.work-order-nesting-row.is-active .work-order-nesting-name b{color:#c46a19}
+
+.is-inline-page .work-order-scope>.work-order-nesting-picker{order:3;flex:1 1 auto;min-height:240px;max-height:none;overflow-y:auto}
+
+.work-order-shared-project{width:min(340px,100%);align-self:flex-start;margin:0 0 8px}.work-order-shared-project .work-order-project{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}.work-order-shared-project .work-order-project label{width:100%}.work-order-shared-project .ant-select{width:100%}
+.work-order-shared-project .grouped-selection-controls{margin-bottom:0}
+
+.work-order-nesting-row:not(.is-head){grid-template-columns:18px minmax(0,1fr) auto;grid-template-areas:"check name qty" "check spec status" "check product action"}
+.work-order-nesting-row.is-head{padding-left:34px}
+.work-order-nesting-check{grid-area:check;align-self:start;width:14px;height:14px;margin:4px 0 0;accent-color:#e8862e;cursor:pointer}
+.work-order-nesting-row.is-used .work-order-nesting-check{cursor:not-allowed}
+.work-order-nesting-product{grid-area:product;min-width:0;color:#8a6a4b;font-size:11px;line-height:1.45;word-break:break-all}
+.work-order-nesting-view{grid-area:action;justify-self:end;align-self:end;border:0;background:transparent;color:#e8862e;font-size:11px;line-height:1.4;padding:0;cursor:pointer;white-space:nowrap}
+.work-order-nesting-view:hover{text-decoration:underline}

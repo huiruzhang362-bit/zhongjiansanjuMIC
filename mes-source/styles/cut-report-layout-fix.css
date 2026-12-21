@@ -1,0 +1,15 @@
+
+.ant-modal.work-order-report-modal{width:1300px!important;max-width:96vw!important}
+.work-order-report-modal .secondary-order-nesting-preview,.work-order-report-modal .cut-report-nesting{width:100%!important;max-width:100%!important}
+.work-order-report-modal .ant-modal-content{overflow:hidden}
+.work-order-report-modal .ant-modal-body{overflow:hidden;max-width:100%}
+.work-order-report-modal .work-order-report-fields{max-width:100%;min-width:0}
+.work-order-report-modal .nd-nesting-tree,.work-order-report-modal .component-report-table{width:100%!important;max-width:100%!important;min-width:0;overflow:hidden!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important}
+.work-order-report-modal .nd-nesting-tree .ant-table-wrapper,.work-order-report-modal .component-report-table .ant-table-wrapper{width:100%!important;max-width:100%!important}
+.work-order-report-modal .ant-table-wrapper{max-width:100%}
+.work-order-report-modal .ant-table-content{max-width:100%!important;width:100%!important}
+.work-order-report-modal .ant-table-content table{width:100%!important;min-width:0!important}
+.cut-report-batch-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12px;color:#7a8597}
+.cut-report-batch-btn{border:1px solid #EE6402;background:#EE6402;color:#fff;border-radius:4px;padding:3px 12px;height:28px;font-size:13px;line-height:20px;cursor:pointer;flex-shrink:0}
+.cut-report-batch-btn:hover{background:#ff7a1a;border-color:#ff7a1a}
+.cut-report-batch-btn:disabled{opacity:.45;cursor:not-allowed}

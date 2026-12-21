@@ -1,0 +1,4 @@
+
+.ifc-classification-panel{position:relative}
+.ifc-classify-resizer{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:6}
+.ifc-classify-resizer:hover{background:linear-gradient(to right,transparent 4px,#EE6402 4px,#EE6402 6px,transparent 6px)}

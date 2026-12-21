@@ -1,0 +1,15 @@
+
+[data-container-id="routes-structure-tree"],
+[data-container-id="production-routes-table"],
+[data-container-id="route-operation-steps-table"] {
+  overflow: auto !important;
+}
+[data-container-id="routes-structure-tree"] .directory-toolbar {
+  display: none !important;
+}
+[data-container-id="routes-structure-tree"] .container-business-content,
+[data-container-id="production-routes-table"] .container-business-content,
+[data-container-id="route-operation-steps-table"] .container-business-content {
+  min-width: 0;
+  min-height: 0;
+}

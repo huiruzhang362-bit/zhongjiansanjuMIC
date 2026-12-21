@@ -1,0 +1,13 @@
+
+/* 产品构件列表树：层级对齐与视觉区分（2026-12-18 v2，按实测校准）
+   实测：节点行文字内偏移 71px；组缩进每级 22px；元素行 padding 71px 对齐同级节点文字 */
+/* 二级组：统一缩进 22px，去虚线/额外内边距（覆盖旧 .ifc-category-group 嵌套 14px 规则） */
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-group .ifc-category-group { margin-left: 22px !important; padding-left: 0 !important; border-left: none !important; width: auto !important; }
+/* 元素行容器：与同级组同起点，去竖线与额外缩进 */
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-objects { margin-left: 22px !important; padding-left: 0 !important; border-left: none !important; }
+/* 元素行文字与同级节点文字对齐（无论该节点是否带收缩箭头） */
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-object { padding-left: 66px !important; }
+/* 层级视觉区分：一级加粗深色，二级/元素行常规浅色 */
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-entry:not(.ifc-category-child) > .ifc-category-line > .ifc-category-node > span { font-weight: 600 !important; color: #1f1f1f !important; }
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-entry.ifc-category-child .ifc-category-node > span { font-weight: 400 !important; color: #595959 !important; }
+body:not(#__dj_l2b__) .ifc-product-tree .ifc-category-object { color: #595959 !important; }

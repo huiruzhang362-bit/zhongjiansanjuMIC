@@ -1,0 +1,68 @@
+/* Shared selection colors are the measured sidebar navigation selection tokens. */
+@layer mesSurfaces {
+  :root {
+    --mes-tree-selected-bg:#fff7e6;
+    --mes-tree-selected-text:#ee6402;
+  }
+  .ant-tree .ant-tree-node-selected,
+  .ant-tree .ant-tree-treenode-selected > .ant-tree-node-content-wrapper {
+    background:var(--mes-tree-selected-bg)!important;
+    color:var(--mes-tree-selected-text)!important;
+  }
+  .ant-tree :is(.ant-tree-node-selected,.ant-tree-treenode-selected > .ant-tree-node-content-wrapper) :is(
+    .ant-tree-title,.directory-node-title,.ifc-tree-label,.directory-node-title > span:not(.dajie-node-count):not(.directory-node-status)
+  ) {color:var(--mes-tree-selected-text)!important;}
+  .ant-tree .ant-tree-treenode-selected > .ant-tree-node-content-wrapper .anticon {
+    color:var(--mes-tree-selected-text)!important;
+  }
+  .ifc-category-entry.is-active > .ifc-category-line,
+  .ifc-category-line.is-active,
+  .ifc-category-line:has(> .ifc-category-node.is-active) {
+    background:var(--mes-tree-selected-bg)!important;color:var(--mes-tree-selected-text)!important;
+  }
+  .ifc-category-line > .ifc-category-node.is-active,
+  .ifc-category-line > .ifc-category-node.is-active:hover {
+    background:transparent!important;color:var(--mes-tree-selected-text)!important;
+  }
+  /* Notification cards size to text and keep icon and text vertically centered. */
+  .ant-message .ant-message-notice {
+    box-sizing:border-box!important;padding:9px 16px!important;
+    line-height:22px!important;max-width:calc(100vw - 32px)!important;
+  }
+  .ant-message .ant-message-notice-wrapper {
+    display:flex!important;align-items:center!important;gap:8px!important;
+    margin:0!important;padding:0!important;min-width:0!important;
+  }
+  .ant-message .ant-message-notice-title {
+    line-height:22px!important;overflow-wrap:anywhere;min-width:0;
+  }
+  .ant-message .ant-message-notice-icon {
+    flex:none!important;align-self:center!important;line-height:1!important;
+  }
+  .ant-message .ant-message-notice-content {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;padding:9px 16px!important;
+    line-height:22px!important;max-width:calc(100vw - 32px)!important;
+  }
+  .ant-message .ant-message-custom-content {
+    display:flex!important;align-items:center!important;gap:8px!important;
+    line-height:22px!important;min-width:0!important;text-align:left!important;
+  }
+  .ant-message .ant-message-custom-content > .anticon {
+    flex:none!important;align-self:center!important;margin:0!important;
+    line-height:1!important;vertical-align:middle!important;
+  }
+  .ant-message .ant-message-custom-content > span:not(.anticon) {
+    line-height:22px!important;overflow-wrap:anywhere;
+  }
+  .dajie-toast {
+    position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:10001;
+    background:#fff;padding:9px 16px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.12);
+    font-size:14px;line-height:22px;color:rgba(0,0,0,.85);display:flex;
+    align-items:center;gap:8px;pointer-events:none;box-sizing:border-box;
+    max-width:calc(100vw - 32px);width:max-content;
+  }
+  .dajie-toast-icon {width:8px;height:8px;border-radius:50%;flex:none;}
+  .dajie-toast-text {line-height:22px;overflow-wrap:anywhere;min-width:0;}
+  :is(.mohe-toast,.nr-toast,.nc-toast) {align-items:center!important;line-height:22px!important;max-width:calc(100vw - 32px);}
+}

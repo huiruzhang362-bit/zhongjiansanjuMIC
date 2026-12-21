@@ -1,0 +1,5 @@
+
+.ant-message,.ant-message .ant-message-list,.ant-message-notice-wrapper,.ant-message .ant-message-notice,.ant-message .ant-message-notice-content{height:auto !important;min-height:0 !important;max-height:none !important}
+.ant-message .ant-message-notice-wrapper{padding:0 !important;margin-bottom:8px}
+.ant-notification,.ant-notification .ant-notification-list,.ant-notification-notice-wrapper{height:auto !important;max-height:none !important}
+

@@ -1,0 +1,202 @@
+/* 生产建模：统一外缘 16px、同级面板及卡片间隔 12px。 */
+@layer mesSurfaces {
+  .preview-mode .content-grid-canvas.dwo-model-merged {
+    column-gap:12px !important;
+    padding-bottom:16px !important;
+  }
+  @media(max-width:1200px) {
+    /* 三个工具栏容器共用第一行，防止窄屏 flex 把 100% 高度的旧画布条带逐个堆叠。 */
+    .preview-mode .content-grid-canvas.dwo-model-merged {
+      display:grid !important;
+      grid-template-columns:repeat(3,minmax(0,1.15fr)) repeat(9,minmax(0,1fr)) !important;
+      grid-template-rows:58px 0px repeat(12,minmax(0,1fr)) !important;
+      row-gap:8px !important;
+    }
+    .preview-mode .content-grid-canvas.dwo-model-merged > :is([data-container-id="production-resource-tree"],[data-container-id="production-resource-table"]) {
+      height:auto !important;min-height:0 !important;max-height:none !important;align-self:stretch !important;
+    }
+  }
+  @media(max-width:850px) {
+    .preview-mode .content-grid-canvas.dwo-model-merged {
+      height:auto !important;grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+      grid-template-rows:64px 280px 420px !important;overflow:visible !important;
+    }
+    .preview-mode .content-grid-canvas.dwo-model-merged > [data-container-id="production-resource-tree"] {
+      grid-area:2 / 1 / 3 / -1 !important;
+    }
+    .preview-mode .content-grid-canvas.dwo-model-merged > [data-container-id="production-resource-table"] {
+      grid-area:3 / 1 / 4 / -1 !important;
+    }
+  }
+  .preview-mode .content-grid-canvas [data-container-id="production-resource-table"] {
+    padding:0 !important;
+  }
+  .preview-mode [data-container-id="production-resource-table"] .production-parent-model {
+    margin:0 0 12px !important;
+    padding:12px 16px !important;
+  }
+  .preview-mode [data-container-id="production-resource-table"] .production-resource-cards-body {
+    padding:0 !important;
+    gap:12px !important;
+  }
+  .preview-mode [data-container-id="production-resource-table"] .production-resource-card {
+    padding:0 !important;
+    border:1px solid #e8e8e8 !important;
+    border-radius:6px !important;
+  }
+  .preview-mode [data-container-id="production-resource-table"] .production-resource-card > dl {
+    padding:8px 16px !important;
+    row-gap:4px !important;
+  }
+
+  /* 工单详情为只读表单：标签位于上方，值使用白底字段区。 */
+  .ant-drawer .secondary-order-drawer .secondary-order-detail-grid {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:12px 24px !important;
+    margin:0 0 20px !important;
+    padding:16px !important;
+    border:1px solid #f0f0f0 !important;
+    border-radius:8px !important;
+    background:#fff !important;
+  }
+  .ant-drawer .secondary-order-drawer .secondary-order-detail-item {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:4px !important;
+    align-items:stretch !important;
+    min-width:0 !important;
+  }
+  .ant-drawer .secondary-order-drawer .secondary-order-detail-item > span {
+    color:#595959 !important;
+    font-size:13px !important;
+    line-height:20px !important;
+  }
+  .ant-drawer .secondary-order-drawer .secondary-order-detail-item > strong {
+    box-sizing:border-box;
+    min-height:32px !important;
+    display:flex !important;
+    align-items:center !important;
+    padding:4px 10px !important;
+    background:#fafafa !important;
+    border:1px solid #f0f0f0 !important;
+    border-radius:4px !important;
+    color:rgba(0,0,0,.85) !important;
+    font-size:14px !important;
+    line-height:22px !important;
+    font-weight:400 !important;
+    overflow-wrap:anywhere !important;
+  }
+  .ant-drawer .secondary-order-drawer .secondary-order-component-heading {
+    margin:0 0 12px !important;
+  }
+  @media(max-width:1050px) {
+    .ant-drawer .secondary-order-drawer .secondary-order-detail-grid {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      gap:12px 16px !important;
+    }
+  }
+  @media(max-width:600px) {
+    .ant-drawer .secondary-order-drawer .secondary-order-detail-grid {
+      grid-template-columns:minmax(0,1fr) !important;
+      gap:12px !important;
+    }
+  }
+
+  /* 按工位的工单卡片：统一灰阶、分组外框、紧凑信息区和固定操作区。 */
+  .preview-mode .station-order-board {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)) !important;
+    gap:12px !important;
+    padding:0 0 12px !important;
+    align-content:start !important;
+  }
+  .preview-mode .station-order-group {
+    background:#fafafa !important;
+    border:1px solid #f0f0f0 !important;
+    border-radius:8px !important;
+    padding:12px !important;
+    gap:12px !important;
+  }
+  .preview-mode .station-order-group-head {padding:0 !important;min-height:24px;gap:8px !important;}
+  .preview-mode .station-order-group-title {font-size:14px !important;color:rgba(0,0,0,.85) !important;}
+  .preview-mode .station-order-group-title strong {font-weight:500 !important;}
+  .preview-mode .station-order-station-dot {width:6px;height:6px;box-shadow:none;}
+  .preview-mode .station-order-group-count {
+    padding:1px 8px !important;
+    border:0 !important;
+    background:#f0f0f0 !important;
+    color:#595959 !important;
+    border-radius:4px !important;
+    line-height:20px !important;
+  }
+  .preview-mode .station-order-group-cards {gap:12px !important;}
+  .preview-mode .station-order-card {
+    padding:12px !important;
+    gap:8px !important;
+    border:1px solid #e8e8e8 !important;
+    border-radius:6px !important;
+    box-shadow:none !important;
+    background:#fff !important;
+  }
+  .preview-mode .station-order-card:hover {border-color:#ffb87d !important;}
+  .preview-mode .station-order-card.is-selected {
+    border-color:#ee6402 !important;background:#fff7e6 !important;
+  }
+  .preview-mode .station-order-card-top {min-height:22px;gap:6px !important;}
+  .preview-mode .station-order-card-code {
+    font-weight:500 !important;
+    color:rgba(0,0,0,.85) !important;
+    font-size:13px !important;
+    line-height:20px !important;
+  }
+  .preview-mode .station-order-card-top .ant-tag {
+    flex:none !important;margin:0 !important;font-size:12px !important;line-height:20px !important;
+  }
+  .preview-mode .station-order-card-project {color:#595959 !important;font-size:13px !important;line-height:20px !important;}
+  .preview-mode .station-order-card-operation {
+    align-self:flex-start;
+    max-width:100%;
+    background:#f5f5f5 !important;
+    border:0 !important;
+    color:#595959 !important;
+    border-radius:4px !important;
+    padding:4px 8px !important;
+    line-height:20px !important;
+    font-size:13px !important;
+  }
+  .preview-mode .station-order-card-operation strong {font-weight:500 !important;}
+  .preview-mode .station-order-card-grid {
+    padding:10px 0 4px !important;
+    border-top:1px solid #f0f0f0 !important;
+    gap:8px 12px !important;
+  }
+  .preview-mode .station-order-card-grid > div {gap:2px !important;}
+  .preview-mode .station-order-card-grid span {font-size:12px !important;color:#8c8c8c !important;line-height:18px !important;}
+  .preview-mode .station-order-card-grid strong {
+    font-size:13px !important;line-height:20px !important;font-weight:400 !important;color:rgba(0,0,0,.85) !important;
+  }
+  .preview-mode .station-order-card-grid .station-order-kit {color:#ee6402 !important;font-weight:500 !important;}
+  .preview-mode .station-order-card-actions {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:6px !important;
+    align-items:center !important;
+    padding:10px 0 0 !important;
+    border-top:1px solid #f0f0f0 !important;
+    margin-top:auto !important;
+  }
+  .preview-mode .station-order-card-actions .ant-btn {
+    display:inline-flex !important;
+    justify-content:center !important;align-items:center !important;
+    height:28px !important;min-height:28px !important;width:100% !important;
+    padding:0 4px !important;font-size:12px !important;gap:4px !important;
+    border-radius:4px !important;white-space:nowrap !important;
+  }
+  .preview-mode .station-order-card-actions .ant-btn:disabled {color:#bfbfbf !important;background:#f5f5f5 !important;}
+  .preview-mode .station-order-card-actions .ant-btn-link {border-color:transparent !important;text-decoration:none !important;}
+  @media(max-width:600px) {
+    .preview-mode .station-order-board {grid-template-columns:minmax(0,1fr) !important;}
+  }
+  .ant-modal .dajie-hour-range-field {display:flex !important;align-items:center !important;gap:8px !important;}
+  .ant-modal .dajie-hour-range-field > .ant-select {flex:1 1 0 !important;width:0 !important;min-width:0 !important;}
+}

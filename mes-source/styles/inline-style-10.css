@@ -1,0 +1,8 @@
+
+.production-line-chart-note{color:#8c8c8c;font-size:13px;white-space:nowrap}
+.production-line-chart-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:4px 0 16px;padding:0 4px}
+.production-line-chart-legend span{display:inline-flex;align-items:center;gap:7px;color:#595959;font-size:13px;line-height:20px}
+.production-line-chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:0 0 10px}
+.production-line-chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border-top:1px solid #f5f5f5;padding-top:4px;scrollbar-width:thin}
+.production-line-chart-scroll svg{display:block;min-width:100%;font-family:inherit}
+.production-line-chart-empty{padding:14px;text-align:center;color:#8c8c8c;background:#fafafa;border-radius:4px}

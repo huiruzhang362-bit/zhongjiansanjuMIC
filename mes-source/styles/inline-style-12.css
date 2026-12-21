@@ -1,0 +1,21 @@
+
+.production-line-tabs{display:inline-flex;max-width:100%;gap:2px;overflow-x:auto;padding:4px;margin:0 0 14px;border:1px solid #eef0f3;border-radius:10px;background:#f7f8fa;box-shadow:inset 0 1px 2px rgba(15,23,42,.04);scrollbar-width:thin}
+.production-order-data-table th,.production-order-data-table td{padding:6px 8px;white-space:nowrap;font-size:12px}
+.production-order-data-table th{font-weight:500;color:#595959}
+[data-container-id="production-statistics-dashboard"]{padding:0!important;border-color:transparent!important;background:transparent!important;overflow:visible!important}
+[data-container-id="production-statistics-dashboard"] .container-business-content{height:100%}
+[data-container-id="production-statistics-dashboard"] .production-demo{max-height:100%!important;box-sizing:border-box}
+.production-order-data-export{height:28px;padding:0 14px;border:1px solid #fa8c16;border-radius:4px;background:#fff;color:#fa8c16;font-size:12px;line-height:26px;cursor:pointer;transition:all .2s}
+.production-order-data-export:hover{background:#fff7e6;border-color:#ff9c33}
+.production-standard-time{display:flex;align-items:center;gap:6px}
+.production-standard-time-sep{color:#bfbfbf}
+.production-standard-time-unit{font-size:12px;color:#595959}
+.production-order-data-wrap{margin-top:4px}
+.production-order-data-table thead th{position:static;background:#fafafa}
+.production-order-data-head{display:flex;align-items:baseline;justify-content:space-between;padding:12px 2px 6px}
+.production-order-data-head strong{font-size:15px;color:#262626}
+.production-order-data-empty{text-align:center;color:#bfbfbf;padding:18px 0}
+.production-line-tab{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;padding:8px 18px;border:1px solid transparent;border-radius:8px;background:transparent;color:#5a6472;font-size:13px;font-weight:500;line-height:20px;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s,border-color .2s,transform .2s}
+.production-line-tab:hover{color:#ee6402;background:#fff;border-color:#ffe0c9}
+.production-line-tab.active{color:#ee6402;font-weight:700;background:#fff;border-color:#ffd7b5;box-shadow:0 2px 8px rgba(238,100,2,.18),0 0 0 1px rgba(238,100,2,.12)}
+.production-line-tab:focus-visible{outline:2px solid rgba(238,100,2,.45);outline-offset:2px}
